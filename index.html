@@ -1,103 +1,73 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Pretty Arrangements | Build Your Bouquet</title>
 <style>
 :root{--pink:#f4dce4;--rose:#b86b7e;--ink:#292326;--cream:#fffaf7}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 header{padding:24px 6vw 18px;text-align:center;background:#f8e9ed;border-bottom:1px solid #ead2d9}
 .brand{font-size:clamp(25px,4vw,42px);letter-spacing:2px}.tag{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;margin-top:8px;color:#80545f}
-main{max-width:1100px;margin:30px auto;padding:0 20px}.intro{text-align:center;margin-bottom:25px}.intro h1{font-size:clamp(27px,4vw,38px);font-weight:400;margin:0 0 8px}.intro p{font:14px Arial,sans-serif;color:#776a6d}
+main{max-width:1100px;margin:30px auto;padding:0 20px}.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:clamp(27px,4vw,38px);font-weight:400;margin:0 0 8px}.intro p{font:14px Arial,sans-serif;color:#776a6d}
 .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:start}
 .preview{background:linear-gradient(145deg,#fff,#f7e9ed);border:1px solid #ead9de;border-radius:18px;padding:18px;position:sticky;top:15px}
 .preview-head{display:flex;justify-content:space-between;align-items:center;font:11px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#80636b}
-.scene{height:410px;border-radius:13px;background:radial-gradient(ellipse at 50% 42%,#fff 0,#fff8f8 54%,#f0e1e5 100%);position:relative;overflow:hidden;margin-top:12px}
-.bouquet{position:absolute;inset:0;display:flex;justify-content:center;align-items:center}
-.wrapper{position:absolute;bottom:35px;width:70%;height:210px;background:var(--wrap,#252329);clip-path:polygon(8% 0,92% 0,68% 100%,32% 100%);border-radius:10px 10px 30px 30px;box-shadow:0 14px 25px #55434a33}
-.wrapper:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#ffffff22,transparent 35%,#00000016 70%,#ffffff18)}
-.stems{position:absolute;bottom:118px;width:75%;height:190px;display:flex;align-content:end;justify-content:center;align-items:end;flex-wrap:wrap;gap:2px 3px;z-index:2;transition:all .25s}
-.rose{width:var(--size,28px);height:var(--size,28px);border-radius:50%;position:relative;flex:0 0 var(--size,28px);background:radial-gradient(circle at 50% 50%,#681b2b 0 10%,#9d263c 11% 25%,#d44f67 26% 45%,#f18a9b 46% 62%,#c43d56 63% 78%,#8e2639 79%);box-shadow:0 2px 5px #5b263344}
-.rose:before,.rose:after{content:"";position:absolute;border:2px solid #ffffff55;border-radius:50%;inset:4px}.rose:after{inset:9px;border-color:#6d243344}
-.ribbon{position:absolute;z-index:4;bottom:105px;width:95px;height:26px;background:#e8b6c5;transform:rotate(-8deg);border-radius:4px;box-shadow:0 3px 5px #0002}
-.ribbon:after{content:"";position:absolute;left:38px;top:-18px;width:22px;height:22px;border:6px solid #e8b6c5;border-radius:50%}
+.scene{min-height:410px;border-radius:13px;background:radial-gradient(ellipse at 50% 42%,#fff 0,#fff8f8 54%,#f0e1e5 100%);position:relative;overflow:hidden;margin-top:12px;display:flex;align-items:center;justify-content:center;padding:12px}
+#bouquetImage{display:block;width:100%;height:390px;object-fit:contain;object-position:center;border-radius:10px}
 .preview-note{text-align:center;font:12px Arial,sans-serif;color:#76666a;margin:12px 0 0}
 .controls{background:white;border:1px solid #ead9de;border-radius:18px;padding:22px}
 .step{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a56b7b;margin:0 0 9px}
-h2{font-size:20px;font-weight:400;margin:0 0 13px}
-.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+h2{font-size:20px;font-weight:400;margin:0 0 13px}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .choice{border:1px solid #e5d5da;background:white;padding:10px 13px;border-radius:30px;font:13px Arial,sans-serif;cursor:pointer;color:#44373b}
-.choice.active{background:#f4e1e7;border-color:#bd8292;color:#6d3444}
-.swatch{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
+.choice.active{background:#f4e1e7;border-color:#bd8292;color:#6d3444}.swatch{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
 .field{width:100%;padding:12px;border:1px solid #e5d5da;border-radius:9px;font:14px Arial,sans-serif;margin:0 0 13px;background:#fff}
 .summary{background:#fbf2f4;padding:14px;border-radius:10px;font:13px/1.7 Arial,sans-serif;margin:16px 0}
 .cta{display:block;width:100%;border:0;border-radius:30px;background:#9e5c70;color:white;padding:15px;font:12px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
-.small{font:11px/1.5 Arial,sans-serif;color:#817579;margin-top:12px}
-footer{text-align:center;padding:25px;font:11px Arial,sans-serif;color:#927f84}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static}.scene{height:350px}.controls{padding:18px}}
-</style>
-</head>
+.small{font:11px/1.5 Arial,sans-serif;color:#817579;margin-top:12px}footer{text-align:center;padding:25px;font:11px Arial,sans-serif;color:#927f84}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static}.scene{min-height:340px}#bouquetImage{height:320px}.controls{padding:18px}}
+</style></head>
 <body>
 <header><div class="brand">The Pretty Arrangements</div><div class="tag">Thoughtfully arranged · Beautifully remembered</div></header>
-<main>
-<section class="intro"><h1>Build Your Own Bouquet</h1><p>Choose your roses, wrapping and finishing touches to create something special.</p></section>
+<main><section class="intro"><h1>Build Your Own Bouquet</h1><p>Choose your roses, wrapping and finishing touches to create something special.</p></section>
 <div class="layout">
-<section class="preview">
-<div class="preview-head"><span>Your bouquet preview</span><span id="previewCount">25 roses</span></div>
-<div class="scene"><div class="bouquet"><div class="wrapper" id="wrapper"></div><div class="stems" id="roses"></div><div class="ribbon" id="ribbon"></div></div></div>
-<p class="preview-note">Your selections update the design preview.</p>
-</section>
+<section class="preview"><div class="preview-head"><span>Your bouquet preview</span><span id="previewCount">25 roses</span></div>
+<div class="scene"><img id="bouquetImage" src="images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png" alt="Bouquet of 25 red roses"></div>
+<p class="preview-note">Your bouquet photo updates when you change the rose color or quantity.</p></section>
 <section class="controls">
-<p class="step">01 · Rose quantity</p><h2>How many roses?</h2>
-<div class="choices" id="quantity">
-<button class="choice active" data-value="25">25 roses</button><button class="choice" data-value="50">50 roses</button><button class="choice" data-value="75">75 roses</button><button class="choice" data-value="100">100 roses</button>
-</div>
-<p class="step">02 · Flower color</p><h2>Choose your roses</h2>
-<div class="choices" id="color">
-<button class="choice active" data-value="Red"><i class="swatch" style="background:#c8324e"></i>Red</button>
-<button class="choice" data-value="Pink"><i class="swatch" style="background:#ed9caf"></i>Pink</button>
-<button class="choice" data-value="White"><i class="swatch" style="background:#fff;border-color:#ccc"></i>White</button>
-<button class="choice" data-value="Mixed"><i class="swatch" style="background:linear-gradient(90deg,#c8324e 50%,#ed9caf 50%)"></i>Mixed</button>
-</div>
-<p class="step">03 · Wrapping</p><h2>Select your wrapping</h2>
-<div class="choices" id="wrap">
-<button class="choice active" data-value="Black">Black</button><button class="choice" data-value="Pink">Pink</button><button class="choice" data-value="White">White</button><button class="choice" data-value="Red">Red</button>
-</div>
+<p class="step">01 · Rose quantity</p><h2>How many roses?</h2><div class="choices" id="quantity">
+<button class="choice active" data-value="25">25 roses</button><button class="choice" data-value="50">50 roses</button><button class="choice" data-value="75">75 roses</button><button class="choice" data-value="100">100 roses</button></div>
+<p class="step">02 · Flower color</p><h2>Choose your roses</h2><div class="choices" id="color">
+<button class="choice active" data-value="Red"><i class="swatch" style="background:#c8324e"></i>Red</button><button class="choice" data-value="Pink"><i class="swatch" style="background:#ed9caf"></i>Pink</button><button class="choice" data-value="White"><i class="swatch" style="background:#fff;border-color:#ccc"></i>White</button><button class="choice" data-value="Mixed"><i class="swatch" style="background:linear-gradient(90deg,#c8324e 50%,#ed9caf 50%)"></i>Mixed</button></div>
+<p class="step">03 · Wrapping</p><h2>Select your wrapping</h2><div class="choices" id="wrap">
+<button class="choice active" data-value="Black">Black</button><button class="choice" data-value="Pink">Pink</button><button class="choice" data-value="White">White</button><button class="choice" data-value="Red">Red</button></div>
 <p class="step">04 · Finishing touch</p><h2>Make it extra special</h2>
 <select class="field" id="extra"><option>None</option><option>Money arrangement</option><option>Butterflies</option><option>Personalized ribbon</option><option>Custom message</option></select>
 <input class="field" id="message" placeholder="Personalized message (optional)" maxlength="100">
-<div class="summary" id="summary"></div>
-<button class="cta" id="order">Request this arrangement</button>
+<div class="summary" id="summary"></div><button class="cta" id="order">Request this arrangement</button>
 <p class="small">This is a design request, not a paid order. Final pricing, availability and delivery/pickup details will be confirmed with you.</p>
-</section></div></main>
-<footer>© The Pretty Arrangements · Raleigh–Durham, NC</footer>
+</section></div></main><footer>© The Pretty Arrangements · Raleigh–Durham, NC</footer>
 <script>
 const state={quantity:25,color:'Red',wrap:'Black',extra:'None'};
-const colors={Red:['#71182b','#a9233e','#d64b62','#f07d8f'],Pink:['#9e5269','#d97891','#f0a9bb','#ffd2dc'],White:['#b6a9a5','#ded8d4','#fffaf2','#ffffff']};
-const wrapColors={Black:'#28242a',Pink:'#eebdca',White:'#f8f4ef',Red:'#a92740'};
+const imageBase='images/the_pretty_arrangement_16_individual_rose_photos/';
 function draw(){
  const count=state.quantity;document.getElementById('previewCount').textContent=count+' roses';
- const box=document.getElementById('roses');box.innerHTML='';
- const visualCount={25:19,50:31,75:43,100:55}[count];
- const size={25:25,50:27,75:29,100:31}[count];
- box.style.width=({25:'58%',50:'68%',75:'78%',100:'88%'})[count];
- box.style.height=({25:'145px',50:'165px',75:'185px',100:'205px'})[count];
- for(let i=0;i<visualCount;i++){
-  const r=document.createElement('span');r.className='rose';r.style.setProperty('--size',size+'px');
-  let c=colors[state.color==='Mixed'?(i%2?'Pink':'Red'):state.color]||colors.Red;
-  r.style.background=`radial-gradient(circle at 50% 50%,${c[0]} 0 10%,${c[1]} 11% 25%,${c[2]} 26% 45%,${c[3]} 46% 62%,${c[1]} 63% 78%,${c[0]} 79%)`;
-  box.appendChild(r);
- }
- document.getElementById('wrapper').style.setProperty('--wrap',wrapColors[state.wrap]);
- document.getElementById('ribbon').style.background=state.wrap==='Black'?'#e8b6c5':state.wrap==='White'?'#d9b7a2':state.wrap==='Red'?'#f1c0c9':'#fff2f5';
+ const path=`${imageBase}${state.color.toLowerCase()}_${count}_roses.png`;
+ const img=document.getElementById('bouquetImage');img.src=path;img.alt=`Bouquet of ${count} ${state.color.toLowerCase()} roses`;
+ img.onerror=()=>{img.alt='Bouquet photo could not be loaded. Please check the image filename.';};
  document.getElementById('summary').innerHTML=`<strong>Your design</strong><br>${state.quantity} ${state.color.toLowerCase()} roses<br>${state.wrap} wrapping<br>${state.extra}${document.getElementById('message').value?'<br>Message: '+escapeHtml(document.getElementById('message').value):''}`;
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-['quantity','color','wrap'].forEach(group=>document.getElementById(group).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state[group]=group==='quantity'?Number(b.dataset.value):b.dataset.value;document.querySelectorAll('#'+group+' .choice').forEach(x=>x.classList.toggle('active',x===b));draw();}));
+['quantity','color','wrap'].forEach(group=>document.getElementById(group).addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;state[group]=group==='quantity'?Number(b.dataset.value):b.dataset.value;
+ document.querySelectorAll('#'+group+' .choice').forEach(x=>x.classList.toggle('active',x===b));draw();
+}));
 document.getElementById('extra').addEventListener('change',e=>{state.extra=e.target.value;draw()});
 document.getElementById('message').addEventListener('input',draw);
-document.getElementById('order').addEventListener('click',()=>{const msg=document.getElementById('message').value;const body=`Hello The Pretty Arrangements! I'd like to request this arrangement:\\n\\n${state.quantity} ${state.color} roses\\n${state.wrap} wrapping\\nAdd-on: ${state.extra}\\nMessage: ${msg||'None'}\\n\\nPlease let me know the price and availability.`;location.href='mailto:theredpetalvault@gmail.com?subject='+encodeURIComponent('Custom bouquet request')+'&body='+encodeURIComponent(body)});
+document.getElementById('order').addEventListener('click',()=>{
+ const msg=document.getElementById('message').value;
+ const body=`Hello The Pretty Arrangements! I'd like to request this arrangement:\n\n${state.quantity} ${state.color} roses\n${state.wrap} wrapping\nAdd-on: ${state.extra}\nMessage: ${msg||'None'}\n\nPlease let me know the price and availability.`;
+ location.href='mailto:theredpetalvault@gmail.com?subject='+encodeURIComponent('Custom bouquet request')+'&body='+encodeURIComponent(body);
+});
 draw();
-</script>
-</body></html>
+</script></body></html>
