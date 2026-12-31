@@ -219,20 +219,45 @@ main{max-width:1320px!important}
 @media(max-width:760px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(4n+2),#roseColors .rose-choice:nth-child(4n){margin-top:6px!important}#flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}#flowers .check-option:nth-child(2n+2){margin-top:6px!important}}
 @media(max-width:480px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(3n+2){margin-top:6px!important}#roseColors .rose-choice:nth-child(3n+1),#roseColors .rose-choice:nth-child(3n){margin-top:0!important}#finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}#finishing .check-option:nth-child(2n+2),#extras .check-option:nth-child(2n+2){margin-top:6px!important}}
 
-/* Final rose-color layout correction: compact circles, fixed columns, no overlap */
+/* Unified layout: readable rose colors and aligned option cards */
 #roseColors{width:100%!important;min-width:0!important}
-#roseColors .color-grid{display:grid!important;width:100%!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px 4px!important;align-items:start!important;justify-items:center!important}
-#roseColors .rose-choice{width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:4px 1px!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;box-sizing:border-box!important}
-#roseColors .rose-choice img{width:34px!important;height:34px!important;max-width:100%!important;flex:0 0 34px!important}
-#roseColors .rose-choice span{font-size:9px!important;line-height:1.15!important;text-align:center!important;overflow-wrap:anywhere!important}
-#roseColors .rose-choice .seasonal-tag{font-size:8px!important;line-height:1.1!important}
+#roseColors .color-grid{display:grid!important;width:100%!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px 6px!important;align-items:start!important;justify-items:center!important}
+#roseColors .rose-choice{width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:4px 1px!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;box-sizing:border-box!important}
+#roseColors .rose-choice img{width:50px!important;height:50px!important;max-width:100%!important;flex:0 0 50px!important;border-radius:50%!important;object-fit:cover!important}
+#roseColors .rose-choice span{font-size:10px!important;line-height:1.2!important;text-align:center!important;overflow-wrap:anywhere!important}
+#roseColors .rose-choice .seasonal-tag{font-size:9px!important;line-height:1.1!important}
+#flowers,#finishing,#extras{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important;padding:0!important}
+#flowers{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#flowers .check-option,#finishing .check-option,#extras .check-option{
+ width:100%!important;min-width:0!important;min-height:92px!important;height:100%!important;
+ box-sizing:border-box!important;margin:0!important;padding:10px 8px!important;
+ display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;align-content:center!important;align-items:center!important;
+ gap:5px 8px!important;transform:none!important;
+}
+#flowers .option-image-slot,#finishing .option-image-slot,#extras .option-image-slot{
+ grid-column:1!important;grid-row:1 / span 2!important;width:38px!important;height:48px!important;
+ flex:0 0 38px!important;box-sizing:border-box!important;
+}
+#flowers .check-option input,#finishing .check-option input,#extras .check-option input{
+ grid-column:2!important;grid-row:1!important;margin:0!important;justify-self:start!important;
+}
+#flowers .option-copy,#finishing .option-copy,#extras .option-copy{
+ grid-column:2!important;grid-row:2!important;min-width:0!important;overflow-wrap:anywhere!important;
+}
+#flowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{font-size:11px!important;line-height:1.25!important}
+#flowers .option-copy small,#finishing .option-copy small,#extras .option-copy small{font-size:9px!important;line-height:1.2!important}
+#flowers .check-option:nth-child(n),#finishing .check-option:nth-child(n),#extras .check-option:nth-child(n){transform:none!important;margin:0!important}
 @media(max-width:760px){
- #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 5px!important}
- #roseColors .rose-choice img{width:36px!important;height:36px!important;flex-basis:36px!important}
+ #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 6px!important}
+ #flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #flowers .check-option,#finishing .check-option,#extras .check-option{min-height:88px!important}
 }
 @media(max-width:480px){
- #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 5px!important}
- #roseColors .rose-choice img{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 6px!important}
+ #roseColors .rose-choice img{width:46px!important;height:46px!important;flex-basis:46px!important}
+ #flowers,#finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
