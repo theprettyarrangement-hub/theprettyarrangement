@@ -47,6 +47,11 @@ footer{text-align:center;border-top:1px solid var(--line);padding:32px 18px 38px
 .collection-card:nth-child(5){grid-column:3}
 .collection-card:nth-child(6){grid-column:2 / 4}
 @media(max-width:760px){.collection-heading-row{grid-template-columns:1fr;gap:12px}.collection-heading-row .collection-intro{justify-self:start}.collection-grid{grid-template-columns:1fr 1fr}.collection-card:first-child{grid-row:auto;min-height:240px}.collection-card:nth-child(4),.collection-card:nth-child(5),.collection-card:nth-child(6){grid-column:auto}.collection-card{min-height:220px}}
+.most-loved-heading{grid-template-columns:1fr auto;align-items:end}
+.most-loved-heading .section-heading h2 em{font-family:Allura,cursive;font-style:normal;color:#b78391;font-size:1.15em}
+.shop-all-link{display:inline-flex;align-items:center;gap:12px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #b78391;color:#684650;text-decoration:none;font:9px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;white-space:nowrap}
+.shop-all-link span{font-size:16px;line-height:10px;color:#b78391}
+@media(max-width:760px){.most-loved-heading{grid-template-columns:1fr auto;align-items:end}.shop-all-link{font-size:8px;letter-spacing:1px;margin-bottom:5px}}
 body{background:#f8f5f0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet"></head>
@@ -67,7 +72,7 @@ body{background:#f8f5f0}
 <a class="collection-card" href="bouquets.html#celebrations"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_50_roses.png" alt="Pink celebration rose bouquet"><div class="collection-copy"><h3>Celebrations in Bloom</h3><p>Birthdays &amp; Anniversaries</p></div></a>
 <a class="collection-card" href="bouquets.html#mens-gift-bouquets"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_50_roses.png" alt="Red rose gift bouquet"><div class="collection-copy"><h3>Men's Gift Bouquets</h3><p>Thoughtful Gifts for Him</p></div></a>
 </div></section>
-<section class="section"><div class="section-heading"><div class="eyebrow">Customer favorites</div><h2>Most Loved</h2></div><div class="product-grid">
+<section class="section"><div class="collection-heading-row most-loved-heading"><div class="section-heading"><h2>Most <em>loved</em></h2></div><a class="shop-all-link" href="bouquets.html">Shop all <span aria-hidden="true">→</span></a></div><div class="product-grid">
 <a class="product-card" href="bouquets.html#scarlet-romance"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="The Scarlet Romance red roses"></div><h3>The Scarlet Romance</h3><p>Classic Red</p></a>
 <a class="product-card" href="bouquets.html#blush-ivory"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Blush and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory</p></a>
 <a class="product-card" href="bouquets.html#happy-birthday"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="Happy Birthday rose arrangement"></div><h3>Happy Birthday</h3><p>Birthday Glam</p></a>
