@@ -147,206 +147,33 @@ main{max-width:1320px!important}
 
 </main>
 <footer>THE PRETTY ARRANGEMENTS<br>Raleigh–Durham, North Carolina · theprettyarrangement@gmail.com<br><span style="font-family:Georgia,serif;font-style:italic;font-size:22px;letter-spacing:0;color:#a47785">With love, always.</span></footer>
+
 <script>
 const freshPrices={25:70,36:100,50:130,75:215,100:265,125:315,150:365,200:475};
 const foamPrices={25:55,36:80,50:100,75:150,100:195};
-const freshColorGroups=[['Natural Roses',['Red','Pink','Hot Pink','White','Lavender','Yellow','Royal Blue']],['Seasonal Roses',['Blush','Ivory','Peach','Burgundy']]];\nconst freshColors=freshColorGroups.flatMap(group=>group[1]);
+const freshColorGroups=[['Natural Roses',['Red','Pink','Hot Pink','White','Lavender','Yellow','Royal Blue']],['Seasonal Roses',['Blush','Ivory','Peach','Burgundy']]];
+const freshColors=freshColorGroups.flatMap(group=>group[1]);
 const foamColors=['White','Pink','Hot Pink','Red','Burgundy','Orange','Peach','Yellow','Mint Green','Lavender','Purple','Black','Royal Blue','Ivory'];
 const flowerOptions=[['Stargazer Lilies',25,'🌺'],['White Lilies',25,'🤍'],['Baby’s Breath',10,'✿'],['Greenery',8,'🌿']];
 const premiumFlowerOptions=[['Ranunculus',23],['Hydrangea',20],['Stock',12],['Carnations',10]];
 const finishingOptions=[['Plushies',7,'🧸'],['Teddy Bears',12,'🧸'],['Character Plushies',18,'🎀'],['Butterflies',5,'🦋'],['Gold Crown',5,'👑'],['Silver Crown',5,'♛'],['Diamond Pins',10,'✧'],['Pearl Pins',10,'🤍'],['Gold Happy Birthday Topper',10,'🎂']];
 const extraOptions=[['Pearl Mesh',10],['Balloon Bundle',25],['Foil Heart Balloons',10]];
-let type='fresh',quantity=25,colors=['Red'],wrap='Pointed Wrap',wrapPrice=0,wrapColor='Blush Pink',ribbonColor='Cream';
-const $=id=>document.getElementById(id),money=n=>'$'+n.toFixed(2);
-function addChecks(id,items){
- $(id).innerHTML=items.map(([name,price,icon])=>'<label class="check-option">'+(icon?'<span class="option-icon" aria-hidden="true">'+icon+'</span>':'')+'<input type="checkbox" data-name="'+name+'" data-price="'+price+'"><span class="option-copy"><strong>'+name+'</strong><small>+$'+price+'</small></span></label>').join('');
- $(id).querySelectorAll('input').forEach(x=>x.addEventListener('change',update));
-}
-function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;const options=Object.entries(prices);$('quantities').innerHTML=options.map(([n,p])=>'<button class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(b=>b.onclick=()=>{quantity=+b.dataset.quantity;renderQuantities();update()});$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
-const roseThumbs={
-'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png',
-'Pink':'images/the_pretty_arrangement_16_individual_rose_photos/pink_25_roses.png',
-'White':'images/the_pretty_arrangement_16_individual_rose_photos/white_25_roses.png',
-'Hot Pink':'images/foam_rose_images/hot_pink.png','Burgundy':'images/foam_rose_images/red.png',
-'Orange':'images/foam_rose_images/orange.png','Peach':'images/foam_rose_images/blush_pink.png',
-'Yellow':'images/foam_rose_images/yellow.png','Mint Green':'images/foam_rose_images/mint_green.png',
-'Lavender':'images/foam_rose_images/lavender.png','Purple':'images/foam_rose_images/purple.png',
-'Black':'images/foam_rose_images/black.png','Royal Blue':'images/foam_rose_images/royal_blue.png',
-'Ivory':'images/foam_rose_images/ivory.png'
-};
-const wrapSwatches=[
-['White','#ffffff','white.svg'],['Tan','#c7a889','tan.svg'],['Blush Pink','#e9b8c7','pink.svg'],
-['Baby Pink','#f3cbd8','light-pink.svg'],['Lavender','#b9a4d1','lavender.svg'],
-['Red','#b52c42','red.svg'],['Black','#252126','black.svg'],['Burgundy','#633943','burgundy.svg'],
-['Purple','#79518f','purple.svg'],['Blue','#6385b5','blue.svg'],['Green','#6e9877','green.svg']
-];
-const ribbonSwatches=[['Cream','#f3eadc'],['Pink','#e9b8c7'],['Red','#b52c42'],['White','#ffffff'],['Black','#252126']];
-function renderColors(){
- const options=type==='fresh'?freshColors:foamColors;
- colors=colors.filter(x=>options.includes(x));if(!colors.length)colors=[options[0]];
- const groups=type==='fresh'?freshColorGroups:[['Foam Rose Colors',options]];\n $('roseColors').innerHTML=groups.map(([heading,names])=>'<div class="rose-color-group"><div class="field-label">'+heading+'</div><div class="color-grid">'+names.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('')+'</div></div>').join('');
- $('roseColors').querySelectorAll('button').forEach(button=>button.onclick=()=>{
-   const color=button.dataset.color;
-   if(colors.includes(color)){if(colors.length>1)colors=colors.filter(x=>x!==color);}
-   else colors.push(color);
-   renderColors();update();
- });
- $('roseColorPreview').innerHTML='<span class="color-preview-label">Your selected rose colors</span>'+colors.map(color=>'<span class="color-preview-dot" title="'+color+'" style="background-image:url(\''+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'\')"></span>').join('');
-}
-function renderSwatches(targetId,selected,callback){
- const choices=targetId==='ribbonSwatches'?ribbonSwatches:wrapSwatches;
- $(targetId).innerHTML=choices.map(([name,color,file])=>'<button type="button" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+(file?';background-image:url(\'images/wrapping-paper/'+file+'\')':'')+'"></span><span>'+name+'</span></button>').join('');
- $(targetId).querySelectorAll('button').forEach(button=>button.onclick=()=>{callback(button.dataset.swatch);renderSwatches(targetId,targetId==='wrapSwatches'?wrapColor:ribbonColor,callback);update()});
-}
-function checked(id){return [...$(id).querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:+x.dataset.price}));}
-function update(){
- const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;
- const flowers=[...checked('flowers'),...checked('premiumFlowers')],finishing=checked('finishing'),extras=checked('extras');
- const ribbonText=$('ribbonText').value.trim(),ribbon= ribbonText?10:0,wrapCost=wrapPrice,extraColorCost=Math.max(0,colors.length-3)*10;
- const selected=[...flowers,...finishing,...extras];
- const total=base+selected.reduce((sum,item)=>sum+item.price,0)+ribbon+wrapCost+extraColorCost;
- const lines=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Extra rose colors',extraColorCost?'+'+money(extraColorCost):'Included'],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+(wrapCost?' · +$'+wrapCost:' · Included')+' · '+wrapColor],['Ribbon',ribbon?'Personal Ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']];
- $('summaryLines').innerHTML=lines.map(([a,b])=>'<div class="summary-line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
- $('total').textContent=money(total);
- const slug=colors[0].toLowerCase().replace(/\\s*\\(seasonal\\)/,'').replace(/\\s+/g,'_');
- const image=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug.replace('mint_green','mint_green')+'_'+quantity+'_roses.png';
- $('preview').src=image;
- $('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png'};
-}
-$('roseType').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.type;$('roseType').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));quantity=25;renderQuantities();renderColors();update()});
-$('wrapStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{wrap=b.dataset.wrap;wrapPrice=+b.dataset.price;$('wrapStyles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));update()});
-$('ribbonText').addEventListener('input',update);
-function addRequest(){
- const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Additional color charge: $'+Math.max(0,colors.length-3)*10,'Flowers & greenery: '+[...checked('flowers'),...checked('premiumFlowers')].map(x=>x.name+' (+'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', '),'Add-ons: '+checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', '),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\\n');
- location.href='mailto:theprettyarrangement@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);
-}
-$('submitRequest').onclick=addRequest;
-addChecks('flowers',flowerOptions);addChecks('premiumFlowers',premiumFlowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);renderSwatches('wrapSwatches',wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonColor,value=>{ribbonColor=value});renderQuantities();renderColors();update();
-</script></body></html>+price+'</small></span></label>').join('');$(id).querySelectorAll('input').forEach(x=>x.addEventListener('change',update));}
-function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;const options=Object.entries(prices);$('quantities').innerHTML=options.map(([n,p])=>'<button class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(b=>b.onclick=()=>{quantity=+b.dataset.quantity;renderQuantities();update()});$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
-const roseThumbs={
-'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png',
-'Pink':'images/the_pretty_arrangement_16_individual_rose_photos/pink_25_roses.png',
-'White':'images/the_pretty_arrangement_16_individual_rose_photos/white_25_roses.png',
-'Hot Pink':'images/foam_rose_images/hot_pink.png','Burgundy':'images/foam_rose_images/red.png',
-'Orange':'images/foam_rose_images/orange.png','Peach':'images/foam_rose_images/blush_pink.png',
-'Yellow':'images/foam_rose_images/yellow.png','Mint Green':'images/foam_rose_images/mint_green.png',
-'Lavender':'images/foam_rose_images/lavender.png','Purple':'images/foam_rose_images/purple.png',
-'Black':'images/foam_rose_images/black.png','Royal Blue':'images/foam_rose_images/royal_blue.png',
-'Ivory':'images/foam_rose_images/ivory.png'
-};
-const wrapSwatches=[
-['White','#ffffff','white.svg'],['Tan','#c7a889','tan.svg'],['Blush Pink','#e9b8c7','pink.svg'],
-['Baby Pink','#f3cbd8','light-pink.svg'],['Lavender','#b9a4d1','lavender.svg'],
-['Red','#b52c42','red.svg'],['Black','#252126','black.svg'],['Burgundy','#633943','burgundy.svg'],
-['Purple','#79518f','purple.svg'],['Blue','#6385b5','blue.svg'],['Green','#6e9877','green.svg']
-];
-const ribbonSwatches=[['Cream','#f3eadc'],['Pink','#e9b8c7'],['Red','#b52c42'],['White','#ffffff'],['Black','#252126']];
-function renderColors(){
- const options=type==='fresh'?freshColors:foamColors;
- colors=colors.filter(x=>options.includes(x));if(!colors.length)colors=[options[0]];
- const groups=type==='fresh'?freshColorGroups:[['Foam Rose Colors',options]];\n $('roseColors').innerHTML=groups.map(([heading,names])=>'<div class="rose-color-group"><div class="field-label">'+heading+'</div><div class="color-grid">'+names.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('')+'</div></div>').join('');
- $('roseColors').querySelectorAll('button').forEach(button=>button.onclick=()=>{
-   const color=button.dataset.color;
-   if(colors.includes(color)){if(colors.length>1)colors=colors.filter(x=>x!==color);}
-   else colors.push(color);
-   renderColors();update();
- });
- $('roseColorPreview').innerHTML='<span class="color-preview-label">Your selected rose colors</span>'+colors.map(color=>'<span class="color-preview-dot" title="'+color+'" style="background-image:url(\''+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'\')"></span>').join('');
-}
-function renderSwatches(targetId,selected,callback){
- const choices=targetId==='ribbonSwatches'?ribbonSwatches:wrapSwatches;
- $(targetId).innerHTML=choices.map(([name,color,file])=>'<button type="button" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+(file?';background-image:url(\'images/wrapping-paper/'+file+'\')':'')+'"></span><span>'+name+'</span></button>').join('');
- $(targetId).querySelectorAll('button').forEach(button=>button.onclick=()=>{callback(button.dataset.swatch);renderSwatches(targetId,targetId==='wrapSwatches'?wrapColor:ribbonColor,callback);update()});
-}
-function checked(id){return [...$(id).querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:+x.dataset.price}));}
-function update(){
- const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;
- const flowers=checked('flowers'),finishing=checked('finishing'),extras=checked('extras');
- const ribbonText=$('ribbonText').value.trim(),ribbon= ribbonText?10:0,wrapCost=wrapPrice,extraColorCost=Math.max(0,colors.length-3)*10;
- const selected=[...flowers,...finishing,...extras];
- const total=base+selected.reduce((sum,item)=>sum+item.price,0)+ribbon+wrapCost+extraColorCost;
- const lines=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Extra rose colors',extraColorCost?'+'+money(extraColorCost):'Included'],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+(wrapCost?' · +$'+wrapCost:' · Included')+' · '+wrapColor],['Ribbon',ribbon?'Personal Ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']];
- $('summaryLines').innerHTML=lines.map(([a,b])=>'<div class="summary-line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
- $('total').textContent=money(total);
- const slug=colors[0].toLowerCase().replace(/\\s*\\(seasonal\\)/,'').replace(/\\s+/g,'_');
- const image=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug.replace('mint_green','mint_green')+'_'+quantity+'_roses.png';
- $('preview').src=image;
- $('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png'};
-}
-$('roseType').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.type;$('roseType').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));quantity=25;renderQuantities();renderColors();update()});
-$('wrapStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{wrap=b.dataset.wrap;wrapPrice=+b.dataset.price;$('wrapStyles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));update()});
-$('ribbonText').addEventListener('input',update);
-function addRequest(){
- const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Additional color charge: $'+Math.max(0,colors.length-3)*10,'Flowers & greenery: '+checked('flowers').map(x=>x.name+' (+$'+x.price+')').join(', '),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', '),'Add-ons: '+checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', '),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\\n');
- location.href='mailto:theprettyarrangement@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);
-}
-$('submitRequest').onclick=addRequest;
-addChecks('flowers',flowerOptions);addChecks('premiumFlowers',premiumFlowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);renderSwatches('wrapSwatches',wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonColor,value=>{ribbonColor=value});renderQuantities();renderColors();update();
-</script></body></html>+x.price+')').join(', '),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', '),'Add-ons: '+checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', '),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\\n');
- location.href='mailto:theprettyarrangement@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);
-}
-$('submitRequest').onclick=addRequest;
-addChecks('flowers',flowerOptions);addChecks('premiumFlowers',premiumFlowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);renderSwatches('wrapSwatches',wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonColor,value=>{ribbonColor=value});renderQuantities();renderColors();update();
-</script></body></html>+price+'</small></span></label>').join('');$(id).querySelectorAll('input').forEach(x=>x.addEventListener('change',update));}
-function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;const options=Object.entries(prices);$('quantities').innerHTML=options.map(([n,p])=>'<button class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(b=>b.onclick=()=>{quantity=+b.dataset.quantity;renderQuantities();update()});$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
-const roseThumbs={
-'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png',
-'Pink':'images/the_pretty_arrangement_16_individual_rose_photos/pink_25_roses.png',
-'White':'images/the_pretty_arrangement_16_individual_rose_photos/white_25_roses.png',
-'Hot Pink':'images/foam_rose_images/hot_pink.png','Burgundy':'images/foam_rose_images/red.png',
-'Orange':'images/foam_rose_images/orange.png','Peach':'images/foam_rose_images/blush_pink.png',
-'Yellow':'images/foam_rose_images/yellow.png','Mint Green':'images/foam_rose_images/mint_green.png',
-'Lavender':'images/foam_rose_images/lavender.png','Purple':'images/foam_rose_images/purple.png',
-'Black':'images/foam_rose_images/black.png','Royal Blue':'images/foam_rose_images/royal_blue.png',
-'Ivory':'images/foam_rose_images/ivory.png'
-};
-const wrapSwatches=[
-['White','#ffffff','white.svg'],['Tan','#c7a889','tan.svg'],['Blush Pink','#e9b8c7','pink.svg'],
-['Baby Pink','#f3cbd8','light-pink.svg'],['Lavender','#b9a4d1','lavender.svg'],
-['Red','#b52c42','red.svg'],['Black','#252126','black.svg'],['Burgundy','#633943','burgundy.svg'],
-['Purple','#79518f','purple.svg'],['Blue','#6385b5','blue.svg'],['Green','#6e9877','green.svg']
-];
-const ribbonSwatches=[['Cream','#f3eadc'],['Pink','#e9b8c7'],['Red','#b52c42'],['White','#ffffff'],['Black','#252126']];
-function renderColors(){
- const options=type==='fresh'?freshColors:foamColors;
- colors=colors.filter(x=>options.includes(x));if(!colors.length)colors=[options[0]];
- const groups=type==='fresh'?freshColorGroups:[['Foam Rose Colors',options]];\n $('roseColors').innerHTML=groups.map(([heading,names])=>'<div class="rose-color-group"><div class="field-label">'+heading+'</div><div class="color-grid">'+names.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('')+'</div></div>').join('');
- $('roseColors').querySelectorAll('button').forEach(button=>button.onclick=()=>{
-   const color=button.dataset.color;
-   if(colors.includes(color)){if(colors.length>1)colors=colors.filter(x=>x!==color);}
-   else colors.push(color);
-   renderColors();update();
- });
- $('roseColorPreview').innerHTML='<span class="color-preview-label">Your selected rose colors</span>'+colors.map(color=>'<span class="color-preview-dot" title="'+color+'" style="background-image:url(\''+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'\')"></span>').join('');
-}
-function renderSwatches(targetId,selected,callback){
- const choices=targetId==='ribbonSwatches'?ribbonSwatches:wrapSwatches;
- $(targetId).innerHTML=choices.map(([name,color,file])=>'<button type="button" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+(file?';background-image:url(\'images/wrapping-paper/'+file+'\')':'')+'"></span><span>'+name+'</span></button>').join('');
- $(targetId).querySelectorAll('button').forEach(button=>button.onclick=()=>{callback(button.dataset.swatch);renderSwatches(targetId,targetId==='wrapSwatches'?wrapColor:ribbonColor,callback);update()});
-}
-function checked(id){return [...$(id).querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:+x.dataset.price}));}
-function update(){
- const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;
- const flowers=checked('flowers'),finishing=checked('finishing'),extras=checked('extras');
- const ribbonText=$('ribbonText').value.trim(),ribbon= ribbonText?10:0,wrapCost=wrapPrice,extraColorCost=Math.max(0,colors.length-3)*10;
- const selected=[...flowers,...finishing,...extras];
- const total=base+selected.reduce((sum,item)=>sum+item.price,0)+ribbon+wrapCost+extraColorCost;
- const lines=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Extra rose colors',extraColorCost?'+'+money(extraColorCost):'Included'],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+(wrapCost?' · +$'+wrapCost:' · Included')+' · '+wrapColor],['Ribbon',ribbon?'Personal Ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']];
- $('summaryLines').innerHTML=lines.map(([a,b])=>'<div class="summary-line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
- $('total').textContent=money(total);
- const slug=colors[0].toLowerCase().replace(/\\s*\\(seasonal\\)/,'').replace(/\\s+/g,'_');
- const image=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug.replace('mint_green','mint_green')+'_'+quantity+'_roses.png';
- $('preview').src=image;
- $('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png'};
-}
-$('roseType').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.type;$('roseType').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));quantity=25;renderQuantities();renderColors();update()});
-$('wrapStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{wrap=b.dataset.wrap;wrapPrice=+b.dataset.price;$('wrapStyles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));update()});
-$('ribbonText').addEventListener('input',update);
-function addRequest(){
- const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Additional color charge: $'+Math.max(0,colors.length-3)*10,'Flowers & greenery: '+checked('flowers').map(x=>x.name+' (+$'+x.price+')').join(', '),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', '),'Add-ons: '+checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', '),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\\n');
- location.href='mailto:theprettyarrangement@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);
-}
-$('submitRequest').onclick=addRequest;
-addChecks('flowers',flowerOptions);addChecks('premiumFlowers',premiumFlowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);renderSwatches('wrapSwatches',wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonColor,value=>{ribbonColor=value});renderQuantities();renderColors();update();
+const wrapSwatches=[['White','#ffffff'],['Tan','#efe3d1'],['Blush Pink','#f2cfd2'],['Baby Pink','#e99bb3'],['Lavender','#cbb7df'],['Red','#d94b5b'],['Black','#292629'],['Gold','#e4c987']];
+const ribbonSwatches=[['Cream','#ead9bd'],['Pink','#edb0c0'],['Red','#b52c42'],['White','#fffdfb'],['Black','#252126']];
+let type='fresh',quantity=25,colors=['Red'],wrap='Pointed wrap',wrapPrice=0,wrapColor='Blush Pink',ribbonColor='Cream';
+const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
+function checked(id){const node=$(id);return node?[...node.querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:Number(x.dataset.price)})):[];}
+function addChecks(id,items){const node=$(id);node.innerHTML=items.map(([name,price,icon])=>'<label class="check-option">'+(icon?'<span class="option-icon" aria-hidden="true">'+icon+'</span>':'')+'<input type="checkbox" data-name="'+name+'" data-price="'+price+'"><span class="option-copy"><strong>'+name+'</strong><small>+$'+price+'</small></span></label>').join('');node.querySelectorAll('input').forEach(input=>input.addEventListener('change',update));}
+function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;$('quantities').innerHTML=Object.entries(prices).map(([n,p])=>'<button type="button" class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{quantity=Number(button.dataset.quantity);renderQuantities();update();}));$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
+const roseThumbs={'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png','Pink':'images/the_pretty_arrangement_16_individual_rose_photos/pink_25_roses.png','White':'images/the_pretty_arrangement_16_individual_rose_photos/white_25_roses.png','Hot Pink':'images/foam_rose_images/hot_pink.png','Burgundy':'images/foam_rose_images/red.png','Orange':'images/foam_rose_images/orange.png','Peach':'images/foam_rose_images/blush_pink.png','Blush':'images/foam_rose_images/blush_pink.png','Yellow':'images/foam_rose_images/yellow.png','Mint Green':'images/foam_rose_images/mint_green.png','Lavender':'images/foam_rose_images/lavender.png','Purple':'images/foam_rose_images/purple.png','Black':'images/foam_rose_images/black.png','Royal Blue':'images/foam_rose_images/royal_blue.png','Ivory':'images/foam_rose_images/ivory.png'};
+function renderColors(){const options=type==='fresh'?freshColors:foamColors;colors=colors.filter(color=>options.includes(color));if(!colors.length)colors=[options[0]];const groups=type==='fresh'?freshColorGroups:[['Foam Rose Colors',options]];$('roseColors').innerHTML=groups.map(([heading,names])=>'<div class="rose-color-group"><div class="field-label">'+heading+'</div><div class="color-grid">'+names.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('')+'</div></div>').join('');$('roseColors').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{const color=button.dataset.color;if(colors.includes(color)){if(colors.length>1)colors=colors.filter(item=>item!==color);}else if(colors.length<3)colors.push(color);else window.alert('You can choose up to three rose colors.');renderColors();update();}));$('roseColorPreview').innerHTML='<span class="color-preview-label">Your selected rose colors</span>'+colors.map(color=>'<span class="color-preview-dot" title="'+color+'" style="background-image:url(\''+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'\')"></span>').join('');}
+function renderSwatches(targetId,choices,selected,callback){const node=$(targetId);node.innerHTML=choices.map(([name,color])=>'<button type="button" aria-label="'+name+'" title="'+name+'" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+'"></span><span>'+name+'</span></button>').join('');node.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{callback(button.dataset.swatch);renderSwatches(targetId,choices,button.dataset.swatch,callback);update();}));}
+function update(){const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;const flowers=[...checked('flowers'),...checked('premiumFlowers')],finishing=checked('finishing'),extras=checked('extras');const ribbonText=$('ribbonText').value.trim(),ribbonCost=ribbonText?10:0,extraColorCost=Math.max(0,colors.length-3)*10;const selected=[...flowers,...finishing,...extras];const total=base+selected.reduce((sum,item)=>sum+item.price,0)+ribbonCost+wrapPrice+extraColorCost;const lines=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+' · '+wrapColor+(wrapPrice?' · +$'+wrapPrice:' · Included')],['Ribbon',ribbonCost?'Personal ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']];$('summaryLines').innerHTML=lines.map(([label,value])=>'<div class="summary-line"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');$('total').textContent=money(total);const slug=colors[0].toLowerCase().replace(/\s+/g,'_');const previewPath=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug+'_'+quantity+'_roses.png';$('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png';};$('preview').src=previewPath;}
+function addRequest(){const flowers=[...checked('flowers'),...checked('premiumFlowers')];const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Flowers & greenery: '+(flowers.map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+(checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Add-ons: '+(checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\n');location.href='mailto:theredpetalvault@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);}
+$('roseType').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{type=button.dataset.type;$('roseType').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));quantity=25;colors=[type==='fresh'?'Red':'Pink'];renderQuantities();renderColors();update();}));
+$('wrapStyles').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{wrap=button.dataset.wrap;wrapPrice=Number(button.dataset.price);$('wrapStyles').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));update();}));
+$('ribbonText').addEventListener('input',update);$('submitRequest').addEventListener('click',addRequest);
+addChecks('flowers',flowerOptions);addChecks('premiumFlowers',premiumFlowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);
+renderSwatches('wrapSwatches',wrapSwatches,wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonSwatches,ribbonColor,value=>ribbonColor=value);
+renderQuantities();renderColors();update();
 </script></body></html>
