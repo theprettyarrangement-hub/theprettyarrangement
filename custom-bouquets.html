@@ -219,46 +219,15 @@ main{max-width:1320px!important}
 @media(max-width:760px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(4n+2),#roseColors .rose-choice:nth-child(4n){margin-top:6px!important}#flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}#flowers .check-option:nth-child(2n+2){margin-top:6px!important}}
 @media(max-width:480px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(3n+2){margin-top:6px!important}#roseColors .rose-choice:nth-child(3n+1),#roseColors .rose-choice:nth-child(3n){margin-top:0!important}#finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}#finishing .check-option:nth-child(2n+2),#extras .check-option:nth-child(2n+2){margin-top:6px!important}}
 
-/* Unified layout: readable rose colors and aligned option cards */
+/* Rose color selector: larger thumbnails with generous breathing room */
 #roseColors{width:100%!important;min-width:0!important}
-#roseColors .color-grid{display:grid!important;width:100%!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px 6px!important;align-items:start!important;justify-items:center!important}
-#roseColors .rose-choice{width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:4px 1px!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;box-sizing:border-box!important}
-#roseColors .rose-choice img{width:50px!important;height:50px!important;max-width:100%!important;flex:0 0 50px!important;border-radius:50%!important;object-fit:cover!important}
-#roseColors .rose-choice span{font-size:10px!important;line-height:1.2!important;text-align:center!important;overflow-wrap:anywhere!important}
-#roseColors .rose-choice .seasonal-tag{font-size:9px!important;line-height:1.1!important}
-#flowers,#finishing,#extras{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important;padding:0!important}
-#flowers{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#flowers .check-option,#finishing .check-option,#extras .check-option{
- width:100%!important;min-width:0!important;min-height:92px!important;height:100%!important;
- box-sizing:border-box!important;margin:0!important;padding:10px 8px!important;
- display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;
- grid-template-rows:auto auto!important;align-content:center!important;align-items:center!important;
- gap:5px 8px!important;transform:none!important;
-}
-#flowers .option-image-slot,#finishing .option-image-slot,#extras .option-image-slot{
- grid-column:1!important;grid-row:1 / span 2!important;width:38px!important;height:48px!important;
- flex:0 0 38px!important;box-sizing:border-box!important;
-}
-#flowers .check-option input,#finishing .check-option input,#extras .check-option input{
- grid-column:2!important;grid-row:1!important;margin:0!important;justify-self:start!important;
-}
-#flowers .option-copy,#finishing .option-copy,#extras .option-copy{
- grid-column:2!important;grid-row:2!important;min-width:0!important;overflow-wrap:anywhere!important;
-}
-#flowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{font-size:11px!important;line-height:1.25!important}
-#flowers .option-copy small,#finishing .option-copy small,#extras .option-copy small{font-size:9px!important;line-height:1.2!important}
-#flowers .check-option:nth-child(n),#finishing .check-option:nth-child(n),#extras .check-option:nth-child(n){transform:none!important;margin:0!important}
-@media(max-width:760px){
- #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 6px!important}
- #flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #flowers .check-option,#finishing .check-option,#extras .check-option{min-height:88px!important}
-}
-@media(max-width:480px){
- #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 6px!important}
- #roseColors .rose-choice img{width:46px!important;height:46px!important;flex-basis:46px!important}
- #flowers,#finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
+#roseColors .color-grid{display:grid!important;width:100%!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px 10px!important;align-items:start!important;justify-items:center!important}
+#roseColors .rose-choice{width:100%!important;min-width:0!important;max-width:100%!important;min-height:98px!important;height:auto!important;margin:0!important;padding:7px 3px!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;box-sizing:border-box!important;border-radius:8px!important}
+#roseColors .rose-choice img{display:block!important;width:62px!important;height:62px!important;max-width:100%!important;flex:0 0 62px!important;border-radius:50%!important;object-fit:cover!important}
+#roseColors .rose-choice span{font-size:11px!important;line-height:1.2!important;text-align:center!important;overflow-wrap:anywhere!important}
+#roseColors .rose-choice .seasonal-tag{display:block!important;font-size:9px!important;line-height:1.1!important;margin-top:-2px!important}
+@media(max-width:760px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 8px!important}#roseColors .rose-choice img{width:58px!important;height:58px!important;flex-basis:58px!important}}
+@media(max-width:480px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 6px!important}#roseColors .rose-choice img{width:56px!important;height:56px!important;flex-basis:56px!important}}
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
@@ -303,13 +272,26 @@ function renderColors(){
  const options=type==='fresh'?freshColors:foamColors;
  colors=colors.filter(color=>options.includes(color));
  if(!colors.length)colors=[options[0]];
- const grid=document.createElement('div');grid.className='color-grid';
+ const grid=document.createElement('div');
+ grid.className='color-grid';
  options.forEach(color=>{
-  const button=document.createElement('button');button.type='button';button.className='rose-choice'+(colors.includes(color)?' selected':'');button.dataset.color=color;
-  const img=document.createElement('img');img.src=roseThumbs[color]||'images/foam_rose_images/pink.png';img.alt=color+' roses';
-  const label=document.createElement('span');label.textContent=color;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='rose-choice'+(colors.includes(color)?' selected':'');
+  button.dataset.color=color;
+  const img=document.createElement('img');
+  img.src=roseThumbs[color]||'images/foam_rose_images/pink.png';
+  img.alt=color+' roses';
+  img.loading='lazy';
+  const label=document.createElement('span');
+  label.textContent=color;
   button.append(img,label);
-  if(type==='fresh'&&seasonalRoseColors.includes(color)){const tag=document.createElement('small');tag.className='seasonal-tag';tag.textContent='Seasonal';button.append(tag);}
+  if(type==='fresh'&&seasonalRoseColors.includes(color)){
+   const tag=document.createElement('small');
+   tag.className='seasonal-tag';
+   tag.textContent='Seasonal';
+   button.append(tag);
+  }
   button.addEventListener('click',()=>{
    if(colors.includes(color)){if(colors.length>1)colors=colors.filter(item=>item!==color);}
    else if(colors.length<3)colors.push(color);
@@ -319,7 +301,15 @@ function renderColors(){
   grid.append(button);
  });
  $('roseColors').replaceChildren(grid);
- $('roseColorPreview').textContent='Your selected rose colors: '+colors.join(', ');
+ const preview=$('roseColorPreview');
+ preview.innerHTML='<span class="color-preview-label">Your selected rose colors</span>';
+ colors.forEach(color=>{
+  const dot=document.createElement('span');
+  dot.className='color-preview-dot';
+  dot.title=color;
+  dot.style.backgroundImage='url("'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'")';
+  preview.append(dot);
+ });
 }
 function renderSwatches(targetId,choices,selected,callback){const node=$(targetId);node.innerHTML=choices.map(([name,color])=>'<button type="button" aria-label="'+name+'" title="'+name+'" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+'"></span><span>'+name+'</span></button>').join('');node.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{callback(button.dataset.swatch);renderSwatches(targetId,choices,button.dataset.swatch,callback);update();}));}
 function update(){const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;const flowers=checked('flowers'),finishing=checked('finishing'),extras=checked('extras');const ribbonText=$('ribbonText').value.trim(),ribbonCost=ribbonText?10:0;const total=base+[...flowers,...finishing,...extras].reduce((sum,item)=>sum+item.price,0)+ribbonCost+wrapPrice;$('summaryLines').innerHTML=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+' · '+wrapColor+(wrapPrice?' · +$'+wrapPrice:' · Included')],['Ribbon',ribbonCost?'Personal ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']].map(([label,value])=>'<div class="summary-line"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');$('total').textContent=money(total);const slug=colors[0].toLowerCase().replace(/\s+/g,'_');const previewPath=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug+'_'+quantity+'_roses.png';$('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png';};$('preview').src=previewPath;}
