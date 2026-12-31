@@ -46,6 +46,38 @@ main{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}.intro{text-a
 
 /* Shared warm ivory storefront background */
 html,body{background:#f8f5f0!important}
+
+/* Custom builder styling based on the supplied design reference */
+html,body{background:#fbf6f2!important}
+.step-card{padding:22px 0 26px!important;border:0!important;background:transparent!important}
+.step-number{display:flex!important;align-items:center;gap:26px!important;margin:0 0 24px!important;color:#30242a!important;font:600 15px/1.2 Arial,sans-serif!important;letter-spacing:5px!important;text-transform:uppercase!important}
+.step-badge{width:62px;height:62px;min-width:62px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f8e8eb;color:#9c3158;font:700 25px Georgia,serif;letter-spacing:0}
+.step-card h2{display:none}
+.step-card>p{display:none}
+.step-price{font-size:17px;letter-spacing:0;color:#806e70;margin-left:10px}
+.check-grid{display:flex!important;flex-wrap:wrap!important;gap:18px!important}
+.check-option{position:relative;display:flex!important;align-items:center!important;gap:16px!important;min-height:104px!important;width:calc(50% - 9px)!important;padding:16px 20px!important;border:2px solid #e9ddda!important;background:#fff!important;font:18px/1.35 Arial,sans-serif!important}
+.check-option:has(input:checked){background:#f8e9eb!important;border:4px solid #9d3157!important;padding:14px 18px!important}
+.check-option input{order:3;margin-left:auto!important;transform:scale(1.05)!important}
+.option-icon{font-size:34px;line-height:1;min-width:52px;text-align:center}
+.option-copy strong{font:19px/1.35 Arial,sans-serif!important}
+.option-copy small{display:block;margin-top:3px;color:#7d6e70;font:17px Arial,sans-serif!important}
+.premium-label{margin:28px 0 18px;font:600 17px Arial,sans-serif;color:#30242a}
+.premium-label span{font-weight:400;color:#806e70}
+.premium-grid .check-option{width:calc(50% - 9px)!important}
+.wrap-style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;margin-bottom:36px}
+.wrap-style-grid .choice{min-height:120px;border:2px solid #e9ddda!important;border-radius:0!important;background:#fff!important;padding:22px 25px!important;text-align:left;font:20px Arial,sans-serif!important;color:#30242a!important}
+.wrap-style-grid .choice.active{border:5px solid #9d3157!important;background:#f8e9eb!important;box-shadow:none!important;padding:19px 22px!important}
+.wrap-style-grid .choice:nth-child(3){grid-column:1/span 1}
+.wrap-style-grid .choice small{display:inline;margin-left:10px;font:18px Arial,sans-serif!important;color:#806e70}
+.wrap-color-picker{display:flex!important;flex-wrap:wrap!important;gap:28px!important;align-items:center!important;padding:12px 12px 18px!important}
+.swatch-option{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;border:0!important;background:transparent!important;padding:0!important}
+.swatch-dot{width:58px!important;height:58px!important;border:2px solid #d8d5d2!important;border-radius:50%!important;box-shadow:none!important}
+.swatch-option.selected .swatch-dot{outline:3px solid #9d3157!important;outline-offset:4px!important}
+.swatch-option>span:last-child{display:none}
+.ribbon-message{width:100%!important;min-height:88px!important;padding:22px 28px!important;border:2px solid #e9ddda!important;background:#fff!important;font:22px Arial,sans-serif!important;margin:0 0 28px!important}
+.finishing-grid .check-option{min-height:120px!important}
+@media(max-width:650px){.step-number{gap:16px!important;letter-spacing:3px!important}.step-badge{width:48px;height:48px;min-width:48px}.check-option,.premium-grid .check-option{width:100%!important}.wrap-style-grid{grid-template-columns:1fr}.wrap-style-grid .choice:nth-child(3){grid-column:auto}.wrap-color-picker{gap:20px!important}.swatch-dot{width:48px!important;height:48px!important}}
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
@@ -56,11 +88,11 @@ html,body{background:#f8f5f0!important}
 <section class="step-card"><div class="step-number">01 · Choose Your Roses</div><h2>What type of roses would you like for your bouquet?</h2><p>Choose fresh, natural roses or long-lasting foam roses to begin designing your bouquet.</p><div class="choice-grid" id="roseType"><button class="choice active" data-type="fresh">Fresh Roses<small>Natural flowers</small></button><button class="choice" data-type="foam">Foam Roses<small>Long-lasting keepsake</small></button></div></section>
 <section class="step-card"><div class="step-number">02 · How Many Roses?</div><h2>Choose your rose quantity</h2><p id="quantityHint">Select the number of fresh roses for your bouquet.</p><div class="choice-grid" id="quantities"></div></section>
 <section class="step-card"><div class="step-number">03 · Choose Your Rose Colors</div><h2>Choose your rose colors</h2><p>Choose up to three rose colors. Each additional color is +$10. Seasonal shades are subject to availability.</p><div class="color-preview-row" id="roseColorPreview" aria-live="polite"><span class="color-preview-label">Your selected rose colors</span></div><div class="color-grid" id="roseColors"></div></section>
-<section class="step-card"><div class="step-number">04 · Flowers &amp; Greenery</div><h2>Add flowers and greenery</h2><p>Choose any additional flowers or greenery you would like included.</p><div class="check-grid" id="flowers"></div></section>
-<section class="step-card"><div class="step-number">05 · Choose Your Wrapping</div><h2>Choose your wrapping style</h2><div class="choice-grid" id="wrapStyles"><button class="choice active" data-wrap="Pointed Wrap" data-price="0">Pointed Wrap<small>Included</small></button><button class="choice" data-wrap="Ruffle Wrap" data-price="10">Ruffle Wrap<small>+$10</small></button><button class="choice" data-wrap="Custom Wrap" data-price="15">Custom Tones<small>+$15</small></button></div><div id="wrapColorArea"><div class="field-label">Choose your wrapping color</div><div class="wrap-color-picker" id="wrapSwatches"></div></div></section>
-<section class="step-card"><div class="step-number">06 · Personalized Ribbon</div><h2>Personalize Your Ribbon</h2><div class="ribbon-prompt"><strong>Personal Ribbon +$10</strong></div><label class="field-label" for="ribbonText">Type a name or a message</label><input class="field ribbon-message" id="ribbonText" maxlength="45" placeholder="Type a name or message" /><div class="field-label">Choose your ribbon color</div><div class="wrap-color-picker" id="ribbonSwatches"></div></section>
-<section class="step-card"><div class="step-number">07 · Finishing Touches</div><h2>Choose your finishing touches</h2><p>Select any extras you would like added to your bouquet.</p><div class="check-grid" id="finishing"></div></section>
-<section class="step-card"><div class="step-number">08</div><h2>Add-Ons &amp; Balloons</h2><div class="check-grid" id="extras"></div></section>
+<section class="step-card"><div class="step-number"><span class="step-badge">04</span><span>Flowers &amp; Greenery</span></div><div class="check-grid" id="flowers"></div><h3 class="premium-label">Premium flowers <span>(added by hand, not shown in the mockup)</span></h3><div class="check-grid premium-grid" id="premiumFlowers"></div></section>
+<section class="step-card"><div class="step-number"><span class="step-badge">05</span><span>Wrapping</span></div><div class="wrap-style-grid" id="wrapStyles"><button class="choice active" data-wrap="Pointed Wrap" data-price="0">Pointed wrap <small>Included</small></button><button class="choice" data-wrap="Ruffle Wrap" data-price="10">Ruffle wrap <small>+$10</small></button><button class="choice" data-wrap="Custom Two-Tone Wrap" data-price="15">Custom two-tone wrap <small>+$15</small></button></div><div id="wrapColorArea"><div class="wrap-color-picker" id="wrapSwatches"></div></div></section>
+<section class="step-card"><div class="step-number"><span class="step-badge">06</span><span>Personalized Ribbon <b class="step-price">+$10</b></span></div><input class="field ribbon-message" id="ribbonText" maxlength="45" placeholder="Type a name or message" aria-label="Personal ribbon name or message" /><div class="wrap-color-picker" id="ribbonSwatches"></div></section>
+<section class="step-card"><div class="step-number"><span class="step-badge">07</span><span>Finishing Touches</span></div><div class="check-grid finishing-grid" id="finishing"></div></section>
+<section class="step-card"><div class="step-number"><span class="step-badge">08</span><span>Add-Ons &amp; Balloons</span></div><div class="check-grid" id="extras"></div></section>
 
 </div>
 <aside class="order-summary"><div class="eyebrow">Your design</div><h2 class="summary-title">Your Bouquet</h2><img class="preview" id="preview" src="images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png" alt="Bouquet preview" /><div id="summaryLines"></div><div class="summary-total"><span>Estimated Total</span><strong id="total">$70.00</strong></div><p class="summary-note">Your selections and estimated total will be included in your bouquet request. Final availability and fulfillment details will be confirmed before your order is accepted.</p><button class="submit" id="submitRequest">Submit Bouquet Request</button><p class="required-note">Submitting a request does not confirm an order or process payment. Full payment is required to confirm an order.</p></aside>
@@ -73,12 +105,74 @@ const freshPrices={25:70,36:100,50:130,75:215,100:265,125:315,150:365,200:475};
 const foamPrices={25:55,36:80,50:100,75:150,100:195};
 const freshColorGroups=[['Natural Roses',['Red','Pink','Hot Pink','White','Lavender','Yellow','Royal Blue']],['Seasonal Roses',['Blush','Ivory','Peach','Burgundy']]];\nconst freshColors=freshColorGroups.flatMap(group=>group[1]);
 const foamColors=['White','Pink','Hot Pink','Red','Burgundy','Orange','Peach','Yellow','Mint Green','Lavender','Purple','Black','Royal Blue','Ivory'];
-const flowerOptions=[['Stargazer Lilies',25],['White Lilies',25],['Baby’s Breath',10],['Greenery',8]];
-const finishingOptions=[['Plushies',7],['Teddy Bears',12],['Character Plushies',18],['Butterflies',5],['Gold Crown',5],['Silver Crown',5],['Diamond Pins',10],['Pearl Pins',10],['Gold Happy Birthday Topper',10]];
+const flowerOptions=[['Stargazer Lilies',25,'🌺'],['White Lilies',25,'🤍'],['Baby’s Breath',10,'✿'],['Greenery',8,'🌿']];
+const premiumFlowerOptions=[['Ranunculus',23],['Hydrangea',20],['Stock',12],['Carnations',10]];
+const finishingOptions=[['Plushies',7,'🧸'],['Teddy Bears',12,'🧸'],['Character Plushies',18,'🎀'],['Butterflies',5,'🦋'],['Gold Crown',5,'👑'],['Silver Crown',5,'♛'],['Diamond Pins',10,'✧'],['Pearl Pins',10,'🤍'],['Gold Happy Birthday Topper',10,'🎂']];
 const extraOptions=[['Pearl Mesh',10],['Balloon Bundle',25],['Foil Heart Balloons',10]];
 let type='fresh',quantity=25,colors=['Red'],wrap='Pointed Wrap',wrapPrice=0,wrapColor='Blush Pink',ribbonColor='Cream';
 const $=id=>document.getElementById(id),money=n=>'$'+n.toFixed(2);
-function addChecks(id,items){$(id).innerHTML=items.map(([name,price])=>'<label class="check-option"><input type="checkbox" data-name="'+name+'" data-price="'+price+'"><span><strong>'+name+'</strong><small>+$'+price+'</small></span></label>').join('');$(id).querySelectorAll('input').forEach(x=>x.addEventListener('change',update));}
+function addChecks(id,items){$(id).innerHTML=items.map(([name,price,icon])=>'<label class="check-option">'+(icon?'<span class="option-icon" aria-hidden="true">'+icon+'</span>':'')+'<input type="checkbox" data-name="'+name+'" data-price="'+price+'"><span class="option-copy"><strong>'+name+'</strong><small>+$(id).querySelectorAll('input').forEach(x=>x.addEventListener('change',update));}
+function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;const options=Object.entries(prices);$('quantities').innerHTML=options.map(([n,p])=>'<button class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(b=>b.onclick=()=>{quantity=+b.dataset.quantity;renderQuantities();update()});$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
+const roseThumbs={
+'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png',
+'Pink':'images/the_pretty_arrangement_16_individual_rose_photos/pink_25_roses.png',
+'White':'images/the_pretty_arrangement_16_individual_rose_photos/white_25_roses.png',
+'Hot Pink':'images/foam_rose_images/hot_pink.png','Burgundy':'images/foam_rose_images/red.png',
+'Orange':'images/foam_rose_images/orange.png','Peach':'images/foam_rose_images/blush_pink.png',
+'Yellow':'images/foam_rose_images/yellow.png','Mint Green':'images/foam_rose_images/mint_green.png',
+'Lavender':'images/foam_rose_images/lavender.png','Purple':'images/foam_rose_images/purple.png',
+'Black':'images/foam_rose_images/black.png','Royal Blue':'images/foam_rose_images/royal_blue.png',
+'Ivory':'images/foam_rose_images/ivory.png'
+};
+const wrapSwatches=[
+['White','#ffffff','white.svg'],['Tan','#c7a889','tan.svg'],['Blush Pink','#e9b8c7','pink.svg'],
+['Baby Pink','#f3cbd8','light-pink.svg'],['Lavender','#b9a4d1','lavender.svg'],
+['Red','#b52c42','red.svg'],['Black','#252126','black.svg'],['Burgundy','#633943','burgundy.svg'],
+['Purple','#79518f','purple.svg'],['Blue','#6385b5','blue.svg'],['Green','#6e9877','green.svg']
+];
+const ribbonSwatches=[['Cream','#f3eadc'],['Pink','#e9b8c7'],['Red','#b52c42'],['White','#ffffff'],['Black','#252126']];
+function renderColors(){
+ const options=type==='fresh'?freshColors:foamColors;
+ colors=colors.filter(x=>options.includes(x));if(!colors.length)colors=[options[0]];
+ const groups=type==='fresh'?freshColorGroups:[['Foam Rose Colors',options]];\n $('roseColors').innerHTML=groups.map(([heading,names])=>'<div class="rose-color-group"><div class="field-label">'+heading+'</div><div class="color-grid">'+names.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('')+'</div></div>').join('');
+ $('roseColors').querySelectorAll('button').forEach(button=>button.onclick=()=>{
+   const color=button.dataset.color;
+   if(colors.includes(color)){if(colors.length>1)colors=colors.filter(x=>x!==color);}
+   else colors.push(color);
+   renderColors();update();
+ });
+ $('roseColorPreview').innerHTML='<span class="color-preview-label">Your selected rose colors</span>'+colors.map(color=>'<span class="color-preview-dot" title="'+color+'" style="background-image:url(\''+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'\')"></span>').join('');
+}
+function renderSwatches(targetId,selected,callback){
+ const choices=targetId==='ribbonSwatches'?ribbonSwatches:wrapSwatches;
+ $(targetId).innerHTML=choices.map(([name,color,file])=>'<button type="button" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+(file?';background-image:url(\'images/wrapping-paper/'+file+'\')':'')+'"></span><span>'+name+'</span></button>').join('');
+ $(targetId).querySelectorAll('button').forEach(button=>button.onclick=()=>{callback(button.dataset.swatch);renderSwatches(targetId,targetId==='wrapSwatches'?wrapColor:ribbonColor,callback);update()});
+}
+function checked(id){return [...$(id).querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:+x.dataset.price}));}
+function update(){
+ const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;
+ const flowers=[...checked('flowers'),...checked('premiumFlowers')],finishing=checked('finishing'),extras=checked('extras');
+ const ribbonText=$('ribbonText').value.trim(),ribbon= ribbonText?10:0,wrapCost=wrapPrice,extraColorCost=Math.max(0,colors.length-3)*10;
+ const selected=[...flowers,...finishing,...extras];
+ const total=base+selected.reduce((sum,item)=>sum+item.price,0)+ribbon+wrapCost+extraColorCost;
+ const lines=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Extra rose colors',extraColorCost?'+'+money(extraColorCost):'Included'],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+(wrapCost?' · +$'+wrapCost:' · Included')+' · '+wrapColor],['Ribbon',ribbon?'Personal Ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']];
+ $('summaryLines').innerHTML=lines.map(([a,b])=>'<div class="summary-line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('');
+ $('total').textContent=money(total);
+ const slug=colors[0].toLowerCase().replace(/\\s*\\(seasonal\\)/,'').replace(/\\s+/g,'_');
+ const image=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug.replace('mint_green','mint_green')+'_'+quantity+'_roses.png';
+ $('preview').src=image;
+ $('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png'};
+}
+$('roseType').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.type;$('roseType').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));quantity=25;renderQuantities();renderColors();update()});
+$('wrapStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{wrap=b.dataset.wrap;wrapPrice=+b.dataset.price;$('wrapStyles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));update()});
+$('ribbonText').addEventListener('input',update);
+function addRequest(){
+ const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Additional color charge: $'+Math.max(0,colors.length-3)*10,'Flowers & greenery: '+checked('flowers').map(x=>x.name+' (+$'+x.price+')').join(', '),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', '),'Add-ons: '+checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', '),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\\n');
+ location.href='mailto:theprettyarrangement@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);
+}
+$('submitRequest').onclick=addRequest;
+addChecks('flowers',flowerOptions);addChecks('premiumFlowers',premiumFlowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);renderSwatches('wrapSwatches',wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonColor,value=>{ribbonColor=value});renderQuantities();renderColors();update();
+</script></body></html>+price+'</small></span></label>').join('');$(id).querySelectorAll('input').forEach(x=>x.addEventListener('change',update));}
 function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;const options=Object.entries(prices);$('quantities').innerHTML=options.map(([n,p])=>'<button class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(b=>b.onclick=()=>{quantity=+b.dataset.quantity;renderQuantities();update()});$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
 const roseThumbs={
 'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png',
