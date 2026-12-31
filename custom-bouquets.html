@@ -118,8 +118,7 @@ function update(){
 $('roseType').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.type;$('roseType').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));quantity=type==='fresh'?25:25;renderQuantities();renderColors();if(type==='fresh'&&$('fulfillment').value==='Shipping')$('fulfillment').value='Pickup';update()});
 $('wrapStyles').querySelectorAll('button').forEach(b=>b.onclick=()=>{wrap=b.dataset.wrap;wrapPrice=+b.dataset.price;$('wrapStyles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));update()});
 $('ribbon').onchange=update;
-['wrapColor','ribbonColor','ribbonText','cardMessage','fulfillment','orderDate','orderTime','address','customerName','customerEmail'].forEach(id=>$(id).addEventListener('input',update));
-$('fulfillment').onchange=update;
+['ribbonText','cardMessage'].forEach(id=>$(id).addEventListener('input',update));
 function addRequest(){
  const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Additional color charge: $'+Math.max(0,colors.length-3)*10,'Flowers & greenery: '+checked('flowers').map(x=>x.name+' (+$'+x.price+')').join(', '),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbon').checked?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'No'),'Finishing touches: '+checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', '),'Add-ons: '+checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', '),'Card message: '+$('cardMessage').value,'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\\n');
  location.href='mailto:theprettyarrangement@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);
