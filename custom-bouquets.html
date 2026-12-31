@@ -192,17 +192,6 @@ main{max-width:1320px!important}
  #finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
-/* Rose color selector: solid swatches, independent of other option cards. */
-#roseColors .color-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:20px 14px!important;align-items:start!important}
-#roseColors .rose-color-option{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;width:100%!important;min-height:104px!important;padding:8px 4px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:var(--ink)!important;cursor:pointer!important}
-#roseColors .rose-color-dot{display:block!important;flex:0 0 62px!important;width:62px!important;height:62px!important;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 0 0 1px #d9c6cc!important}
-#roseColors .rose-color-option[data-color="White"] .rose-color-dot{box-shadow:0 0 0 1px #cfc2c6!important}
-#roseColors .rose-color-option.selected{background:#f8e8ed!important;border-color:#d99bad!important}
-#roseColors .rose-color-option.selected .rose-color-dot{box-shadow:0 0 0 3px #d78fa3!important}
-#roseColors .rose-color-label{display:block!important;font-size:12px!important;line-height:1.25!important;text-align:center!important;overflow-wrap:anywhere!important}
-#roseColors .seasonal-tag{display:block!important;margin-top:-5px!important;font-size:10px!important;line-height:1.1!important;color:var(--muted)!important}
-@media(max-width:800px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 10px!important}}
-@media(max-width:520px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 8px!important}#roseColors .rose-color-dot{flex-basis:58px!important;width:58px!important;height:58px!important}}
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
@@ -212,7 +201,7 @@ main{max-width:1320px!important}
 <div class="steps">
 <section class="step-card"><div class="step-number">01 · Choose Your Roses</div><h2>What type of roses would you like for your bouquet?</h2><p>Choose fresh, natural roses or long-lasting foam roses to begin designing your bouquet.</p><div class="choice-grid" id="roseType"><button class="choice active" data-type="fresh">Fresh Roses<small>Natural flowers</small></button><button class="choice" data-type="foam">Foam Roses<small>Long-lasting keepsake</small></button></div></section>
 <section class="step-card"><div class="step-number">02 · How Many Roses?</div><h2>Choose your rose quantity</h2><p id="quantityHint">Select the number of fresh roses for your bouquet.</p><div class="choice-grid" id="quantities"></div></section>
-<section class="step-card"><div class="step-number">03 · Choose Your Rose Colors</div><h2>Choose your rose colors</h2><p>Choose up to three rose colors. Each additional color is +$10. Seasonal shades are subject to availability.</p><div class="color-preview-row" id="roseColorPreview" aria-live="polite"><span class="color-preview-label">Your selected rose colors</span></div><div class="color-grid" id="roseColors"></div></section>
+<section class="step-card"><div class="step-number">03 · Choose Your Rose Colors</div><h2>Choose your rose colors</h2><p>Choose up to three rose colors. Each additional color is +$10. Seasonal shades are subject to availability.</p><div class="color-grid" id="roseColors"></div></section>
 <section class="step-card"><div class="step-number"><span class="step-badge">04</span><span>Flowers &amp; Greenery</span></div><div class="check-grid" id="flowers"></div></section>
 <section class="step-card"><div class="step-number"><span class="step-badge">05</span><span>Wrapping</span></div><div class="wrap-style-grid" id="wrapStyles"><button class="choice active" data-wrap="Pointed Wrap" data-price="0">Pointed wrap <small>Included</small></button><button class="choice" data-wrap="Ruffle Wrap" data-price="10">Ruffle wrap <small>+$10</small></button><button class="choice" data-wrap="Custom Two-Tone Wrap" data-price="15">Custom two-tone wrap <small>+$15</small></button></div><div id="wrapColorArea"><div class="wrap-color-picker" id="wrapSwatches"></div></div></section>
 <section class="step-card"><div class="step-number"><span class="step-badge">06</span><span>Personalized Ribbon <b class="step-price">+$10</b></span></div><input class="field ribbon-message" id="ribbonText" maxlength="45" placeholder="Type a name or message" aria-label="Personal ribbon name or message" /><div class="wrap-color-picker" id="ribbonSwatches"></div></section>
@@ -247,47 +236,30 @@ function renderColors(){
  const options=type==='fresh'?freshColors:foamColors;
  colors=colors.filter(color=>options.includes(color));
  if(!colors.length)colors=[options[0]];
- const grid=document.createElement('div');
- grid.className='color-grid';
+ const picker=document.createElement('div');
+ picker.className='wrap-color-picker';
  options.forEach(color=>{
   const button=document.createElement('button');
   button.type='button';
-  button.className='rose-color-option'+(colors.includes(color)?' selected':'');
+  button.className='swatch-option'+(colors.includes(color)?' selected':'');
   button.dataset.color=color;
   button.setAttribute('aria-label',color+(type==='fresh'&&seasonalRoseColors.includes(color)?', seasonal':''));
-  button.setAttribute('aria-pressed',String(colors.includes(color)));
+  button.title=color+(type==='fresh'&&seasonalRoseColors.includes(color)?' · Seasonal':'');
   const dot=document.createElement('span');
-  dot.className='rose-color-dot';
+  dot.className='swatch-dot';
   dot.style.backgroundColor=roseColorHex[color]||'#e8a0b4';
   const label=document.createElement('span');
-  label.className='rose-color-label';
   label.textContent=color;
   button.append(dot,label);
-  if(type==='fresh'&&seasonalRoseColors.includes(color)){
-   const tag=document.createElement('small');
-   tag.className='seasonal-tag';
-   tag.textContent='Seasonal';
-   button.append(tag);
-  }
   button.addEventListener('click',()=>{
    if(colors.includes(color)){if(colors.length>1)colors=colors.filter(item=>item!==color);}
    else if(colors.length<3)colors.push(color);
    else window.alert('You can choose up to three rose colors.');
    renderColors();update();
   });
-  grid.append(button);
+  picker.append(button);
  });
- $('roseColors').replaceChildren(grid);
- const preview=$('roseColorPreview');
- preview.innerHTML='<span class="color-preview-label">Your selected rose colors</span>';
- colors.forEach(color=>{
-  const dot=document.createElement('span');
-  dot.className='color-preview-dot';
-  dot.title=color;
-  dot.style.backgroundColor=roseColorHex[color]||'#e8a0b4';
-  dot.style.backgroundImage='none';
-  preview.append(dot);
- });
+ $('roseColors').replaceChildren(picker);
 }
 function renderSwatches(targetId,choices,selected,callback){const node=$(targetId);node.innerHTML=choices.map(([name,color])=>'<button type="button" aria-label="'+name+'" title="'+name+'" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+'"></span><span>'+name+'</span></button>').join('');node.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{callback(button.dataset.swatch);renderSwatches(targetId,choices,button.dataset.swatch,callback);update();}));}
 function update(){const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;const flowers=checked('flowers'),finishing=checked('finishing'),extras=checked('extras');const ribbonText=$('ribbonText').value.trim(),ribbonCost=ribbonText?10:0;const total=base+[...flowers,...finishing,...extras].reduce((sum,item)=>sum+item.price,0)+ribbonCost+wrapPrice;$('summaryLines').innerHTML=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+' · '+wrapColor+(wrapPrice?' · +$'+wrapPrice:' · Included')],['Ribbon',ribbonCost?'Personal ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']].map(([label,value])=>'<div class="summary-line"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');$('total').textContent=money(total);const slug=colors[0].toLowerCase().replace(/\s+/g,'_');const previewPath=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug+'_'+quantity+'_roses.png';$('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png';};$('preview').src=previewPath;}
