@@ -126,102 +126,32 @@ main{max-width:1320px!important}
 @media(max-width:800px){.builder-layout{grid-template-columns:1fr!important;gap:10px!important}.order-summary{grid-row:auto!important;position:static!important}.preview{max-width:290px!important;margin:0 auto!important;display:block!important;max-height:370px!important}}
 @media(max-width:520px){.check-grid{grid-template-columns:1fr 1fr!important}.wrap-style-grid{grid-template-columns:1fr 1fr!important}.wrap-style-grid .choice:nth-child(3){grid-column:1/span 2!important}.color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.rose-choice img{width:48px!important;height:48px!important}}
 
-/* Rose color selector: one consistent, roomy grid */
-#roseColors{width:100%;min-width:0}
-#roseColors .color-grid{
- display:grid!important;
- grid-template-columns:repeat(6,minmax(0,1fr))!important;
- gap:18px 14px!important;
- width:100%!important;
- align-items:start!important;
- justify-items:stretch!important;
-}
-#roseColors .rose-choice{
- box-sizing:border-box!important;
- width:100%!important;
- min-width:0!important;
- min-height:104px!important;
- height:auto!important;
- margin:0!important;
- padding:7px 3px!important;
- display:flex!important;
- flex-direction:column!important;
- align-items:center!important;
- justify-content:flex-start!important;
- gap:7px!important;
- transform:none!important;
- border:1px solid transparent!important;
- border-radius:8px!important;
- background:transparent!important;
-}
-#roseColors .rose-choice img{
- display:block!important;
- width:68px!important;
- height:68px!important;
- max-width:100%!important;
- flex:0 0 68px!important;
- border-radius:50%!important;
- object-fit:cover!important;
-}
-#roseColors .rose-choice span{font-size:11px!important;line-height:1.25!important;text-align:center!important;overflow-wrap:anywhere!important}
-#roseColors .rose-choice .seasonal-tag{display:block!important;font-size:9px!important;line-height:1.1!important;margin-top:-2px!important}
-#roseColors .rose-choice.selected{background:#f8e3e9!important;border-color:#d99bad!important}
-#flowers,#finishing,#extras{display:grid!important;align-items:stretch!important;gap:10px!important}
-#flowers{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#finishing,#extras{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#flowers .check-option,#finishing .check-option,#extras .check-option{
- box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:76px!important;
- height:100%!important;margin:0!important;transform:none!important;
- display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;
- align-items:center!important;align-content:center!important;gap:5px 7px!important;padding:7px!important;
-}
-#flowers .option-image-slot,#finishing .option-image-slot,#extras .option-image-slot{
- grid-column:1!important;grid-row:1 / span 2!important;width:30px!important;height:42px!important;flex-basis:30px!important;
-}
-#flowers .check-option input,#finishing .check-option input,#extras .check-option input{grid-column:2!important;grid-row:1!important;margin:0!important;justify-self:start!important}
-#flowers .option-copy,#finishing .option-copy,#extras .option-copy{grid-column:2!important;grid-row:2!important;min-width:0!important;overflow-wrap:anywhere!important}
-#flowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{font-size:10px!important;line-height:1.2!important}
-#flowers .option-copy small,#finishing .option-copy small,#extras .option-copy small{font-size:9px!important}
-@media(max-width:800px){
- #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 10px!important}
- #flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:520px){
- #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 8px!important}
- #roseColors .rose-choice img{width:60px!important;height:60px!important;flex-basis:60px!important}
- #finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-
-
-/* Rose swatches: one straight diagonal descending left-to-right, with full click targets. */
+/* Rose color selector: one horizontal row; legacy rose grid rules removed. */
 #roseColors{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:visible!important}
-#roseColors .wrap-color-picker{
- display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
- align-items:flex-start!important;justify-content:flex-start!important;
- width:max-content!important;min-width:100%!important;max-width:none!important;
- gap:17px!important;padding:12px 10px 100px!important;margin:15px 0 0!important;
+#roseColors > .wrap-color-picker{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;
+ width:max-content!important;min-width:0!important;max-width:none!important;gap:18px!important;
+ padding:12px 12px 16px!important;margin:12px 0 0!important;
 }
-#roseColors .swatch-option{
+#roseColors > .wrap-color-picker > .swatch-option{
  position:relative!important;z-index:1!important;box-sizing:border-box!important;
  display:flex!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;
- height:58px!important;min-height:58px!important;
- flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
- gap:0!important;padding:0!important;margin:0!important;border:0!important;
- background:transparent!important;cursor:pointer!important;touch-action:manipulation!important;
+ height:58px!important;min-height:58px!important;max-height:58px!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:0!important;padding:4px!important;margin:0!important;border:0!important;
+ background:transparent!important;transform:none!important;cursor:pointer!important;touch-action:manipulation!important;
 }
-#roseColors .swatch-dot{
+#roseColors > .wrap-color-picker > .swatch-option .swatch-dot{
  display:block!important;flex:0 0 40px!important;width:40px!important;height:40px!important;
  min-width:40px!important;max-width:40px!important;border-radius:50%!important;
  box-sizing:border-box!important;box-shadow:none!important;pointer-events:none!important;
 }
-/* All rose swatches stay level in one straight 180-degree row. */
-#roseColors .swatch-option{transform:none!important}
-#roseColors .swatch-option.selected .swatch-dot{outline:3px solid #9d3157!important;outline-offset:4px!important}
-#roseColors .swatch-option>span:last-child{display:none!important}
+#roseColors > .wrap-color-picker > .swatch-option.selected .swatch-dot{outline:3px solid #9d3157!important;outline-offset:4px!important}
+#roseColors > .wrap-color-picker > .swatch-option>span:last-child{display:none!important}
 @media(max-width:650px){
- #roseColors .wrap-color-picker{gap:20px!important;padding:12px 10px 112px!important}
- #roseColors .swatch-option{flex-basis:48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:64px!important;min-height:64px!important}
- #roseColors .swatch-dot{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important}
+ #roseColors > .wrap-color-picker{gap:18px!important;padding:12px 12px 16px!important}
+ #roseColors > .wrap-color-picker > .swatch-option{flex-basis:52px!important;width:52px!important;min-width:52px!important;max-width:52px!important}
+ #roseColors > .wrap-color-picker > .swatch-option .swatch-dot{flex-basis:44px!important;width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important}
 }
 
 /* Interactive finishing-touch placement on the bouquet preview */
