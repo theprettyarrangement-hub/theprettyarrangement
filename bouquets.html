@@ -167,10 +167,16 @@ body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Rom
 .shop-product h3{font-size:17px;font-weight:400;margin:12px 0 5px}
 .shop-product p{font:9px/1.6 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0}
 .shop-note{font:11px/1.8 Arial,sans-serif;color:var(--muted);text-align:center;margin:22px auto;max-width:720px}
-.mens-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.mens-shop-card{padding:20px;border:1px solid var(--line);background:#fff}
+.mens-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mens-shop-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.mens-shop-card .mens-photo{aspect-ratio:4/5;background:#f5e9ec;overflow:hidden}
+.mens-shop-card .mens-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.mens-shop-info{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
 .mens-shop-card h3{font-size:19px;font-weight:400;margin:0 0 8px}
-.mens-shop-card p{font:11px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
+.mens-shop-card .mens-price{font:10px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#a47785;margin:0 0 10px}
+.mens-shop-card p{font:11px/1.8 Arial,sans-serif;color:var(--muted);margin:0 0 16px;flex:1}
+.mens-choose{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;background:#684650;color:#fff;text-decoration:none;padding:12px 21px;font:9px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;transition:background .2s}
+.mens-choose:hover{background:#b78391}
 .shop-footer{margin-top:25px;text-align:center;border-top:1px solid var(--line);padding:30px 16px 36px;font:10px/2 Arial,sans-serif;letter-spacing:1px;color:#8c7a80}
 @media(max-width:850px){.shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}.mens-shop-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.site-nav{grid-template-columns:1fr;gap:10px;padding:14px 12px}.nav-brand{grid-row:1}.nav-side,.nav-side.right{justify-content:center;flex-wrap:wrap;gap:12px}.site-nav a{font-size:8px;letter-spacing:1.1px}}
@@ -201,9 +207,9 @@ body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Rom
 <a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Romantic anniversary rose bouquet"></div><h3>Celebrations in Bloom</h3><p>Birthdays &amp; anniversaries · Custom pricing</p></a>
 </div></section>
 <section class="shop-section" id="mens-gift-bouquets"><h2>Men's gift bouquets</h2><div class="mens-shop-grid">
-<article class="mens-shop-card"><h3>The Luxury Men's Bouquet · $200</h3><p>Four pairs of Nike boxers, four pairs of socks and a YSL mini men's cologne set.</p></article>
-<article class="mens-shop-card"><h3>The Headline Bouquet · $120</h3><p>Custom newspaper front page, one personalized photo and 25 premium roses. Add your own headline.</p></article>
-<article class="mens-shop-card"><h3>The Men's Essentials Bouquet · $275</h3><p>T-shirts, Nike socks, Nike underwear, a hat of choice and baby's breath filler.</p></article>
+<article class="mens-shop-card"><div class="mens-photo"><img src="images/mens-luxury-bouquet.svg" alt="Luxury men's gift bouquet with folded boxers, socks and cologne"></div><div class="mens-shop-info"><h3>The Luxury Men's Bouquet</h3><p class="mens-price">$200</p><p>Four pairs of Nike boxers, four pairs of socks and a YSL mini men's cologne set.</p><a class="mens-choose" href="contact.html?bouquet=The%20Luxury%20Men%27s%20Bouquet">Choose</a></div></article>
+<article class="mens-shop-card"><div class="mens-photo"><img src="images/mens-headline-bouquet.svg" alt="Headline bouquet with 25 roses and a personalized newspaper-style front page"></div><div class="mens-shop-info"><h3>The Headline Bouquet</h3><p class="mens-price">$120</p><p>Custom newspaper front page, one personalized photo and 25 premium roses. Add your own headline.</p><a class="mens-choose" href="contact.html?bouquet=The%20Headline%20Bouquet">Choose</a></div></article>
+<article class="mens-shop-card"><div class="mens-photo"><img src="images/mens-essentials-bouquet.svg" alt="Men's essentials gift arrangement with apparel, socks, hat and roses"></div><div class="mens-shop-info"><h3>The Men's Essentials Bouquet</h3><p class="mens-price">$275</p><p>T-shirts, Nike socks, Nike underwear, a hat of choice and baby's breath filler.</p><a class="mens-choose" href="contact.html?bouquet=The%20Men%27s%20Essentials%20Bouquet">Choose</a></div></article>
 </div></section>
 <p class="shop-note">Every arrangement is made to order. Final design details, availability and any additional selections are confirmed before an invoice is issued.</p>
 </main>
