@@ -193,46 +193,46 @@ main{max-width:1320px!important}
 }
 
 
-/* Rose swatches: deliberately mirror the wrap and ribbon swatches exactly. */
-#roseColors{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:visible!important}
+/* Rose swatches: one continuous diagonal row, never a zigzag or wrapped grid. */
+#roseColors{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important}
 #roseColors .wrap-color-picker{
- display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
- align-items:center!important;justify-content:flex-start!important;
- width:100%!important;max-width:100%!important;min-width:0!important;
- gap:17px!important;padding:8px 7px 12px!important;margin:15px 0 4px!important; transform:skewY(-0deg)!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:flex-start!important;justify-content:flex-start!important;
+ width:max-content!important;min-width:100%!important;max-width:none!important;
+ gap:17px!important;padding:12px 10px 76px!important;margin:15px 0 0!important;
 }
 #roseColors .swatch-option{
  box-sizing:border-box!important;display:flex!important;flex:0 0 48px!important;
  width:48px!important;min-width:48px!important;max-width:48px!important;
  flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
  gap:0!important;padding:0!important;margin:0!important;border:0!important;
- background:transparent!important;transform:none!important;
+ background:transparent!important;
 }
 #roseColors .swatch-dot{
  display:block!important;flex:0 0 40px!important;width:40px!important;height:40px!important;
  min-width:40px!important;max-width:40px!important;border-radius:50%!important;
  box-sizing:border-box!important;box-shadow:none!important;
 }
-#roseColors .swatch-option:nth-child(7n+1){transform:translateY(0)!important}
-#roseColors .swatch-option:nth-child(7n+2){transform:translateY(8px)!important}
-#roseColors .swatch-option:nth-child(7n+3){transform:translateY(16px)!important}
-#roseColors .swatch-option:nth-child(7n+4){transform:translateY(24px)!important}
-#roseColors .swatch-option:nth-child(7n+5){transform:translateY(32px)!important}
-#roseColors .swatch-option:nth-child(7n+6){transform:translateY(40px)!important}
-#roseColors .swatch-option:nth-child(7n){transform:translateY(48px)!important}
-#roseColors .swatch-option.selected .swatch-dot{
- outline:3px solid #9d3157!important;outline-offset:4px!important;
-}
+#roseColors .swatch-option:nth-child(1){transform:translateY(0)!important}
+#roseColors .swatch-option:nth-child(2){transform:translateY(-6px)!important}
+#roseColors .swatch-option:nth-child(3){transform:translateY(-12px)!important}
+#roseColors .swatch-option:nth-child(4){transform:translateY(-18px)!important}
+#roseColors .swatch-option:nth-child(5){transform:translateY(-24px)!important}
+#roseColors .swatch-option:nth-child(6){transform:translateY(-30px)!important}
+#roseColors .swatch-option:nth-child(7){transform:translateY(-36px)!important}
+#roseColors .swatch-option:nth-child(8){transform:translateY(-42px)!important}
+#roseColors .swatch-option:nth-child(9){transform:translateY(-48px)!important}
+#roseColors .swatch-option:nth-child(10){transform:translateY(-54px)!important}
+#roseColors .swatch-option:nth-child(11){transform:translateY(-60px)!important}
+#roseColors .swatch-option:nth-child(12){transform:translateY(-66px)!important}
+#roseColors .swatch-option:nth-child(13){transform:translateY(-72px)!important}
+#roseColors .swatch-option:nth-child(14){transform:translateY(-78px)!important}
+#roseColors .swatch-option.selected .swatch-dot{outline:3px solid #9d3157!important;outline-offset:4px!important}
 #roseColors .swatch-option>span:last-child{display:none!important}
 @media(max-width:650px){
- #roseColors .wrap-color-picker{gap:20px!important;padding:8px 7px 12px!important}
+ #roseColors .wrap-color-picker{gap:20px!important;padding:12px 10px 88px!important}
  #roseColors .swatch-dot{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important}
  #roseColors .swatch-option{flex-basis:48px!important;width:48px!important;min-width:48px!important;max-width:48px!important}
- #roseColors .swatch-option:nth-child(5n+1){transform:translateY(0)!important}
- #roseColors .swatch-option:nth-child(5n+2){transform:translateY(8px)!important}
- #roseColors .swatch-option:nth-child(5n+3){transform:translateY(16px)!important}
- #roseColors .swatch-option:nth-child(5n+4){transform:translateY(24px)!important}
- #roseColors .swatch-option:nth-child(5n){transform:translateY(32px)!important}
 }
 
 /* Interactive finishing-touch placement on the bouquet preview */
