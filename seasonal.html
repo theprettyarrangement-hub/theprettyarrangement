@@ -31,7 +31,7 @@ main{max-width:1160px;margin:auto;padding:42px 24px 70px}
 .status-panel .status{display:inline-block;margin:13px 0 17px;padding:8px 11px;background:var(--blush);color:var(--deep);font:9px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
 .status-panel h2{font:400 27px/1.25 'Playfair Display',Georgia,serif;margin:0 0 8px}
 .status-panel .sub{font:12px/1.7 Arial,sans-serif;color:var(--muted);margin:0 0 22px}
-.status-list{border-top:1px solid var(--line)}
+.status-list{border-top:0}
 .status-item{padding:14px 0;border-bottom:1px solid var(--line)}
 .status-item span{display:block;font:9px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#9a7480;margin-bottom:6px}
 .status-item strong{font:16px Georgia,serif;font-weight:400;color:var(--ink)}
@@ -39,6 +39,15 @@ main{max-width:1160px;margin:auto;padding:42px 24px 70px}
 .spots{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .spots strong{font:22px 'Playfair Display',Georgia,serif;color:var(--deep)}
 .spots small{font:10px Arial,sans-serif;color:var(--muted)}
+.availability-track{height:5px;background:#eadde0;margin-top:12px;overflow:hidden;border-radius:99px}
+.availability-track span{display:block;width:100%;height:100%;background:var(--rose);border-radius:99px}
+.event-note{font:11px/1.7 Arial,sans-serif;color:var(--muted);margin:9px 0 0}
+.mothers-day{margin-top:58px;padding:35px 0 0;border-top:1px solid var(--line)}
+.mothers-day .section-head{margin-bottom:20px}
+.mothers-day-details{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.mothers-day-details .status-item{border-bottom:0;border-top:1px solid var(--line)}
+.mothers-day-details .spots strong{font-size:24px}
+.mothers-day-details .availability-track span{width:100%}
 .feature-main{background:var(--blush);padding:42px clamp(25px,4vw,52px);display:flex;flex-direction:column;justify-content:center;min-height:100%}
 .feature-main .eyebrow{margin-bottom:15px}
 .feature-main h2{font:400 clamp(32px,4vw,46px)/1.15 'Playfair Display',Georgia,serif;margin:0 0 14px}
@@ -63,13 +72,13 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 /* Seasonal pre-order split layout and Valentine product cards */
 .feature{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;margin:0 0 62px}
 .feature-main{background:transparent;padding:18px 0;display:block;min-height:0}
-.feature-main .eyebrow{font:10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#a47785;margin-bottom:16px}
+.feature-main .eyebrow{font:400 18px/1.2 'Playfair Display',Georgia,serif;letter-spacing:.2px;text-transform:none;color:#a47785;margin-bottom:16px}
 .feature-main h2{font:400 clamp(36px,5vw,56px)/1.12 'Playfair Display',Georgia,serif;margin:0 0 16px;max-width:620px}
 .feature-main .status{display:inline-block;margin:0 0 13px;color:var(--deep);font:10px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
 .feature-main p{font:13px/1.85 Arial,sans-serif;color:var(--muted);max-width:500px;margin:0}
-.status-panel{background:#fff;border:1px solid var(--line);padding:25px 28px}
+.status-panel{background:transparent;border:0;padding:0}
 .status-list{border-top:1px solid var(--line)}
-.status-item{padding:17px 0;border-bottom:1px solid var(--line)}
+.status-item{padding:13px 0;border-bottom:1px solid var(--line)}
 .status-item span{display:block;font:9px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#9a7480;margin-bottom:7px}
 .status-item strong{font:18px Georgia,serif;font-weight:400;color:var(--ink)}
 .spots{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -109,14 +118,14 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 <div class="feature-main">
 <div class="eyebrow">In Season Now</div>
 <h2 id="valentines-title">Valentine’s Day Menu Pre-Orders</h2>
-<div class="status">Pre-Orders Only · Limited Spots</div>
+<div class="status">Pre-Orders Only</div>
 <p>Valentine’s pre-orders are limited. If all available spots are filled, you may request to join the waitlist.</p>
 </div>
 <aside class="status-panel" aria-label="Valentine’s pre-order details">
 <div class="status-list">
 <div class="status-item"><span>Order by</span><strong>February 6, 2027</strong></div>
 <div class="status-item"><span>Pickup &amp; local delivery</span><strong>February 9–13, 2027</strong></div>
-<div class="status-item"><span>Pre-order availability</span><div class="spots"><strong>60 of 60</strong><small>spots available</small></div></div>
+<div class="status-item"><span>Pre-order availability</span><div class="spots"><strong>60 of 60</strong><small>spots available</small></div><div class="availability-track" role="img" aria-label="60 of 60 Valentine’s order spots currently available"><span></span></div><p class="event-note">Availability is updated as orders are confirmed.</p></div>
 </div>
 </aside>
 </section>
