@@ -126,108 +126,71 @@ main{max-width:1320px!important}
 @media(max-width:800px){.builder-layout{grid-template-columns:1fr!important;gap:10px!important}.order-summary{grid-row:auto!important;position:static!important}.preview{max-width:290px!important;margin:0 auto!important;display:block!important;max-height:370px!important}}
 @media(max-width:520px){.check-grid{grid-template-columns:1fr 1fr!important}.wrap-style-grid{grid-template-columns:1fr 1fr!important}.wrap-style-grid .choice:nth-child(3){grid-column:1/span 2!important}.color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.rose-choice img{width:48px!important;height:48px!important}}
 
-/* Final customizer refinements: clean image slots and staggered rose-color gallery */
-.color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 12px!important;align-items:start!important}
-.rose-choice{min-width:0!important;padding:5px 3px!important;gap:5px!important}
-.rose-choice img{width:clamp(48px,5.2vw,66px)!important;height:clamp(48px,5.2vw,66px)!important}
-.rose-choice:nth-child(4n+2){transform:translateY(10px)}
-.rose-choice:nth-child(4n+3){transform:translateY(20px)}
-.rose-choice:nth-child(4n){transform:translateY(10px)}
-.seasonal-tag{display:block!important;font:9px Arial,sans-serif!important;letter-spacing:.5px!important;color:#9a6676!important;margin-top:-2px!important}
-.option-image-slot{display:block!important;width:38px!important;height:48px!important;flex:0 0 38px!important;border:1px solid #eadfe1!important;background:#fffdfb!important}
-.check-option{align-items:center!important;min-height:68px!important}
-.option-icon{display:none!important}
-.option-copy{display:block!important}
-@media(max-width:520px){.color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.rose-choice:nth-child(3n+2){transform:translateY(12px)}.rose-choice:nth-child(3n){transform:translateY(0)}}
-
-/* Stable diagonal product grids: reserve row space so cards never collide */
+/* Rose color selector: one consistent, roomy grid */
+#roseColors{width:100%;min-width:0}
 #roseColors .color-grid{
- display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
- column-gap:10px!important;row-gap:30px!important;align-items:start!important;
- padding:0 4px 12px!important;
+ display:grid!important;
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ gap:18px 14px!important;
+ width:100%!important;
+ align-items:start!important;
+ justify-items:stretch!important;
 }
 #roseColors .rose-choice{
- width:100%!important;min-width:0!important;min-height:112px!important;
- display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
- align-items:center!important;transform:none!important;margin:0!important;
- padding:6px 2px!important;overflow:visible!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:104px!important;
+ height:auto!important;
+ margin:0!important;
+ padding:7px 3px!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ transform:none!important;
+ border:1px solid transparent!important;
+ border-radius:8px!important;
+ background:transparent!important;
 }
-#roseColors .rose-choice:nth-child(6n+2),
-#roseColors .rose-choice:nth-child(6n+4),
-#roseColors .rose-choice:nth-child(6n+6){transform:translateY(16px)!important}
-#roseColors .rose-choice img{width:clamp(42px,4.4vw,58px)!important;height:clamp(42px,4.4vw,58px)!important;flex:0 0 auto!important}
-#roseColors .rose-choice span{font-size:10px!important;line-height:1.2!important;white-space:normal!important}
-#roseColors .seasonal-tag{line-height:1.1!important}
-#flowers,#finishing,#extras{
- display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
- gap:26px 10px!important;align-items:stretch!important;padding:0 2px 12px!important;
+#roseColors .rose-choice img{
+ display:block!important;
+ width:68px!important;
+ height:68px!important;
+ max-width:100%!important;
+ flex:0 0 68px!important;
+ border-radius:50%!important;
+ object-fit:cover!important;
 }
+#roseColors .rose-choice span{font-size:11px!important;line-height:1.25!important;text-align:center!important;overflow-wrap:anywhere!important}
+#roseColors .rose-choice .seasonal-tag{display:block!important;font-size:9px!important;line-height:1.1!important;margin-top:-2px!important}
+#roseColors .rose-choice.selected{background:#f8e3e9!important;border-color:#d99bad!important}
+#flowers,#finishing,#extras{display:grid!important;align-items:stretch!important;gap:10px!important}
+#flowers{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 #finishing,#extras{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 #flowers .check-option,#finishing .check-option,#extras .check-option{
- width:100%!important;min-width:0!important;min-height:100px!important;height:auto!important;
- box-sizing:border-box!important;display:grid!important;
- grid-template-columns:34px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
- align-content:center!important;align-items:center!important;gap:5px 8px!important;
- padding:9px 7px!important;transform:none!important;margin:0!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:76px!important;
+ height:100%!important;margin:0!important;transform:none!important;
+ display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;
+ align-items:center!important;align-content:center!important;gap:5px 7px!important;padding:7px!important;
 }
-.option-image-slot{
- grid-column:1!important;grid-row:1 / span 2!important;
- width:34px!important;height:46px!important;flex:0 0 34px!important;
- box-sizing:border-box!important;
+#flowers .option-image-slot,#finishing .option-image-slot,#extras .option-image-slot{
+ grid-column:1!important;grid-row:1 / span 2!important;width:30px!important;height:42px!important;flex-basis:30px!important;
 }
-#flowers .check-option input,#finishing .check-option input,#extras .check-option input{
- grid-column:2!important;grid-row:1!important;margin:0!important;justify-self:start!important;
-}
-#flowers .option-copy,#finishing .option-copy,#extras .option-copy{
- grid-column:2!important;grid-row:2!important;min-width:0!important;overflow-wrap:anywhere!important;
-}
-#flowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{
- font-size:10px!important;line-height:1.2!important;
-}
+#flowers .check-option input,#finishing .check-option input,#extras .check-option input{grid-column:2!important;grid-row:1!important;margin:0!important;justify-self:start!important}
+#flowers .option-copy,#finishing .option-copy,#extras .option-copy{grid-column:2!important;grid-row:2!important;min-width:0!important;overflow-wrap:anywhere!important}
+#flowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{font-size:10px!important;line-height:1.2!important}
 #flowers .option-copy small,#finishing .option-copy small,#extras .option-copy small{font-size:9px!important}
-#flowers .check-option:nth-child(4n+2),#premiumFlowers .check-option:nth-child(4n+2),
-#finishing .check-option:nth-child(3n+2),#extras .check-option:nth-child(3n+2){transform:translateY(14px)!important}
-#flowers .check-option:nth-child(4n+4),#premiumFlowers .check-option:nth-child(4n+4),
-#finishing .check-option:nth-child(3n+3),#extras .check-option:nth-child(3n+3){transform:translateY(27px)!important}
-@media(max-width:760px){
- #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:24px!important}
- #roseColors .rose-choice:nth-child(4n+2),#roseColors .rose-choice:nth-child(4n){transform:translateY(12px)!important}
+@media(max-width:800px){
+ #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 10px!important}
  #flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #flowers .check-option:nth-child(2n+2){transform:translateY(12px)!important}
 }
-@media(max-width:480px){
- #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
- #roseColors .rose-choice:nth-child(3n+2){transform:translateY(12px)!important}
- #roseColors .rose-choice:nth-child(3n+1),#roseColors .rose-choice:nth-child(3n){transform:none!important}
- #flowers,#premiumFlowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:520px){
+ #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 8px!important}
+ #roseColors .rose-choice img{width:60px!important;height:60px!important;flex-basis:60px!important}
  #finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #finishing .check-option:nth-child(2n+2),#extras .check-option:nth-child(2n+2){transform:translateY(12px)!important}
 }
-
-/* Compact side-by-side grids. Diagonal offsets use margins so rows reserve space. */
-#roseColors .color-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:5px!important;row-gap:5px!important;padding:0!important}
-#roseColors .rose-choice{min-height:0!important;height:auto!important;margin:0!important;padding:3px 1px!important;transform:none!important;gap:3px!important}
-#roseColors .rose-choice img{width:42px!important;height:42px!important}
-#roseColors .rose-choice:nth-child(6n+2),#roseColors .rose-choice:nth-child(6n+4),#roseColors .rose-choice:nth-child(6n+6){margin-top:7px!important}
-#flowers,#finishing,#extras{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important;padding:0!important}
-#finishing,#extras{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#flowers .check-option,#finishing .check-option,#extras .check-option{min-height:68px!important;height:auto!important;padding:5px!important;margin:0!important;grid-template-columns:25px minmax(0,1fr)!important;gap:3px 5px!important;transform:none!important}
-#flowers .option-image-slot,#finishing .option-image-slot,#extras .option-image-slot{width:25px!important;height:34px!important;flex-basis:25px!important}
-#flowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{font-size:9px!important;line-height:1.15!important}
-#flowers .option-copy small,#finishing .option-copy small,#extras .option-copy small{font-size:8px!important}
-#flowers .check-option:nth-child(4n+2),#finishing .check-option:nth-child(3n+2),#extras .check-option:nth-child(3n+2){margin-top:6px!important}
-@media(max-width:760px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(4n+2),#roseColors .rose-choice:nth-child(4n){margin-top:6px!important}#flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}#flowers .check-option:nth-child(2n+2){margin-top:6px!important}}
-@media(max-width:480px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(3n+2){margin-top:6px!important}#roseColors .rose-choice:nth-child(3n+1),#roseColors .rose-choice:nth-child(3n){margin-top:0!important}#finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}#finishing .check-option:nth-child(2n+2),#extras .check-option:nth-child(2n+2){margin-top:6px!important}}
-
-/* Rose color selector: larger thumbnails with generous breathing room */
-#roseColors{width:100%!important;min-width:0!important}
-#roseColors .color-grid{display:grid!important;width:100%!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px 10px!important;align-items:start!important;justify-items:center!important}
-#roseColors .rose-choice{width:100%!important;min-width:0!important;max-width:100%!important;min-height:98px!important;height:auto!important;margin:0!important;padding:7px 3px!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;box-sizing:border-box!important;border-radius:8px!important}
-#roseColors .rose-choice img{display:block!important;width:62px!important;height:62px!important;max-width:100%!important;flex:0 0 62px!important;border-radius:50%!important;object-fit:cover!important}
-#roseColors .rose-choice span{font-size:11px!important;line-height:1.2!important;text-align:center!important;overflow-wrap:anywhere!important}
-#roseColors .rose-choice .seasonal-tag{display:block!important;font-size:9px!important;line-height:1.1!important;margin-top:-2px!important}
-@media(max-width:760px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 8px!important}#roseColors .rose-choice img{width:58px!important;height:58px!important;flex-basis:58px!important}}
-@media(max-width:480px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 6px!important}#roseColors .rose-choice img{width:56px!important;height:56px!important;flex-basis:56px!important}}
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
@@ -313,19 +276,6 @@ function renderColors(){
 }
 function renderSwatches(targetId,choices,selected,callback){const node=$(targetId);node.innerHTML=choices.map(([name,color])=>'<button type="button" aria-label="'+name+'" title="'+name+'" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+'"></span><span>'+name+'</span></button>').join('');node.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{callback(button.dataset.swatch);renderSwatches(targetId,choices,button.dataset.swatch,callback);update();}));}
 function update(){const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;const flowers=checked('flowers'),finishing=checked('finishing'),extras=checked('extras');const ribbonText=$('ribbonText').value.trim(),ribbonCost=ribbonText?10:0;const total=base+[...flowers,...finishing,...extras].reduce((sum,item)=>sum+item.price,0)+ribbonCost+wrapPrice;$('summaryLines').innerHTML=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+' · '+wrapColor+(wrapPrice?' · +$'+wrapPrice:' · Included')],['Ribbon',ribbonCost?'Personal ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']].map(([label,value])=>'<div class="summary-line"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');$('total').textContent=money(total);const slug=colors[0].toLowerCase().replace(/\s+/g,'_');const previewPath=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug+'_'+quantity+'_roses.png';$('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png';};$('preview').src=previewPath;}
-function addRequest(){const flowers=[...checked('flowers'),...checked('premiumFlowers')];const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Flowers & greenery: '+(flowers.map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+(checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Add-ons: '+(checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\n');location.href='mailto:theredpetalvault@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);}
-$('roseType').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{type=button.dataset.type;$('roseType').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));quantity=25;colors=[type==='fresh'?'Red':'Pink'];renderQuantities();renderColors();update();}));
-$('wrapStyles').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{wrap=button.dataset.wrap;wrapPrice=Number(button.dataset.price);$('wrapStyles').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));update();}));
-$('ribbonText').addEventListener('input',update);$('submitRequest').addEventListener('click',addRequest);
-addChecks('flowers',flowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);
-renderSwatches('wrapSwatches',wrapSwatches,wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonSwatches,ribbonColor,value=>ribbonColor=value);
-renderQuantities();renderColors();update();
-</script></body></html>+price+'</small></span></label>').join('');node.querySelectorAll('input').forEach(input=>input.addEventListener('change',update));}
-function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;$('quantities').innerHTML=Object.entries(prices).map(([n,p])=>'<button type="button" class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{quantity=Number(button.dataset.quantity);renderQuantities();update();}));$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
-const roseThumbs={'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png','Pink':'images/the_pretty_arrangement_16_individual_rose_photos/pink_25_roses.png','White':'images/the_pretty_arrangement_16_individual_rose_photos/white_25_roses.png','Hot Pink':'images/foam_rose_images/hot_pink.png','Burgundy':'images/foam_rose_images/red.png','Orange':'images/foam_rose_images/orange.png','Peach':'images/foam_rose_images/blush_pink.png','Blush':'images/foam_rose_images/blush_pink.png','Yellow':'images/foam_rose_images/yellow.png','Mint Green':'images/foam_rose_images/mint_green.png','Lavender':'images/foam_rose_images/lavender.png','Purple':'images/foam_rose_images/purple.png','Black':'images/foam_rose_images/black.png','Royal Blue':'images/foam_rose_images/royal_blue.png','Ivory':'images/foam_rose_images/ivory.png'};
-function renderColors(){const options=type==='fresh'?freshColors:foamColors;colors=colors.filter(color=>options.includes(color));if(!colors.length)colors=[options[0]];const groups=type==='fresh'?freshColorGroups:[['Foam Rose Colors',options]];$('roseColors').innerHTML=groups.map(([heading,names])=>'<div class="rose-color-group"><div class="field-label">'+heading+'</div><div class="color-grid">'+names.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('')+'</div></div>').join('');$('roseColors').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{const color=button.dataset.color;if(colors.includes(color)){if(colors.length>1)colors=colors.filter(item=>item!==color);}else if(colors.length<3)colors.push(color);else window.alert('You can choose up to three rose colors.');renderColors();update();}));$('roseColorPreview').innerHTML='<span class="color-preview-label">Your selected rose colors</span>'+colors.map(color=>'<span class="color-preview-dot" title="'+color+'" style="background-image:url(\''+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'\')"></span>').join('');}
-function renderSwatches(targetId,choices,selected,callback){const node=$(targetId);node.innerHTML=choices.map(([name,color])=>'<button type="button" aria-label="'+name+'" title="'+name+'" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+'"></span><span>'+name+'</span></button>').join('');node.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{callback(button.dataset.swatch);renderSwatches(targetId,choices,button.dataset.swatch,callback);update();}));}
-function update(){const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;const flowers=[...checked('flowers'),...checked('premiumFlowers')],finishing=checked('finishing'),extras=checked('extras');const ribbonText=$('ribbonText').value.trim(),ribbonCost=ribbonText?10:0,extraColorCost=Math.max(0,colors.length-3)*10;const selected=[...flowers,...finishing,...extras];const total=base+selected.reduce((sum,item)=>sum+item.price,0)+ribbonCost+wrapPrice+extraColorCost;const lines=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+' · '+wrapColor+(wrapPrice?' · +$'+wrapPrice:' · Included')],['Ribbon',ribbonCost?'Personal ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']];$('summaryLines').innerHTML=lines.map(([label,value])=>'<div class="summary-line"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');$('total').textContent=money(total);const slug=colors[0].toLowerCase().replace(/\s+/g,'_');const previewPath=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug+'_'+quantity+'_roses.png';$('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png';};$('preview').src=previewPath;}
 function addRequest(){const flowers=[...checked('flowers'),...checked('premiumFlowers')];const details=['CUSTOM BOUQUET REQUEST','Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Rose colors: '+colors.join(', '),'Flowers & greenery: '+(flowers.map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Wrapping: '+wrap+' · '+wrapColor+(wrapPrice?' (+$'+wrapPrice+')':''),'Personal ribbon: '+($('ribbonText').value.trim()?'Yes (+$10), '+ribbonColor+', wording: '+$('ribbonText').value:'Not added'),'Finishing touches: '+(checked('finishing').map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Add-ons: '+(checked('extras').map(x=>x.name+' (+$'+x.price+')').join(', ')||'None'),'Estimated total: '+$('total').textContent,'Please contact me to confirm availability and next steps.'].join('\n');location.href='mailto:theredpetalvault@gmail.com?subject='+encodeURIComponent('Custom Bouquet Request')+'&body='+encodeURIComponent(details);}
 $('roseType').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{type=button.dataset.type;$('roseType').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));quantity=25;colors=[type==='fresh'?'Red':'Pink'];renderQuantities();renderColors();update();}));
 $('wrapStyles').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{wrap=button.dataset.wrap;wrapPrice=Number(button.dataset.price);$('wrapStyles').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));update();}));
