@@ -158,12 +158,12 @@ main{max-width:1320px!important}
 #roseColors .rose-choice img{width:clamp(42px,4.4vw,58px)!important;height:clamp(42px,4.4vw,58px)!important;flex:0 0 auto!important}
 #roseColors .rose-choice span{font-size:10px!important;line-height:1.2!important;white-space:normal!important}
 #roseColors .seasonal-tag{line-height:1.1!important}
-#flowers,#premiumFlowers,#finishing,#extras{
+#flowers,#finishing,#extras{
  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
  gap:26px 10px!important;align-items:stretch!important;padding:0 2px 12px!important;
 }
 #finishing,#extras{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#flowers .check-option,#premiumFlowers .check-option,#finishing .check-option,#extras .check-option{
+#flowers .check-option,#finishing .check-option,#extras .check-option{
  width:100%!important;min-width:0!important;min-height:100px!important;height:auto!important;
  box-sizing:border-box!important;display:grid!important;
  grid-template-columns:34px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
@@ -175,16 +175,16 @@ main{max-width:1320px!important}
  width:34px!important;height:46px!important;flex:0 0 34px!important;
  box-sizing:border-box!important;
 }
-#flowers .check-option input,#premiumFlowers .check-option input,#finishing .check-option input,#extras .check-option input{
+#flowers .check-option input,#finishing .check-option input,#extras .check-option input{
  grid-column:2!important;grid-row:1!important;margin:0!important;justify-self:start!important;
 }
-#flowers .option-copy,#premiumFlowers .option-copy,#finishing .option-copy,#extras .option-copy{
+#flowers .option-copy,#finishing .option-copy,#extras .option-copy{
  grid-column:2!important;grid-row:2!important;min-width:0!important;overflow-wrap:anywhere!important;
 }
-#flowers .option-copy strong,#premiumFlowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{
+#flowers .option-copy strong,#finishing .option-copy strong,#extras .option-copy strong{
  font-size:10px!important;line-height:1.2!important;
 }
-#flowers .option-copy small,#premiumFlowers .option-copy small,#finishing .option-copy small,#extras .option-copy small{font-size:9px!important}
+#flowers .option-copy small,#finishing .option-copy small,#extras .option-copy small{font-size:9px!important}
 #flowers .check-option:nth-child(4n+2),#premiumFlowers .check-option:nth-child(4n+2),
 #finishing .check-option:nth-child(3n+2),#extras .check-option:nth-child(3n+2){transform:translateY(14px)!important}
 #flowers .check-option:nth-child(4n+4),#premiumFlowers .check-option:nth-child(4n+4),
@@ -192,8 +192,8 @@ main{max-width:1320px!important}
 @media(max-width:760px){
  #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:24px!important}
  #roseColors .rose-choice:nth-child(4n+2),#roseColors .rose-choice:nth-child(4n){transform:translateY(12px)!important}
- #flowers,#premiumFlowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #flowers .check-option:nth-child(2n+2),#premiumFlowers .check-option:nth-child(2n+2){transform:translateY(12px)!important}
+ #flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #flowers .check-option:nth-child(2n+2){transform:translateY(12px)!important}
 }
 @media(max-width:480px){
  #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -299,7 +299,7 @@ function addRequest(){const flowers=[...checked('flowers'),...checked('premiumFl
 $('roseType').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{type=button.dataset.type;$('roseType').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));quantity=25;colors=[type==='fresh'?'Red':'Pink'];renderQuantities();renderColors();update();}));
 $('wrapStyles').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{wrap=button.dataset.wrap;wrapPrice=Number(button.dataset.price);$('wrapStyles').querySelectorAll('button').forEach(item=>item.classList.toggle('active',item===button));update();}));
 $('ribbonText').addEventListener('input',update);$('submitRequest').addEventListener('click',addRequest);
-addChecks('flowers',flowerOptions);addChecks('premiumFlowers',premiumFlowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);
+addChecks('flowers',flowerOptions);addChecks('finishing',finishingOptions);addChecks('extras',extraOptions);
 renderSwatches('wrapSwatches',wrapSwatches,wrapColor,value=>wrapColor=value);renderSwatches('ribbonSwatches',ribbonSwatches,ribbonColor,value=>ribbonColor=value);
 renderQuantities();renderColors();update();
 </script></body></html>
