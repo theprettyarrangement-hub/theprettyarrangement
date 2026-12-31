@@ -59,6 +59,36 @@ main{max-width:1160px;margin:auto;padding:42px 24px 70px}
 .coming p{font:12px/1.8 Arial,sans-serif;color:var(--muted);max-width:560px;margin:0 auto}
 footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font:9px Arial,sans-serif;letter-spacing:1px;color:#8c7a80}
 @media(max-width:760px){.site-nav{grid-template-columns:1fr;gap:10px;padding:14px 12px}.nav-brand{grid-row:1}.nav-side,.nav-side.right{justify-content:center;flex-wrap:wrap;gap:12px}.site-nav a{font-size:8px;letter-spacing:1.1px}main{padding:32px 17px 55px}.feature{grid-template-columns:1fr;gap:14px}.status-panel{padding:23px 20px}.feature-main{padding:30px 23px;min-height:260px}.collection-grid{grid-template-columns:1fr}.collection-card{min-height:0;padding:23px 20px}.page-intro{margin-bottom:32px}}
+
+/* Seasonal pre-order split layout and Valentine product cards */
+.feature{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;margin:0 0 62px}
+.feature-main{background:transparent;padding:18px 0;display:block;min-height:0}
+.feature-main .eyebrow{font:10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#a47785;margin-bottom:16px}
+.feature-main h2{font:400 clamp(36px,5vw,56px)/1.12 'Playfair Display',Georgia,serif;margin:0 0 16px;max-width:620px}
+.feature-main .status{display:inline-block;margin:0 0 13px;color:var(--deep);font:10px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.feature-main p{font:13px/1.85 Arial,sans-serif;color:var(--muted);max-width:500px;margin:0}
+.status-panel{background:#fff;border:1px solid var(--line);padding:25px 28px}
+.status-list{border-top:1px solid var(--line)}
+.status-item{padding:17px 0;border-bottom:1px solid var(--line)}
+.status-item span{display:block;font:9px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#9a7480;margin-bottom:7px}
+.status-item strong{font:18px Georgia,serif;font-weight:400;color:var(--ink)}
+.spots{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.spots strong{font:24px 'Playfair Display',Georgia,serif;color:var(--deep)}
+.spots small{font:10px Arial,sans-serif;color:var(--muted)}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.collection-card{min-height:340px;position:relative;display:flex;align-items:flex-end;overflow:hidden;text-decoration:none;background:#f4e8eb}
+.collection-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.collection-card:hover img{transform:scale(1.035)}
+.collection-copy{position:relative;width:100%;padding:24px 18px;background:linear-gradient(transparent,rgba(255,253,251,.97));text-align:center}
+.collection-copy h3{font:400 23px 'Playfair Display',Georgia,serif;margin:0 0 6px;color:var(--ink)}
+.collection-copy p{font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#76676d;margin:0}
+.newspaper-art{position:absolute;inset:0;background:#f4eee7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px 18px 80px;color:#43373a;text-align:center}
+.newspaper-art span{font:9px Arial,sans-serif;letter-spacing:2px;border-bottom:1px solid #9c8584;padding-bottom:8px;width:100%}
+.newspaper-art strong{font:400 clamp(30px,4vw,48px)/.95 Georgia,serif;letter-spacing:1px;margin:22px 0 14px}
+.newspaper-art small{font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.newspaper-card .collection-copy{z-index:1}
+@media(max-width:760px){.feature{grid-template-columns:1fr;gap:20px}.feature-main{padding:8px 0}.status-panel{padding:21px}.collection-grid{grid-template-columns:1fr 1fr;gap:12px}.collection-card{min-height:250px}.collection-copy{padding:19px 9px}.collection-copy h3{font-size:18px}}
+@media(max-width:480px){.collection-grid{grid-template-columns:1fr}.collection-card{min-height:310px}}
 </style>
 </head>
 <body>
@@ -76,31 +106,44 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 </section>
 
 <section class="feature" aria-labelledby="valentines-title">
-<aside class="status-panel">
+<div class="feature-main">
 <div class="eyebrow">In Season Now</div>
-<div class="status">Pre-Orders Open</div>
-<h2>Valentine’s Day Menu Pre-Order</h2>
-<p class="sub">Pre-orders only. Spots are limited. If all spots are filled, you may join the waitlist.</p>
+<h2 id="valentines-title">Valentine’s Day Menu Pre-Orders</h2>
+<div class="status">Pre-Orders Only · Limited Spots</div>
+<p>Valentine’s pre-orders are limited. If all available spots are filled, you may request to join the waitlist.</p>
+</div>
+<aside class="status-panel" aria-label="Valentine’s pre-order details">
 <div class="status-list">
 <div class="status-item"><span>Order by</span><strong>February 6, 2027</strong></div>
-<div class="status-item"><span>Pickup &amp; local delivery</span><strong>February 9–13, 2027</strong><p>Fresh rose and foam rose order fulfillment dates.</p></div>
-<div class="status-item"><span>Pre-order availability</span><div class="spots"><strong>60 of 60</strong><small>spots available</small></div><p>Availability is a displayed starting count and must be updated as orders are confirmed.</p></div>
+<div class="status-item"><span>Pickup &amp; local delivery</span><strong>February 9–13, 2027</strong></div>
+<div class="status-item"><span>Pre-order availability</span><div class="spots"><strong>60 of 60</strong><small>spots available</small></div></div>
 </div>
 </aside>
-<div class="feature-main">
-<div class="eyebrow">The Valentine’s Collection · 2027</div>
-<h2 id="valentines-title">A Little More Love, Beautifully Arranged.</h2>
-<p>Explore the Valentine’s Day collection, from custom rose arrangements to signature designs. Choose a collection below to find the bouquet that feels just right.</p>
-<a class="btn" href="valentines.html">Explore Valentine’s Menu</a>
-</div>
 </section>
 
 <section class="collections">
-<div class="section-head"><div class="eyebrow">Shop the seasonal edit</div><h2>Valentine’s Day Collections</h2><p>Choose the collection you’d like to explore.</p></div>
+<div class="section-head"><div class="eyebrow">Shop the seasonal edit</div><h2>Valentine’s Day Collection</h2><p>Find a thoughtful design or create an arrangement of your own.</p></div>
 <div class="collection-grid">
-<article class="collection-card"><div class="number">01 · FRESH FLOWERS</div><h3>Valentine’s Rose Customs</h3><p>Create a fresh rose bouquet with your choice of colors, wrapping and finishing touches.</p><a href="valentine-fresh.html">Explore fresh rose customs</a></article>
-<article class="collection-card"><div class="number">02 · KEEPSAKE FLOWERS</div><h3>Valentine’s Foam Rose Customs</h3><p>Design a keepsake foam rose arrangement with personalized details and finishing touches.</p><a href="valentine-foam.html">Explore foam rose customs</a></article>
-<article class="collection-card"><div class="number">03 · CURATED DESIGNS</div><h3>Signature Bouquets</h3><p>Shop our curated Valentine’s designs, including the Flat Bouquet.</p><a href="valentine-signature.html">Shop signature bouquets</a></article>
+<a class="collection-card" href="bouquets.html#scarlet-romance">
+<img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="The Scarlet Romance red rose bouquet">
+<div class="collection-copy"><h3>The Scarlet Romance</h3><p>Classic Red</p></div>
+</a>
+<a class="collection-card" href="custom-bouquets.html">
+<img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Pink rose bouquet inspiration for a custom design">
+<div class="collection-copy"><h3>Design Your Own</h3><p>Create a bouquet that feels like yours</p></div>
+</a>
+<a class="collection-card" href="bouquets.html#blush-ivory">
+<img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Blush and ivory rose bouquet">
+<div class="collection-copy"><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory</p></div>
+</a>
+<a class="collection-card" href="valentine-signature.html">
+<img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Pink and red mixed rose bouquet">
+<div class="collection-copy"><h3>The Love Affair</h3><p>Pink &amp; Red</p></div>
+</a>
+<a class="collection-card newspaper-card" href="valentine-signature.html">
+<div class="newspaper-art" role="img" aria-label="Newspaper bouquet design preview"><span>THE LOVE EDITION</span><strong>LOVE<br>IN PRINT</strong><small>A bouquet made personal</small></div>
+<div class="collection-copy"><h3>The Newspaper Bouquet</h3><p>A personalized statement design</p></div>
+</a>
 </div>
 </section>
 
