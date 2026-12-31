@@ -184,20 +184,23 @@ function renderColors(){
  const options=type==='fresh'?freshColors:foamColors;
  colors=colors.filter(color=>options.includes(color));
  if(!colors.length)colors=[options[0]];
- const html=options.map(color=>{
-  const image=roseThumbs[color]||'images/foam_rose_images/pink.png';
-  const seasonal=type==='fresh'&&seasonalRoseColors.includes(color)?'<small class="seasonal-tag">Seasonal</small>':'';
-  return \`<button type="button" class="rose-choice \${colors.includes(color)?'selected':''}" data-color="\${color}"><img src="\${image}" alt="\${color} roses"><span>\${color}</span>\${seasonal}</button>\`;
- }).join('');
- $('roseColors').innerHTML='<div class="color-grid">'+html+'</div>';
- $('roseColors').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-  const color=button.dataset.color;
-  if(colors.includes(color)){if(colors.length>1)colors=colors.filter(item=>item!==color);}
-  else if(colors.length<3)colors.push(color);
-  else window.alert('You can choose up to three rose colors.');
-  renderColors();update();
- }));
- $('roseColorPreview').innerHTML='<span class="color-preview-label">Your selected rose colors</span>'+colors.map(color=>'<span class="color-preview-name">'+color+'</span>').join('');
+ const grid=document.createElement('div');grid.className='color-grid';
+ options.forEach(color=>{
+  const button=document.createElement('button');button.type='button';button.className='rose-choice'+(colors.includes(color)?' selected':'');button.dataset.color=color;
+  const img=document.createElement('img');img.src=roseThumbs[color]||'images/foam_rose_images/pink.png';img.alt=color+' roses';
+  const label=document.createElement('span');label.textContent=color;
+  button.append(img,label);
+  if(type==='fresh'&&seasonalRoseColors.includes(color)){const tag=document.createElement('small');tag.className='seasonal-tag';tag.textContent='Seasonal';button.append(tag);}
+  button.addEventListener('click',()=>{
+   if(colors.includes(color)){if(colors.length>1)colors=colors.filter(item=>item!==color);}
+   else if(colors.length<3)colors.push(color);
+   else window.alert('You can choose up to three rose colors.');
+   renderColors();update();
+  });
+  grid.append(button);
+ });
+ $('roseColors').replaceChildren(grid);
+ $('roseColorPreview').textContent='Your selected rose colors: '+colors.join(', ');
 }
 function renderSwatches(targetId,choices,selected,callback){const node=$(targetId);node.innerHTML=choices.map(([name,color])=>'<button type="button" aria-label="'+name+'" title="'+name+'" class="swatch-option '+(name===selected?'selected':'')+'" data-swatch="'+name+'"><span class="swatch-dot" style="background-color:'+color+'"></span><span>'+name+'</span></button>').join('');node.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{callback(button.dataset.swatch);renderSwatches(targetId,choices,button.dataset.swatch,callback);update();}));}
 function update(){const base=(type==='fresh'?freshPrices:foamPrices)[quantity]||0;const flowers=[...checked('flowers'),...checked('premiumFlowers')],finishing=checked('finishing'),extras=checked('extras');const ribbonText=$('ribbonText').value.trim(),ribbonCost=ribbonText?10:0;const total=base+[...flowers,...finishing,...extras].reduce((sum,item)=>sum+item.price,0)+ribbonCost+wrapPrice;$('summaryLines').innerHTML=[['Rose type',type==='fresh'?'Fresh / Natural':'Foam'],['Quantity',quantity+' roses'],['Rose colors',colors.join(', ')],['Flowers & greenery',flowers.map(x=>x.name).join(', ')||'None'],['Wrapping',wrap+' · '+wrapColor+(wrapPrice?' · +$'+wrapPrice:' · Included')],['Ribbon',ribbonCost?'Personal ribbon · '+ribbonText+' · '+ribbonColor+' · +$10':'Not added'],['Finishing touches',finishing.map(x=>x.name).join(', ')||'None'],['Add-ons & balloons',extras.map(x=>x.name).join(', ')||'None']].map(([label,value])=>'<div class="summary-line"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');$('total').textContent=money(total);const slug=colors[0].toLowerCase().replace(/\s+/g,'_');const previewPath=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/'+slug+'_'+quantity+'_roses.png':'images/foam_rose_images/'+slug+'_'+quantity+'_roses.png';$('preview').onerror=()=>{$('preview').onerror=null;$('preview').src=type==='fresh'?'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png':'images/foam_rose_images/red_25_roses.png';};$('preview').src=previewPath;}
