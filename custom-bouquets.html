@@ -31,10 +31,21 @@ main{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}.intro{text-a
 .ribbon-prompt input{accent-color:#d78fa3}
 .ribbon-message{margin:10px 0 14px}
 @media(max-width:520px){.color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.rose-choice img{width:66px;height:66px}}
+
+/* Shared editorial storefront header */
+.nav-wrap{background:#fffdfb;border-bottom:1px solid #eee5e6}
+.site-nav{max-width:1500px;min-height:76px;margin:auto;padding:10px clamp(16px,3vw,46px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+.nav-side{display:flex;align-items:center;gap:clamp(12px,2vw,30px)}
+.nav-side.right{justify-content:flex-end}
+.site-nav a{font:9px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase;text-decoration:none;color:#59464b;white-space:nowrap}
+.site-nav a:hover{color:#b78391}
+.site-nav .nav-brand{font:clamp(14px,1.5vw,20px) Georgia,serif;letter-spacing:1.4px;text-transform:none;color:#9d7180;text-align:center;white-space:normal}
+.site-nav .cart-link{font-size:18px;letter-spacing:0}
+.brand-area,body>header{display:none}
+@media(max-width:760px){.site-nav{grid-template-columns:1fr;gap:10px;padding:14px 12px}.nav-brand{grid-row:1}.nav-side,.nav-side.right{justify-content:center;flex-wrap:wrap;gap:12px}.site-nav a{font-size:8px;letter-spacing:1.1px}}
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
-<div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
-<div class="brand-area"><div class="brand">The Pretty Arrangements</div><div class="tag">Thoughtfully Arranged. Beautifully Remembered.</div></div>
+<div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div><div class="tag">Thoughtfully Arranged. Beautifully Remembered.</div></div>
 <main>
 <section class="intro"><div class="eyebrow">Custom bouquets</div><h1>Design Your <span class="script-word">Bouquet</span></h1><p>Choose your roses, flowers, wrapping and finishing touches, and create a bouquet that feels like yours. Select each detail below and watch your design come together.</p></section>
 <div class="builder-layout">
