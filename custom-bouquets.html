@@ -57,7 +57,7 @@ main{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}.intro{text-a
 <script>
 const freshPrices={25:70,36:100,50:130,75:215,100:265,125:315,150:365,200:475};
 const foamPrices={25:55,36:80,50:100,75:150,100:195};
-const freshColors=['Red','Pink','White'];
+const freshColorGroups=[['Natural Roses',['Red','Pink','Hot Pink','White','Lavender','Yellow','Royal Blue']],['Seasonal Roses',['Blush','Ivory','Peach','Burgundy']]];\nconst freshColors=freshColorGroups.flatMap(group=>group[1]);
 const foamColors=['White','Pink','Hot Pink','Red','Burgundy','Orange','Peach','Yellow','Mint Green','Lavender','Purple','Black','Royal Blue','Ivory'];
 const flowerOptions=[['Stargazer Lilies',25],['White Lilies',25],['Baby’s Breath',10],['Greenery',8]];
 const finishingOptions=[['Plushies',7],['Teddy Bears',12],['Character Plushies',18],['Butterflies',5],['Gold Crown',5],['Silver Crown',5],['Diamond Pins',10],['Pearl Pins',10],['Gold Happy Birthday Topper',10]];
@@ -87,7 +87,7 @@ const ribbonSwatches=[['Cream','#f3eadc'],['Pink','#e9b8c7'],['Red','#b52c42'],[
 function renderColors(){
  const options=type==='fresh'?freshColors:foamColors;
  colors=colors.filter(x=>options.includes(x));if(!colors.length)colors=[options[0]];
- $('roseColors').innerHTML=options.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('');
+ const groups=type==='fresh'?freshColorGroups:[['Foam Rose Colors',options]];\n $('roseColors').innerHTML=groups.map(([heading,names])=>'<div class="rose-color-group"><div class="field-label">'+heading+'</div><div class="color-grid">'+names.map(color=>'<button type="button" class="rose-choice '+(colors.includes(color)?'selected':'')+'" data-color="'+color+'"><img src="'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'" alt="'+color+' roses"><span>'+color+'</span></button>').join('')+'</div></div>').join('');
  $('roseColors').querySelectorAll('button').forEach(button=>button.onclick=()=>{
    const color=button.dataset.color;
    if(colors.includes(color)){if(colors.length>1)colors=colors.filter(x=>x!==color);}
