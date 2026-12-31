@@ -218,6 +218,22 @@ main{max-width:1320px!important}
 #flowers .check-option:nth-child(4n+2),#finishing .check-option:nth-child(3n+2),#extras .check-option:nth-child(3n+2){margin-top:6px!important}
 @media(max-width:760px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(4n+2),#roseColors .rose-choice:nth-child(4n){margin-top:6px!important}#flowers{grid-template-columns:repeat(2,minmax(0,1fr))!important}#flowers .check-option:nth-child(2n+2){margin-top:6px!important}}
 @media(max-width:480px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}#roseColors .rose-choice:nth-child(3n+2){margin-top:6px!important}#roseColors .rose-choice:nth-child(3n+1),#roseColors .rose-choice:nth-child(3n){margin-top:0!important}#finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}#finishing .check-option:nth-child(2n+2),#extras .check-option:nth-child(2n+2){margin-top:6px!important}}
+
+/* Final rose-color layout correction: compact circles, fixed columns, no overlap */
+#roseColors{width:100%!important;min-width:0!important}
+#roseColors .color-grid{display:grid!important;width:100%!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px 4px!important;align-items:start!important;justify-items:center!important}
+#roseColors .rose-choice{width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:4px 1px!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;box-sizing:border-box!important}
+#roseColors .rose-choice img{width:34px!important;height:34px!important;max-width:100%!important;flex:0 0 34px!important}
+#roseColors .rose-choice span{font-size:9px!important;line-height:1.15!important;text-align:center!important;overflow-wrap:anywhere!important}
+#roseColors .rose-choice .seasonal-tag{font-size:8px!important;line-height:1.1!important}
+@media(max-width:760px){
+ #roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 5px!important}
+ #roseColors .rose-choice img{width:36px!important;height:36px!important;flex-basis:36px!important}
+}
+@media(max-width:480px){
+ #roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 5px!important}
+ #roseColors .rose-choice img{width:38px!important;height:38px!important;flex-basis:38px!important}
+}
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
