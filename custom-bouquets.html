@@ -191,6 +191,18 @@ main{max-width:1320px!important}
  #roseColors .rose-choice img{width:60px!important;height:60px!important;flex-basis:60px!important}
  #finishing,#extras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Rose color selector: solid swatches, independent of other option cards. */
+#roseColors .color-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:20px 14px!important;align-items:start!important}
+#roseColors .rose-color-option{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-width:0!important;width:100%!important;min-height:104px!important;padding:8px 4px!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:var(--ink)!important;cursor:pointer!important}
+#roseColors .rose-color-dot{display:block!important;flex:0 0 62px!important;width:62px!important;height:62px!important;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 0 0 1px #d9c6cc!important}
+#roseColors .rose-color-option[data-color="White"] .rose-color-dot{box-shadow:0 0 0 1px #cfc2c6!important}
+#roseColors .rose-color-option.selected{background:#f8e8ed!important;border-color:#d99bad!important}
+#roseColors .rose-color-option.selected .rose-color-dot{box-shadow:0 0 0 3px #d78fa3!important}
+#roseColors .rose-color-label{display:block!important;font-size:12px!important;line-height:1.25!important;text-align:center!important;overflow-wrap:anywhere!important}
+#roseColors .seasonal-tag{display:block!important;margin-top:-5px!important;font-size:10px!important;line-height:1.1!important;color:var(--muted)!important}
+@media(max-width:800px){#roseColors .color-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px 10px!important}}
+@media(max-width:520px){#roseColors .color-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 8px!important}#roseColors .rose-color-dot{flex-basis:58px!important;width:58px!important;height:58px!important}}
 </style></head><body>
 <div class="announcement"><div class="announcement-title">Valentine’s Day · Pre-Orders Are Open</div><div class="announcement-order">Order Now Through February 6</div><div class="announcement-details">Pickup or delivery February 9–13 · 9:00 AM–6:00 PM</div><a href="seasonal.html#valentines">View Valentine’s Menu →</a></div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
@@ -230,7 +242,7 @@ const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
 function checked(id){const node=$(id);return node?[...node.querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:Number(x.dataset.price)})):[];}
 function addChecks(id,items){const node=$(id);node.innerHTML=items.map(([name,price])=>'<label class="check-option"><span class="option-image-slot" aria-hidden="true"></span><input type="checkbox" data-name="'+name+'" data-price="'+price+'"><span class="option-copy"><strong>'+name+'</strong><small>+$'+price+'</small></span></label>').join('');node.querySelectorAll('input').forEach(input=>input.addEventListener('change',update));}
 function renderQuantities(){const prices=type==='fresh'?freshPrices:foamPrices;$('quantities').innerHTML=Object.entries(prices).map(([n,p])=>'<button type="button" class="choice '+(+n===quantity?'active':'')+'" data-quantity="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{quantity=Number(button.dataset.quantity);renderQuantities();update();}));$('quantityHint').textContent=type==='fresh'?'Select the number of fresh, natural roses for your bouquet.':'Select the number of long-lasting foam roses for your bouquet.';}
-const roseThumbs={'Red':'images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png','Pink':'images/the_pretty_arrangement_16_individual_rose_photos/pink_25_roses.png','White':'images/the_pretty_arrangement_16_individual_rose_photos/white_25_roses.png','Hot Pink':'images/foam_rose_images/hot_pink.png','Burgundy':'images/foam_rose_images/red.png','Orange':'images/foam_rose_images/orange.png','Peach':'images/foam_rose_images/blush_pink.png','Blush':'images/foam_rose_images/blush_pink.png','Yellow':'images/foam_rose_images/yellow.png','Mint Green':'images/foam_rose_images/mint_green.png','Lavender':'images/foam_rose_images/lavender.png','Purple':'images/foam_rose_images/purple.png','Black':'images/foam_rose_images/black.png','Royal Blue':'images/foam_rose_images/royal_blue.png','Ivory':'images/foam_rose_images/ivory.png'};
+const roseColorHex={'Red':'#c6283d','Pink':'#e8a0b4','Hot Pink':'#ec3d87','White':'#fffdfb','Lavender':'#b7a1d8','Yellow':'#f2d15b','Royal Blue':'#3156a8','Blush':'#e8c2c4','Ivory':'#f1e7d2','Peach':'#f3b39b','Burgundy':'#722c43','Orange':'#ed8a3a','Mint Green':'#a9d4bd','Purple':'#8050a4','Black':'#292629'};
 function renderColors(){
  const options=type==='fresh'?freshColors:foamColors;
  colors=colors.filter(color=>options.includes(color));
@@ -240,15 +252,17 @@ function renderColors(){
  options.forEach(color=>{
   const button=document.createElement('button');
   button.type='button';
-  button.className='rose-choice'+(colors.includes(color)?' selected':'');
+  button.className='rose-color-option'+(colors.includes(color)?' selected':'');
   button.dataset.color=color;
-  const img=document.createElement('img');
-  img.src=roseThumbs[color]||'images/foam_rose_images/pink.png';
-  img.alt=color+' roses';
-  img.loading='lazy';
+  button.setAttribute('aria-label',color+(type==='fresh'&&seasonalRoseColors.includes(color)?', seasonal':''));
+  button.setAttribute('aria-pressed',String(colors.includes(color)));
+  const dot=document.createElement('span');
+  dot.className='rose-color-dot';
+  dot.style.backgroundColor=roseColorHex[color]||'#e8a0b4';
   const label=document.createElement('span');
+  label.className='rose-color-label';
   label.textContent=color;
-  button.append(img,label);
+  button.append(dot,label);
   if(type==='fresh'&&seasonalRoseColors.includes(color)){
    const tag=document.createElement('small');
    tag.className='seasonal-tag';
@@ -270,7 +284,8 @@ function renderColors(){
   const dot=document.createElement('span');
   dot.className='color-preview-dot';
   dot.title=color;
-  dot.style.backgroundImage='url("'+(roseThumbs[color]||'images/foam_rose_images/pink.png')+'")';
+  dot.style.backgroundColor=roseColorHex[color]||'#e8a0b4';
+  dot.style.backgroundImage='none';
   preview.append(dot);
  });
 }
