@@ -139,24 +139,73 @@ nav a{color:#744858}
 .signature-page{max-width:1180px;margin:40px auto;padding:0 24px}
 .signature-page .section{margin-top:30px}
 @media(max-width:760px){.choice-cards{grid-template-columns:1fr}.collection-hero{padding:32px 18px}.choice-card{min-height:210px}}
+
+:root{--paper:#fffdfb;--ink:#30282a;--muted:#85777b;--rose:#b78391;--line:#eee5e6;--deep:#684650}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.announcement{background:#563943;color:#fff;text-align:center;padding:11px 14px;font:9px Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase}
+.nav-wrap{background:#fffdfb;border-bottom:1px solid var(--line)}
+.site-nav{max-width:1500px;min-height:76px;margin:auto;padding:10px clamp(16px,3vw,46px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+.nav-side{display:flex;align-items:center;gap:clamp(12px,2vw,30px)}.nav-side.right{justify-content:flex-end}
+.site-nav a{font:9px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase;text-decoration:none;color:#59464b;white-space:nowrap}
+.site-nav .nav-brand{font:clamp(14px,1.5vw,20px) Georgia,serif;letter-spacing:1.4px;text-transform:none;color:#9d7180;text-align:center;white-space:normal}
+.site-nav .cart-link{font-size:18px;letter-spacing:0}
+.shop-page{max-width:1500px;margin:0 auto;padding:0 clamp(18px,4vw,58px)}
+.shop-intro{text-align:center;padding:48px 0 26px}
+.shop-intro .eyebrow{font:9px Arial,sans-serif;letter-spacing:2.5px;color:#a47785;text-transform:uppercase}
+.shop-intro h1{font-size:clamp(48px,6vw,76px);font-weight:400;line-height:1;margin:12px 0}
+.shop-intro p{font:11px/1.8 Arial,sans-serif;color:var(--muted);max-width:620px;margin:0 auto}
+.shop-filters{display:flex;gap:7px;overflow-x:auto;padding:14px 0 20px;border-bottom:1px solid var(--line);white-space:nowrap;scrollbar-width:thin}
+.shop-filters a{display:inline-block;border:1px solid var(--line);padding:11px 14px;text-decoration:none;color:#796a6e;font:8px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.shop-filters a:first-child{background:#684650;color:#fff;border-color:#684650}
+.shop-section{padding:26px 0 40px;scroll-margin-top:20px}
+.shop-section h2{font-size:clamp(22px,2.6vw,30px);font-style:italic;font-weight:400;color:#8b6a75;margin:0 0 18px}
+.shop-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.shop-product{text-decoration:none;color:inherit;min-width:0}
+.shop-product .photo{aspect-ratio:4/5;background:#f5e9ec;overflow:hidden}
+.shop-product img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.shop-product:hover img{transform:scale(1.035)}
+.shop-product h3{font-size:17px;font-weight:400;margin:12px 0 5px}
+.shop-product p{font:9px/1.6 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0}
+.shop-note{font:11px/1.8 Arial,sans-serif;color:var(--muted);text-align:center;margin:22px auto;max-width:720px}
+.mens-shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mens-shop-card{padding:20px;border:1px solid var(--line);background:#fff}
+.mens-shop-card h3{font-size:19px;font-weight:400;margin:0 0 8px}
+.mens-shop-card p{font:11px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
+.shop-footer{margin-top:25px;text-align:center;border-top:1px solid var(--line);padding:30px 16px 36px;font:10px/2 Arial,sans-serif;letter-spacing:1px;color:#8c7a80}
+@media(max-width:850px){.shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}.mens-shop-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.site-nav{grid-template-columns:1fr;gap:10px;padding:14px 12px}.nav-brand{grid-row:1}.nav-side,.nav-side.right{justify-content:center;flex-wrap:wrap;gap:12px}.site-nav a{font-size:8px;letter-spacing:1.1px}}
 </style></head><body>
-<div class="announcement">ALL FLORAL ARRANGEMENTS MUST BE PAID IN FULL TO CONFIRM AN ORDER</div>
-<header><div class="brand">The Pretty Arrangements</div><div class="tag">Thoughtfully arranged · Beautifully remembered</div></header>
-<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a><a href="delivery-faq.html">Delivery & FAQs</a><a href="contact.html">Contact</a><a href="bag.html">♡ Bag</a></nav><main class="signature-page"><section class="detail-head"><div class="eyebrow">The signature edit</div><h1>Our Bouquets</h1><p>Thoughtful, statement-making designs for birthdays, celebrations and the people who deserve something special.</p><a class="back-link" href="valentines.html">Explore our custom options</a></section><section class="section" id="signature-collection"><div class="section-head"><div class="eyebrow">The signature edit</div><h2>Signature Bouquets &amp; Bestsellers</h2><p>Thoughtful, statement-making bouquets for birthdays, celebrations and the people who deserve something special. Each design can be personalized; contact us for current pricing and availability.</p></div><div class="signature-grid">
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Celebration favorite</p><h3>Luxury Happy Birthday Bouquet</h3><p>A celebratory rose arrangement finished with thoughtful birthday details.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Luxury%20Happy%20Birthday%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Made personal</p><h3>Name Bouquet</h3><p>A personalized statement bouquet featuring a name as the centerpiece.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Name%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Soft &amp; romantic</p><h3>Pink Lily &amp; Rose Bouquet</h3><p>A graceful blend of pink blooms for a soft, romantic gift.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Pink%20Lily%20and%20Rose%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Whimsical favorite</p><h3>Hello Kitty Bouquet</h3><p>A playful themed arrangement with cute character-inspired finishing touches.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Hello%20Kitty%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Personalized keepsake</p><h3>Initial Bouquet</h3><p>A custom arrangement designed around a special letter or initials.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Initial%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Statement gift</p><h3>Mirror Bouquet</h3><p>A standout bouquet featuring a mirror detail for an extra-special presentation.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Mirror%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">For him</p><h3>Men's Essentials Gift Bouquet</h3><p>A gift-forward arrangement with room for personalized men's essentials.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Men%27s%20Essentials%20Gift%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Romantic bestseller</p><h3>Heart-Shaped Rose Bouquet</h3><p>A romantic heart-shaped design made to make a lasting impression.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Heart-Shaped%20Rose%20Bouquet%20inquiry">Request this bouquet</a></div></article>
-<article class="signature-card"><div class="signature-photo"><span>Signature design</span><small>PHOTO COMING SOON</small></div><div class="signature-info"><p class="signature-kicker">Classic & elegant</p><h3>Flat Bouquet</h3><p>A beautifully arranged flat-style bouquet with your preferred flower colors and finishing details.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Flat%20Bouquet%20inquiry">Request this bouquet</a></div></article></div>
-<p class="signature-note">Every signature bouquet is made to order. Final design details, pricing, add-ons and availability will be confirmed before an invoice is issued.</p></section>
-
-<section class="section"><div class="banner"><div class="eyebrow">Questions about your order?</div><h2>We’re happy to help</h2><p>Email The Pretty Arrangements at theprettyarrangement@gmail.com.</p><a class="secondary" href="mailto:theprettyarrangement@gmail.com?subject=Valentine%27s%20Day%20pre-order%20question">Contact us</a></div></section>
-<section class="section" id="mens-gift-bouquets"><div class="section-head"><div class="eyebrow">Thoughtful gifts for him</div><h2>Men's Gift Bouquets</h2><p>Gift-ready arrangements made with a little something extra.</p></div><div class="cards"><article class="tile"><h3>The Luxury Men's Bouquet</h3><p>$200 · Four pairs of Nike boxers, four pairs of socks and a YSL mini men's cologne set.</p></article><article class="tile"><h3>The Headline Bouquet</h3><p>$120 · A custom newspaper front page, one personalized photo and 25 premium roses. Add your own headline.</p></article><article class="tile"><h3>The Men's Essentials Bouquet</h3><p>$275 · T-shirts, Nike socks, Nike underwear, a hat of choice and baby's breath filler.</p></article></div></section>
+<div class="announcement">Valentine’s Day · Pre-Orders Are Open · Order Now Through February 6</div>
+<div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
+<main class="shop-page">
+<section class="shop-intro"><div class="eyebrow">The Shop</div><h1>Shop all</h1><p>Luxury rose bouquets, mixed arrangements and vases, made by hand. Tap any bouquet to explore your options, rose colors, wrapping and extras.</p></section>
+<nav class="shop-filters" aria-label="Shop categories"><a href="#all">Shop All</a><a href="#luxury-rose-bouquets">Luxury Rose Bouquets</a><a href="#personalized-ribbons">Personalized Ribbons</a><a href="#mixed-arrangements">Mixed Arrangements</a><a href="#vase-arrangements">Vase Arrangements</a><a href="#birthdays-anniversaries">Birthdays &amp; Anniversaries</a><a href="#mens-gift-bouquets">Men's Gift Bouquets</a></nav>
+<section class="shop-section" id="luxury-rose-bouquets"><h2>Luxury rose bouquets</h2><div class="shop-products">
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Classic red rose bouquet"></div><h3>The Scarlet Romance</h3><p>Classic Red · From $70</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Pink and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory · From $70</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="White rose bouquet"></div><h3>The White Rose Edit</h3><p>Fresh white roses · From $70</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Mixed color rose bouquet"></div><h3>The Bloom Edit</h3><p>Mixed roses · From $70</p></a>
+</div></section>
+<section class="shop-section" id="personalized-ribbons"><h2>Personalized ribbons</h2><div class="shop-products">
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_50_roses.png" alt="Pink bouquet with a personalized ribbon"></div><h3>Wrapped with Love</h3><p>Personalized ribbon · Add $10</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_50_roses.png" alt="Red bouquet ready for a personalized ribbon"></div><h3>A Little Something Personal</h3><p>Choose your ribbon color and message</p></a>
+</div></section>
+<section class="shop-section" id="mixed-arrangements"><h2>Mixed arrangements</h2><div class="shop-products">
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Mixed floral rose arrangement"></div><h3>The Bloom Edit</h3><p>Mixed arrangements · Custom pricing</p></a>
+</div></section>
+<section class="shop-section" id="vase-arrangements"><h2>Vase arrangements</h2><div class="shop-products">
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="White rose vase arrangement"></div><h3>Pretty in a Vase</h3><p>Vase arrangements · Custom pricing</p></a>
+</div></section>
+<section class="shop-section" id="birthdays-anniversaries"><h2>Birthdays &amp; anniversaries</h2><div class="shop-products">
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_50_roses.png" alt="Birthday rose bouquet"></div><h3>Happy Birthday</h3><p>Birthday Glam · Custom pricing</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Romantic anniversary rose bouquet"></div><h3>Celebrations in Bloom</h3><p>Birthdays &amp; anniversaries · Custom pricing</p></a>
+</div></section>
+<section class="shop-section" id="mens-gift-bouquets"><h2>Men's gift bouquets</h2><div class="mens-shop-grid">
+<article class="mens-shop-card"><h3>The Luxury Men's Bouquet · $200</h3><p>Four pairs of Nike boxers, four pairs of socks and a YSL mini men's cologne set.</p></article>
+<article class="mens-shop-card"><h3>The Headline Bouquet · $120</h3><p>Custom newspaper front page, one personalized photo and 25 premium roses. Add your own headline.</p></article>
+<article class="mens-shop-card"><h3>The Men's Essentials Bouquet · $275</h3><p>T-shirts, Nike socks, Nike underwear, a hat of choice and baby's breath filler.</p></article>
+</div></section>
+<p class="shop-note">Every arrangement is made to order. Final design details, availability and any additional selections are confirmed before an invoice is issued.</p>
 </main>
-<footer>© The Pretty Arrangements · Raleigh–Durham, NC · theprettyarrangement@gmail.com<br><span style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#a47785;letter-spacing:0">With love, always.</span></footer>
-
+<footer class="shop-footer">THE PRETTY ARRANGEMENTS · RALEIGH–DURHAM, NC · theprettyarrangement@gmail.com<br>With love, always.</footer>
 </body></html>
