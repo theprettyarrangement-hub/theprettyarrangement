@@ -35,7 +35,7 @@ function pricedCustom(itemData){
  const wrapCents=o.wrap==="Pearl border / mesh"?1500:o.wrap==="Picture wrapping paper"?3500:0;
  const shapeCents=o.shape==="Heart"?1500:0;
  const shadeCents=colors.length===2?4000:0;
- const rushCents=o.rushRequested?3500:0;
+ const requestedDate=String(o.requestedDate||"");\n const dateMs=requestedDate?Date.parse(requestedDate+"T12:00:00Z"):NaN;\n const under48=Number.isFinite(dateMs)&&dateMs-Date.now()<48*60*60*1000;\n const rushCents=under48&&o.rushRequested?3500:0;\n if(under48&&!o.rushRequested)throw new Error("This custom bouquet requires 48 hours notice or the rush option.");
  const cents=prices[qty]+addonCents+plush.reduce((s,n)=>s+plushPrices[n],0)+decals.length*500+wrapCents+shapeCents+shadeCents+rushCents;
  const note=[fresh?"Fresh roses":"Foam roses",qty+" roses", "Colors: "+colors.join(" + "),"Shape: "+o.shape,"Wrap: "+o.wrap,"Add-ons: "+(addonNames.join(", ")||"None"),"Plushies: "+(plush.join(", ")||"None"),"Decals: "+(decals.join(", ")||"None"),"Ribbon: "+String(o.ribbonText||"").slice(0,45),"Personalization: "+String(o.personalization||o.specialNotes||"").slice(0,180)].join(" | ").slice(0,500);
  return {line:item((fresh?"Custom Fresh":"Custom Foam")+" Rose Bouquet · "+qty+" roses",cents,note),cents};
