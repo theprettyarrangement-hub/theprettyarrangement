@@ -6,6 +6,57 @@
 :root{--ink:#30242a;--muted:#76676d;--rose:#a47785;--deep:#563943;--blush:#f7e7ec;--line:#e8dadd;--cream:#fffaf8}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Playfair Display',Georgia,serif}.announcement{background:var(--deep);color:#fff;text-align:center;padding:11px;font:10px Arial;letter-spacing:1.4px;text-transform:uppercase}.brand-area{text-align:center;background:#fff;padding:22px 15px}.brand{font-size:clamp(27px,3.3vw,41px);letter-spacing:2px}.tag{margin-top:8px;color:var(--rose);font:9px Arial;letter-spacing:2.5px;text-transform:uppercase}nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:15px;background:#fff;border-block:1px solid var(--line)}nav a{font:10px Arial;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;color:#57414a}main{max-width:1120px;margin:auto;padding:0 22px}.intro{text-align:center;padding:42px 0 28px}.eyebrow,.step{font:10px Arial;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}h1{font-size:clamp(36px,5vw,56px);font-weight:400;margin:12px 0}.script{font:italic 30px Allura,cursive;color:var(--rose)}.intro p{max-width:720px;margin:12px auto;font:13px/1.8 Arial;color:var(--muted)}.builder{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.7fr);gap:30px;align-items:start}.step-card,.summary{background:#fff;border:1px solid var(--line);padding:23px;margin-bottom:14px}.step-card h2{font-size:20px;font-weight:400;margin:8px 0}.step-card p{font:12px/1.7 Arial;color:var(--muted)}.step{margin-bottom:12px}.choice-grid,.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{border:1px solid var(--line);background:#fff;padding:14px 10px;text-align:center;color:var(--ink);cursor:pointer;font:13px Arial}.choice.active{border:2px solid var(--rose);background:#fff8fa}.choice small{display:block;margin-top:6px;color:var(--rose);font-size:11px}.field{width:100%;padding:14px;border:1px solid var(--line);font:13px Arial;background:#fffdfd;margin:6px 0 12px}.field:focus{outline:2px solid #d9b5c1}.field-label{display:block;font:11px Arial;color:#654c56;margin:12px 0 3px}.color-row{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 13px}.swatch{flex:0 0 52px;border:0;background:none;cursor:pointer;text-align:center;font:10px Arial;color:var(--muted)}.dot{display:block;width:36px;height:36px;border-radius:50%;border:1px solid #ddd;margin:0 auto 6px}.swatch.selected .dot{outline:3px solid var(--rose);outline-offset:3px}.check-option{display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:12px;font:12px Arial}.check-option input{accent-color:var(--rose)}.check-option small{display:block;color:var(--rose);margin-top:4px}.summary{position:sticky;top:15px}.summary h2{font-weight:400;margin:0 0 14px}.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0e7e9;font:11px/1.5 Arial}.line strong{text-align:right}.total{display:flex;justify-content:space-between;font:18px Georgia;margin:18px 0}.submit{width:100%;padding:16px;background:var(--deep);color:white;border:0;font:11px Arial;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.note{font:10px/1.6 Arial;color:var(--muted)}footer{text-align:center;padding:36px 15px;margin-top:35px;background:#fff;font:10px/2 Arial;letter-spacing:1px;color:#654c56}
 @media(max-width:760px){.builder{grid-template-columns:1fr}.summary{position:static}.step-card{padding:18px}.choice-grid{grid-template-columns:1fr 1fr}}
+</style><style id="tpa-brand-system">
+/* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
+:root{
+ --tpa-ink:#30242a!important;
+ --tpa-muted:#76676d!important;
+ --tpa-burgundy:#563943!important;
+ --tpa-rose:#b78391!important;
+ --tpa-blush:#f7e7ec!important;
+ --tpa-ivory:#fffaf8!important;
+ --tpa-line:#eadadd!important;
+ --ink:#30242a!important;
+ --muted:#76676d!important;
+ --deep:#563943!important;
+ --rose:#b78391!important;
+ --blush:#f7e7ec!important;
+ --cream:#fffaf8!important;
+ --paper:#fffaf8!important;
+ --line:#eadadd!important;
+}
+html,body{background:#fffaf8!important;color:#30242a!important}
+body{font-family:Georgia,'Times New Roman',serif!important}
+.nav-wrap,.site-nav,.brand-area,header,.nav-brand-area{background:#fffaf8!important}
+.site-nav,.nav-side a,.site-nav a,nav a{color:#563943}
+.site-nav a:hover,nav a:hover{color:#b78391}
+.announcement{background:#563943!important;color:#fff!important}
+.announcement a{color:#fff!important}
+.announcement .announcement-title,.announcement .announcement-order{color:#fff!important}
+.announcement .announcement-details{color:#f7e7ec!important}
+main,.shop-page,.page-shell,.page-content,.builder-layout,.section,.hero,.custom-feature,.seasonal-feature{background:transparent}
+.section,.shop-section,.collections,.coming{border-color:#eadadd}
+h1,h2,h3,h4,.brand,.nav-brand{color:#563943}
+.eyebrow,.tag,.section-kicker,.shop-intro .eyebrow{color:#a47785!important}
+.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{
+ background:#563943!important;border-color:#563943!important;color:#fff!important;
+}
+.btn.light,.btn.secondary,.button.secondary{background:transparent!important;color:#563943!important;border-color:#b78391!important}
+.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover{background:#b78391!important;border-color:#b78391!important;color:#fff!important}
+input,select,textarea{border-color:#eadadd!important;background:#fffdfc!important;color:#30242a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c4cf!important;outline-offset:1px}
+.menu-panel,.collection-card,.product-card,.shop-product,.signature-card,.step-card,.builder-card,.policy-card,.faq-card,.contact-card,.summary,.order-summary,.form-card,.preorder-detail,.status-panel{
+ background:#fff7f8!important;border-color:#eadadd!important;
+}
+.product-image,.photo,.signature-photo,.hero-photo,.custom-art,.preview-stage,.mens-photo{
+ background:#f7e7ec!important;
+}
+.price-line .count,.price-line .price,.price,.summary-total{color:#563943!important}
+.collection-copy{background:linear-gradient(transparent,rgba(255,250,248,.97))!important}
+footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d!important}
+@media(max-width:760px){
+ .nav-wrap,.site-nav{background:#fffaf8!important}
+}
 </style></head><body>
 <div class="announcement">The Pretty Arrangements · Made with love</div>
 <header class="brand-area"><div class="brand">The Pretty Arrangements</div><div class="tag">Thoughtful details. Beautiful moments.</div></header>
