@@ -178,7 +178,7 @@ nav a{color:#744858}
   const addons=[...document.querySelectorAll('#foamAddons input:checked')].reduce((a,i)=>{let p=Number(i.dataset.price);if(i.value.startsWith('Baby’s Breath Letters'))p*=Math.max(1,Number($('letterQuantity')?.value||1));if(i.value.startsWith('Baby’s Breath Word'))p*=Math.max(1,Number($('wordQuantity')?.value||1));if(i.value.startsWith('Character picture topper'))p*=Math.max(1,Number($('topperQuantity')?.value||1));return a+p},0);
   const plush=[...document.querySelectorAll('#plushieChoices input:checked')].reduce((a,i)=>a+Number(i.dataset.price),0),decals=[...document.querySelectorAll('#decalChoices input:checked')].length*5;
   const shapeCost=shape==='Heart'?15:0,shadeCost=shades.length===2?40:0,wrapCost=wrap==='Pearl border / mesh'?15:wrap==='Picture wrapping paper'?35:0;
-  const date=$('foamDate')?.value||'',under48=date&&(new Date(date+'T12:00:00')-new Date())/86400000<2;
+  const date=$('foamDate')?.value||'',today=new Date(),todayStart=new Date(today.getFullYear(),today.getMonth(),today.getDate()),daysNotice=date?Math.floor((new Date(date+'T00:00:00')-todayStart)/86400000):null,under48=date&&daysNotice<=1;
   const total=prices[size]+shapeCost+shadeCost+wrapCost+addons+plush+decals;
   if($('foamSummary'))$('foamSummary').textContent='Base '+money(prices[size])+' · Options '+money(total-prices[size])+' · Total '+money(total);
   if($('ribbonFields'))$('ribbonFields').style.display=[...document.querySelectorAll('#foamAddons input:checked')].some(i=>i.value.startsWith('Custom ribbon'))?'block':'none';
