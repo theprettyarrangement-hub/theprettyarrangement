@@ -183,6 +183,12 @@ body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Rom
 
 /* Shared warm ivory storefront background */
 html,body{background:#f8f5f0!important}
+
+/* Focused category view opened from homepage collection cards */
+.shop-section.category-hidden{display:none!important}
+.category-return{display:none;margin:0 auto 22px;text-align:center}
+.category-return a{display:inline-block;color:#684650;text-decoration:none;border-bottom:1px solid #b78391;padding:8px 2px;font:9px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.shop-filters a[aria-current="page"]{background:#684650;color:#fff;border-color:#684650}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet"></head><body>
 <div class="announcement">Valentine’s Day · Pre-Orders Are Open · Order Now Through February 6</div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a></div></nav></div>
@@ -226,4 +232,45 @@ html,body{background:#f8f5f0!important}
 <p class="shop-note">Every arrangement is made to order. Review your complete selections and estimated total in the shopping bag. Orders are confirmed only after full payment through website checkout is available and completed.</p>
 </main>
 <footer class="shop-footer">THE PRETTY ARRANGEMENTS · RALEIGH–DURHAM, NC · theprettyarrangement@gmail.com<br>With love, always.</footer>
+
+<script>
+(function(){
+ const params=new URLSearchParams(window.location.search);
+ const category=params.get('category');
+ if(!category)return;
+ const sections=[...document.querySelectorAll('.shop-section')];
+ const selected=sections.find(section=>section.id===category);
+ if(!selected)return;
+ sections.forEach(section=>{if(section!==selected)section.classList.add('category-hidden')});
+ const labels={
+  'luxury-rose-bouquets':'Luxury Rose Bouquets',
+  'mixed-arrangements':'Mixed Arrangements',
+  'vase-arrangements':'Vase Arrangements',
+  'birthdays-anniversaries':'Birthdays & Anniversaries',
+  'mens-gift-bouquets':"Men's Gift Bouquets",
+  'personalized-letter-bouquets':'Personalized & Letter Bouquets',
+  'statement-bouquets':'Statement Bouquets',
+  'character-bouquets':'Character Bouquets'
+ };
+ const label=labels[category];
+ if(label){
+  const title=document.querySelector('.shop-intro h1');
+  const intro=document.querySelector('.shop-intro p');
+  if(title)title.textContent=label;
+  if(intro)intro.textContent='Explore the arrangements in this collection. Select a design to view its details and available options.';
+  document.title=label+' | The Pretty Arrangements';
+  document.querySelectorAll('.shop-filters a').forEach(link=>{
+   const target=link.getAttribute('href')||'';
+   if(target==='#'+category)link.setAttribute('aria-current','page');
+   else link.removeAttribute('aria-current');
+  });
+  const back=document.createElement('div');
+  back.className='category-return';
+  back.style.display='block';
+  back.innerHTML='<a href="bouquets.html">← View all collections</a>';
+  selected.parentNode.insertBefore(back,selected);
+  selected.scrollIntoView({block:'start'});
+ }
+})();
+</script>
 </body></html>
