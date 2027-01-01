@@ -287,12 +287,8 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
 <script>
 (function(){
  const params=new URLSearchParams(window.location.search);
- const category=params.get('category');
+ const category=(params.get('category')||'').trim().toLowerCase();
  if(!category)return;
- const sections=[...document.querySelectorAll('.shop-section')];
- const selected=sections.find(section=>section.id===category);
- if(!selected)return;
- sections.forEach(section=>{if(section!==selected)section.classList.add('category-hidden')});
  const labels={
   'luxury-rose-bouquets':'Luxury Rose Bouquets',
   'mixed-arrangements':'Mixed Arrangements',
@@ -303,29 +299,34 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
   'statement-bouquets':'Statement Bouquets',
   'character-bouquets':'Character Bouquets'
  };
+ const sections=[...document.querySelectorAll('section.shop-section[id]')];
+ const selected=sections.find(section=>section.id.toLowerCase()===category);
+ if(!selected||!labels[category])return;
+ sections.forEach(section=>{
+  const isSelected=section===selected;
+  section.hidden=!isSelected;
+  section.classList.toggle('category-hidden',!isSelected);
+  section.style.display=isSelected?'block':'none';
+ });
  const label=labels[category];
- if(label){
-  const title=document.querySelector('.shop-intro h1');
-  const intro=document.querySelector('.shop-intro p');
-  if(title)title.textContent=label;
-  if(intro)intro.textContent='Explore the arrangements in this collection. Select a design to view its details and available options.';
-  document.title=label+' | The Pretty Arrangements';
-  document.querySelectorAll('.shop-filters a').forEach(link=>{
-   const target=link.getAttribute('href')||'';
-   if(target==='#all'){link.setAttribute('href','bouquets.html');link.removeAttribute('aria-current');return;}
-   if(target.startsWith('#')){
-    const slug=target.slice(1);
-    link.setAttribute('href','bouquets.html?category='+encodeURIComponent(slug));
-    if(slug===category)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
-   }
-  });
-  const back=document.createElement('div');
-  back.className='category-return';
-  back.style.display='block';
-  back.innerHTML='<a href="bouquets.html">← View all collections</a>';
-  selected.parentNode.insertBefore(back,selected);
-  selected.scrollIntoView({block:'start'});
- }
+ const title=document.querySelector('.shop-intro h1');
+ const intro=document.querySelector('.shop-intro p');
+ if(title)title.textContent=label;
+ if(intro)intro.textContent='Explore the arrangements in this collection. Select a design to view its details and available options.';
+ document.title=label+' | The Pretty Arrangements';
+ document.querySelectorAll('.shop-filters a').forEach(link=>{
+  const target=link.getAttribute('href')||'';
+  const slug=target.startsWith('#')?target.slice(1):'';
+  if(slug){link.setAttribute('href','bouquets.html?category='+encodeURIComponent(slug));}
+  link.toggleAttribute('aria-current',slug===category);
+ });
+ const oldBack=document.querySelector('.category-return');
+ if(oldBack)oldBack.remove();
+ const back=document.createElement('div');
+ back.className='category-return';
+ back.style.display='block';
+ back.innerHTML='<a href="bouquets.html">← View all collections</a>';
+ selected.parentNode.insertBefore(back,selected);
 })();
 </script>
 </body></html>
