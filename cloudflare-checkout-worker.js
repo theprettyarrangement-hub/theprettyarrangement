@@ -16,7 +16,7 @@ function pricedCustom(itemData){
   const sizes={"diaper-bouquet-small":14000,"diaper-bouquet-medium":19000,"diaper-bouquet-large":24500};
   const size=p.endsWith("small")?"Small":p.endsWith("medium")?"Medium":"Large";
   if(o.size!==size)throw new Error("Invalid diaper bouquet size.");
-  const colors=list(o.colors||[],["Pink","Blue","Yellow","Green","Purple","Neutral","White"],"baby bouquet colors",8);
+  const colors=list(o.colors||[],["Pink","Blue","Purple","Yellow","Green","Red","Orange","Peach","White/Cream","Neutral","Black","Gold"],"baby bouquet colors",8);
   const cents=sizes[p],note=["Size: "+size,"Colors: "+(colors.join(", ")||"Not specified"),"Theme: "+String(o.theme||"").slice(0,80),"Requests: "+String(o.requests||"").slice(0,180)].join(" | ");
   return simpleLine(size+" Diaper Bouquet",cents,note);
  }
@@ -46,6 +46,27 @@ function pricedCustom(itemData){
   const cents=prices[count]+simpleWrap();
   const detail=p==="initial-bouquet"?"Initial: "+String(o.initial||"").slice(0,1):"Mirror wording: "+String(o.mirrorWording||"").slice(0,60);
   return simpleLine(p==="initial-bouquet"?"The Initial Bouquet":"The Reflection Edit",cents,count+" fresh roses · "+color+" · "+o.wrap+" · "+detail);
+ }
+ if(p==="design-your-own-character-bouquet"||p==="heart-shaped-rose-bouquet"){
+  const character=p==="design-your-own-character-bouquet",type=o.roseType,qty=Number(character?o.roseQuantity:o.roseQuantity);
+  const freshPrices=character?{25:9500,36:13000,50:16000,75:18000,100:31500,125:37500,150:43000,200:57500}:{25:9500,36:13000,50:15500,75:18000};
+  const foamPrices=character?{25:9500,36:9500,50:11500,75:16500,100:21000}:{25:7000,36:9500,50:11500,75:16500};
+  const base=(type==="fresh"?freshPrices:type==="foam"?foamPrices:null)?.[qty];
+  if(!base)throw new Error("Invalid rose type or quantity.");
+  const allowed=type==="fresh"?["Red","Pink","Hot Pink","White","Lavender","Yellow","Royal Blue","Blush","Ivory","Peach","Burgundy"]:["White","Pink","Hot Pink","Red","Burgundy","Orange","Peach","Yellow","Mint Green","Lavender","Purple","Black","Royal Blue","Ivory"];
+  const colors=list(character?o.roseColors:o.colors,allowed,"rose colors",3);
+  if(!colors.length)throw new Error("Choose at least one rose color.");
+  if(!Object.prototype.hasOwnProperty.call(wrapPrices,o.wrap))throw new Error("Invalid wrapping selection.");
+  const flowerNames=list(o.flowers||[],Object.keys(FLOWERS),"flowers",10);
+  const finishAllowed=character?{"Additional Character Plushie":1800,"Teddy Bear":1000,"Butterflies":500,"Gold Crown":500,"Silver Crown":500,"Diamond Pins":1000,"Pearl Pins":1000,"Gold Happy Birthday Topper":1000}:FINISHING;
+  const finishingNames=list(o.finishing||[],Object.keys(finishAllowed),"finishing touches",12);
+  const extraNames=list(o.extras||[],Object.keys(EXTRAS),"extras",8);
+  const ribbon=String(o.ribbonText||"").trim().slice(0,45);
+  if(character&&(!String(o.theme||"").trim()||!String(o.inspiration||"").trim()))throw new Error("Add the character/theme and inspiration details.");
+  const colorFee=Math.max(0,colors.length-(character?2:1))*1000;
+  const cents=base+wrapPrices[o.wrap]+colorFee+flowerNames.reduce((s,n)=>s+FLOWERS[n],0)+finishingNames.reduce((s,n)=>s+finishAllowed[n],0)+extraNames.reduce((s,n)=>s+EXTRAS[n],0)+(ribbon?1000:0);
+  const note=[type+" roses · "+qty+" roses","Colors: "+colors.join(" + "),"Wrap: "+o.wrap,"Flowers: "+flowerNames.join(", "),"Finishing: "+finishingNames.join(", "),"Extras: "+extraNames.join(", "),character?"Theme: "+String(o.theme).slice(0,70):"Heart cage included",ribbon?"Ribbon: "+ribbon:""].join(" | ").slice(0,500);
+  return simpleLine(character?"Design Your Own Character Bouquet":"Heart-Shaped "+(type==="fresh"?"Fresh":"Foam")+" Rose Bouquet",cents,note);
  }
  const fresh=p==="custom-fresh-rose-bouquet", foam=p==="custom-foam-rose-bouquet";
  if(!fresh&&!foam)throw new Error("This bouquet is not yet enabled for secure checkout.");
