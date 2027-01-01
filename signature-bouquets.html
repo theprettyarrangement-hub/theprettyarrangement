@@ -223,6 +223,7 @@ $('submitRequest').addEventListener('click',async()=>{
  const unitPrice=Number(design[type][quantity]);
  cart.push({id:'signature-'+designKey+'-'+Date.now(),productId:'signature-'+designKey,options:{design:designKey,roseType:type,quantity,personalizedRibbon:designKey==='blush'?$('ribbonText').value.trim():'',newspaperHeadline:designKey==='newspaper'?$('newspaperText').value.trim():'',photoUrl:designKey==='newspaper'?uploadedPhotoUrl:''},name:design.title,details:details.join(' · '),unitPrice,quantity:1});
  localStorage.setItem('tpa_cart_v1',JSON.stringify(cart));
+ if(window.parent!==window){window.parent.postMessage({type:'tpa:item-added'},window.location.origin);return;}
  location.href='bag.html';
 });
 renderQuantities();update();
