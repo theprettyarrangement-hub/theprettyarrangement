@@ -177,7 +177,7 @@ main{max-width:1320px!important}
 
 </div></section>
 </div>
-<aside class="order-summary"><div class="eyebrow">Your selection</div><h2 class="summary-title" id="summaryTitle">Your Signature Bouquet</h2><div class="preview-stage"><img class="preview" id="preview" src="images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png" alt="Bouquet preview"></div><div id="summaryLines"></div><div class="summary-total"><span>Starting Total</span><strong id="total">$85.00</strong></div><p class="summary-note">The listed price includes the signature design details shown on this page. Your request will be reviewed for availability before an order is confirmed.</p><button class="submit" id="submitRequest">Submit Bouquet Request</button><p class="required-note">This request does not process payment or confirm an order. We will contact you to confirm availability and next steps.</p></aside></div></main>
+<aside class="order-summary"><div class="eyebrow">Your selection</div><h2 class="summary-title" id="summaryTitle">Your Signature Bouquet</h2><div class="preview-stage"><img class="preview" id="preview" src="images/the_pretty_arrangement_16_individual_rose_photos/red_25_roses.png" alt="Bouquet preview"></div><div id="summaryLines"></div><div class="summary-total"><span>Starting Total</span><strong id="total">$85.00</strong></div><p class="summary-note">The listed price includes the signature design details shown on this page. Your request will be reviewed for availability before an order is confirmed.</p><button class="submit" id="submitRequest">Add to Shopping Bag</button><p class="required-note">This request does not process payment or confirm an order. We will contact you to confirm availability and next steps.</p></aside></div></main>
 <footer>THE PRETTY ARRANGEMENTS<br>Raleigh–Durham, North Carolina · theredpetalvault@gmail.com<br><span style="font-family:Georgia,serif;font-style:italic;font-size:22px;letter-spacing:0;color:#a47785">With love, always.</span></footer>
 <script>
 const designs={
@@ -216,11 +216,14 @@ $('submitRequest').addEventListener('click',async()=>{
    uploadedPhotoUrl=result.secure_url;$('photoUploadStatus').textContent='Your photo uploaded successfully.';
   }catch(error){$('photoUploadStatus').textContent='Photo upload failed. Please try again.';alert('We could not upload your photo. Please try again. '+error.message);button.disabled=false;button.textContent='Submit Bouquet Request';return;}
  }
- const details=['SIGNATURE BOUQUET REQUEST','Design: '+design.title,'Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses','Price: '+$('total').textContent,'Included: '+design.details];
+ const details=['Rose type: '+(type==='fresh'?'Fresh / Natural':'Foam'),'Quantity: '+quantity+' roses',design.details];
  if(designKey==='blush')details.push('Personalized ribbon wording: '+$('ribbonText').value.trim());
- if(designKey==='newspaper')details.push('Custom headline: '+$('newspaperText').value.trim(),'Personalized photo URL: '+uploadedPhotoUrl);
- location.href='mailto:theredpetalvault@gmail.com?subject='+encodeURIComponent(design.title+' request')+'&body='+encodeURIComponent(details.join('\\n'));
- button.disabled=false;button.textContent='Submit Bouquet Request';
+ if(designKey==='newspaper')details.push('Custom headline: '+$('newspaperText').value.trim(),'Personalized photo: '+uploadedPhotoUrl);
+ let cart=[];try{cart=JSON.parse(localStorage.getItem('tpa_cart_v1')||'[]');if(!Array.isArray(cart))cart=[];}catch(error){cart=[];}
+ const unitPrice=Number(design[type][quantity]);
+ cart.push({id:'signature-'+designKey+'-'+Date.now(),name:design.title,details:details.join(' · '),unitPrice,quantity:1});
+ localStorage.setItem('tpa_cart_v1',JSON.stringify(cart));
+ location.href='bag.html';
 });
 renderQuantities();update();
 </script></body></html>
