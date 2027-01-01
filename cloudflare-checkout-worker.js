@@ -140,6 +140,18 @@ export default {async fetch(request,env){
    return reply({paid,status:payment.status,orderId,amount:payment.amount_money?.amount??null,currency:payment.amount_money?.currency??"USD",lineItems:(order.line_items||[]).map(x=>({name:x.name||"Bouquet",quantity:x.quantity||"1",total:x.total_money?.amount??null}))},200);
   }catch(e){return reply({error:e.message||"Order verification failed."},400);}
  }
+ if(request.method==="POST"&&path==="/quote"){
+  try{
+   const d=await request.json(),entries=d.items;
+   if(!Array.isArray(entries)||entries.length<1||entries.length>20)throw new Error("Your shopping bag must contain between 1 and 20 items.");
+   const lines=[];let subtotal=0;
+   for(const entry of entries){const quantity=Number(entry.quantity??1);if(!Number.isInteger(quantity)||quantity<1||quantity>6)throw new Error("Each bouquet quantity must be between 1 and 6.");const priced=pricedCustom(entry);subtotal+=priced.cents*quantity;lines.push({name:priced.line.name,quantity,total:priced.cents*quantity});}
+   const fulfillment=d.fulfillment||{};let deliveryFee=0;
+   if(fulfillment.type==="delivery"){if(!["Cary","Raleigh","Durham"].includes(fulfillment.city))throw new Error("Choose Cary, Raleigh, or Durham for local delivery.");deliveryFee=fulfillment.city==="Cary"?1500:2500;}
+   else if(fulfillment.type!=="pickup")throw new Error("Choose pickup or local delivery.");
+   return reply({items:lines,subtotal,deliveryFee,total:subtotal+deliveryFee});
+  }catch(e){return reply({error:e.message||"Unable to calculate your order."},400);}
+ }
  if(request.method!=="POST"||path!=="/create-checkout")return reply({error:"Not found"},404);
  try{
   if(!env.SQUARE_ACCESS_TOKEN||!env.SQUARE_LOCATION_ID)throw new Error("Square credentials are not configured.");
