@@ -173,7 +173,42 @@ main{max-width:1320px!important}
 .finishing-sticker:active{cursor:grabbing;box-shadow:0 3px 12px rgba(60,35,45,.24)}
 .finishing-hint{margin:7px 0 0;text-align:center;color:#76676d;font:10px/1.5 Arial,sans-serif}
 @media(max-width:800px){.preview-stage{max-width:290px;max-height:370px}.preview-stage .preview{max-width:none!important;margin:0!important}}
-.summary-actions{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(130px,1.2fr);align-items:center;gap:12px;padding:17px 0 8px;border-top:1px solid var(--line);margin-top:12px}.summary-price{display:flex;flex-direction:column;gap:4px;min-width:0}.summary-price>span{font:10px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.summary-price strong{font:600 30px/1 Georgia,serif;color:#563943;letter-spacing:-1px}.summary-actions .reset-design{justify-content:center;white-space:nowrap;border:1px solid var(--line);padding:12px 13px;background:#fffdfb}.summary-actions .submit{width:100%;min-height:44px;padding:12px 10px;white-space:nowrap}.summary-actions .submit:disabled{opacity:.65}@media(max-width:520px){.summary-actions{grid-template-columns:minmax(0,1fr) auto minmax(112px,1.15fr);gap:7px}.summary-price strong{font-size:24px}.summary-actions .reset-design{padding:11px 8px;font-size:9px}.summary-actions .submit{font-size:9px;letter-spacing:1px;padding:11px 7px}}</style><style id="tpa-brand-system">
+.summary-actions{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(130px,1.2fr);align-items:center;gap:12px;padding:17px 0 8px;border-top:1px solid var(--line);margin-top:12px}.summary-price{display:flex;flex-direction:column;gap:4px;min-width:0}.summary-price>span{font:10px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}.summary-price strong{font:600 30px/1 Georgia,serif;color:#563943;letter-spacing:-1px}.summary-actions .reset-design{justify-content:center;white-space:nowrap;border:1px solid var(--line);padding:12px 13px;background:#fffdfb}.summary-actions .submit{width:100%;min-height:44px;padding:12px 10px;white-space:nowrap}.summary-actions .submit:disabled{opacity:.65}@media(max-width:520px){.summary-actions{grid-template-columns:minmax(0,1fr) auto minmax(112px,1.15fr);gap:7px}.summary-price strong{font-size:24px}.summary-actions .reset-design{padding:11px 8px;font-size:9px}.summary-actions .submit{font-size:9px;letter-spacing:1px;padding:11px 7px}}/* Final three-part price and action row: open layout, oversized controls. */
+.summary-actions{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto minmax(180px,1.15fr)!important;
+ align-items:center!important;
+ gap:22px!important;
+ padding:22px 0 12px!important;
+ margin-top:18px!important;
+ border:0!important;
+ border-top:0!important;
+ background:transparent!important;
+}
+.summary-price{display:flex!important;flex-direction:column!important;gap:7px!important;min-width:0!important}
+.summary-price>span{font:12px Arial,sans-serif!important;letter-spacing:1.5px!important;text-transform:uppercase!important;color:#806e70!important}
+.summary-price strong{font:700 clamp(34px,3.2vw,46px)/1 Georgia,serif!important;color:#563943!important;letter-spacing:-1.5px!important;white-space:nowrap!important}
+.summary-actions .reset-design{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:9px!important;padding:16px 8px!important;border:0!important;background:transparent!important;
+ color:#563943!important;font:700 15px Arial,sans-serif!important;letter-spacing:.5px!important;
+ text-transform:uppercase!important;white-space:nowrap!important;
+}
+.summary-actions .reset-design svg{width:20px!important;height:20px!important}
+.summary-actions .submit{
+ width:100%!important;min-height:62px!important;padding:18px 20px!important;
+ border:0!important;border-radius:0!important;background:#563943!important;color:#fff!important;
+ font:700 14px Arial,sans-serif!important;letter-spacing:1.5px!important;text-transform:uppercase!important;
+ white-space:nowrap!important;
+}
+@media(max-width:520px){
+ .summary-actions{grid-template-columns:minmax(0,1fr) auto minmax(120px,1.1fr)!important;gap:8px!important;padding:20px 0 10px!important}
+ .summary-price>span{font-size:10px!important}
+ .summary-price strong{font-size:clamp(26px,7vw,34px)!important}
+ .summary-actions .reset-design{gap:5px!important;padding:13px 2px!important;font-size:11px!important}
+ .summary-actions .reset-design svg{width:17px!important;height:17px!important}
+ .summary-actions .submit{min-height:54px!important;padding:13px 7px!important;font-size:10px!important;letter-spacing:.8px!important}
+}</style><style id="tpa-brand-system">
 /* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
 :root{
  --tpa-ink:#30242a!important;
