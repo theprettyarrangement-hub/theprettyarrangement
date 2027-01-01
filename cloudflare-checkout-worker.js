@@ -36,8 +36,8 @@ function pricedCustom(itemData){
  const shapeCents=o.shape==="Heart"?1500:0;
  const shadeCents=colors.length===2?4000:0;
  const requestedDate=String(o.requestedDate||"");
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(requestedDate))throw new Error("Choose a valid requested date.");
- const dateMs=Date.parse(requestedDate+"T12:00:00");
+ if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(requestedDate))throw new Error("Choose a valid requested date.");
+ const dateMs=Date.parse(requestedDate+"T23:59:59Z");
  if(!Number.isFinite(dateMs)||dateMs<Date.now()-60*60*1000)throw new Error("Choose a future requested date.");
  const under48=dateMs-Date.now()<48*60*60*1000;
  const rushCents=under48&&o.rushRequested===true?3500:0;
