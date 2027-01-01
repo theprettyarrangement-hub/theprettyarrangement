@@ -72,7 +72,24 @@ export default {async fetch(request,env){
  if(request.method!=="POST"||path!=="/create-checkout")return reply({error:"Not found"},404);
  try{
   if(!env.SQUARE_ACCESS_TOKEN||!env.SQUARE_LOCATION_ID)throw new Error("Square credentials are not configured.");
-  const d=await request.json(),type=d.type,qty=Number(d.quantity),prices=type==="fresh"?FRESH:type==="foam"?FOAM:null;
+  const d=await request.json();
+  if(Array.isArray(d.items)){
+   if(d.items.length<1||d.items.length>20)throw new Error("Your shopping bag must contain between 1 and 20 items.");
+   const lines=[];
+   for(const entry of d.items){
+    const quantity=Number(entry.quantity??1);
+    if(!Number.isInteger(quantity)||quantity<1||quantity>6)throw new Error("Each bouquet quantity must be between 1 and 6.");
+    const priced=pricedCustom(entry);
+    priced.line.quantity=String(quantity);
+    lines.push(priced.line);
+   }
+   const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
+   const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
+   const result=await res.json();
+   if(!res.ok||!result.payment_link?.url)return reply({error:result.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not create checkout."},502);
+   return reply({checkoutUrl:result.payment_link.url,orderId:result.payment_link.order_id});
+  }
+  const type=d.type,qty=Number(d.quantity),prices=type==="fresh"?FRESH:type==="foam"?FOAM:null;
   if(!prices||!prices[qty])throw new Error("Invalid rose type or quantity.");
   const colors=list(d.colors,type==="fresh"?FRESH_COLORS:FOAM_COLORS,"rose colors",3);
   if(!colors.length)throw new Error("Choose at least one rose color.");
