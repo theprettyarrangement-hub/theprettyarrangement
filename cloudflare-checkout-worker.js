@@ -9,6 +9,44 @@ const FRESH_COLORS=["Red","Pink","Hot Pink","White","Lavender","Yellow","Royal B
 const FOAM_COLORS=["White","Pink","Hot Pink","Red","Burgundy","Orange","Peach","Yellow","Mint Green","Lavender","Purple","Black","Royal Blue","Ivory"];
 function pricedCustom(itemData){
  const p=itemData?.productId, o=itemData?.options||{};
+ const wrapPrices={"Pointed Wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
+ const simpleWrap=()=>{if(!Object.prototype.hasOwnProperty.call(wrapPrices,o.wrap))throw new Error("Invalid wrapping selection.");return wrapPrices[o.wrap];};
+ const simpleLine=(name,cents,note)=>({line:item(name,cents,note),cents});
+ if(p==="diaper-bouquet-small"||p==="diaper-bouquet-medium"||p==="diaper-bouquet-large"){
+  const sizes={"diaper-bouquet-small":14000,"diaper-bouquet-medium":19000,"diaper-bouquet-large":24500};
+  const size=p.endsWith("small")?"Small":p.endsWith("medium")?"Medium":"Large";
+  if(o.size!==size)throw new Error("Invalid diaper bouquet size.");
+  const colors=list(o.colors||[],["Pink","Blue","Yellow","Green","Purple","Neutral","White"],"baby bouquet colors",8);
+  const cents=sizes[p],note=["Size: "+size,"Colors: "+(colors.join(", ")||"Not specified"),"Theme: "+String(o.theme||"").slice(0,80),"Requests: "+String(o.requests||"").slice(0,180)].join(" | ");
+  return simpleLine(size+" Diaper Bouquet",cents,note);
+ }
+ if(["signature-scarlet","signature-blush","signature-love","signature-newspaper"].includes(p)){
+  const key=p.replace("signature-","");
+  const map={scarlet:{fresh:{25:8500,36:11500,50:14500,75:16500,100:30000,125:36000,150:41500,200:56000},foam:{25:5500,36:8000,50:10000,75:15000,100:19500}},blush:{fresh:{25:8500,36:11500,50:14500,75:16500,100:30000,125:36000,150:41500,200:56000},foam:{25:5500,36:8000,50:10000,75:15000,100:19500}},love:{fresh:{25:8500,36:11500,50:14500,75:16500,100:30000,125:36000,150:41500,200:56000},foam:{25:5500,36:8000,50:10000,75:15000,100:19500}}};
+  let cents=12000,label="The Newspaper Bouquet";
+  if(key!=="newspaper"){
+   const type=o.roseType,qty=Number(o.quantity);
+   if(!map[key]||!map[key][type]||!map[key][type][qty])throw new Error("Invalid signature bouquet selection.");
+   cents=map[key][type][qty];label=key==="scarlet"?"The Scarlet Romance":key==="blush"?"Blush & Ivory":"The Love Affair";
+   if(key==="blush"&&!String(o.personalizedRibbon||"").trim())throw new Error("Add the personalized ribbon wording.");
+  }else if(Number(o.quantity||25)!==25){throw new Error("The Newspaper Bouquet includes 25 roses.");}
+  const note=[key==="newspaper"?"25 roses · custom newspaper wrap":String(o.roseType)+" roses · "+o.quantity+" roses",String(o.personalizedRibbon||o.newspaperHeadline||"").slice(0,100)].join(" | ");
+  return simpleLine(label,cents,note);
+ }
+ if(p==="hello-kitty-bouquet"){
+  const cents=8500+simpleWrap();
+  if(typeof o.roseColor!=="string"||!["Red","Pink","Hot Pink","Blush Pink","White","Lavender","Yellow","Royal Blue","Ivory","Peach","Burgundy"].includes(o.roseColor))throw new Error("Invalid rose color.");
+  return simpleLine("Hello Kitty Fresh Rose Bouquet",cents,"Fresh roses · "+o.roseColor+" · Hello Kitty face topper included · "+o.wrap);
+ }
+ if(p==="initial-bouquet"||p==="reflection-edit"){
+  const count=Number(o.roseCount),prices=p==="initial-bouquet"?{25:9000,36:12500,50:16000,75:24500,100:31500}:{36:8500,50:12500,75:17500};
+  if(!prices[count])throw new Error("Invalid rose count.");
+  const color=String(o.roseColor||"");
+  if(!["Red","Pink","Hot Pink","Blush Pink","White","Lavender","Yellow","Royal Blue","Ivory","Peach","Burgundy"].includes(color))throw new Error("Invalid rose color.");
+  const cents=prices[count]+simpleWrap();
+  const detail=p==="initial-bouquet"?"Initial: "+String(o.initial||"").slice(0,1):"Mirror wording: "+String(o.mirrorWording||"").slice(0,60);
+  return simpleLine(p==="initial-bouquet"?"The Initial Bouquet":"The Reflection Edit",cents,count+" fresh roses · "+color+" · "+o.wrap+" · "+detail);
+ }
  const fresh=p==="custom-fresh-rose-bouquet", foam=p==="custom-foam-rose-bouquet";
  if(!fresh&&!foam)throw new Error("This bouquet is not yet enabled for secure checkout.");
  const prices=fresh?FRESH:FOAM, qty=Number(o.roseQuantity);
