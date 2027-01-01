@@ -219,7 +219,7 @@ export default {async fetch(request,env){
    if(customerName.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))throw new Error("Enter a valid name and email address.");
    if(!["pickup","delivery"].includes(fulfillment.type))throw new Error("Choose pickup or local delivery.");
    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fulfillment.requestedDate||""))||Date.parse(fulfillment.requestedDate+"T23:59:59Z")<Date.now()-60*60*1000)throw new Error("Choose a valid future requested date.");
-   if(!["10 AM–12 PM","12 PM–2 PM","2 PM–4 PM","4 PM–6 PM"].includes(fulfillment.requestedTime))throw new Error("Choose a requested time window.");
+   if(fulfillment.type==="pickup"&&!["10 AM–12 PM","12 PM–2 PM","2 PM–4 PM","4 PM–6 PM"].includes(fulfillment.requestedTime))throw new Error("Choose a pickup appointment time.");
    const requestedDay=Date.parse(String(fulfillment.requestedDate)+"T12:00:00Z");
    if(!Number.isFinite(requestedDay)||new Date(requestedDay).toISOString().slice(0,10)!==fulfillment.requestedDate)throw new Error("Choose a real calendar date.");
    const todayLocal=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -244,7 +244,7 @@ export default {async fetch(request,env){
    const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
    if(deliveryFee)lines.push(item("Local delivery · "+fulfillment.city,deliveryFee,"Delivery address: "+String(fulfillment.address).trim().slice(0,120)+", "+fulfillment.city+", NC "+fulfillment.zip));
    const rushNote=rushRequested?" · RUSH REQUEST PENDING APPROVAL · $50 fee only if approved; not charged at checkout":"";
-   const orderNote=("Customer: "+customerName+" · Email: "+customerEmail+" · "+fulfillmentNote+" · Requested: "+fulfillment.requestedDate+" · "+fulfillment.requestedTime+rushNote).slice(0,500);
+   const orderNote=("Customer: "+customerName+" · Email: "+customerEmail+" · "+fulfillmentNote+" · Requested: "+fulfillment.requestedDate+(fulfillment.type==="pickup"?" · Pickup appointment: "+fulfillment.requestedTime:"")+rushNote).slice(0,500);
    const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines,note:orderNote},pre_populated_data:{buyer_email:customerEmail},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
    const result=await res.json();
    if(!res.ok||!result.payment_link?.url)return reply({error:result.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not create checkout."},502);
