@@ -7,6 +7,7 @@ const EXTRAS={"Pearl Mesh":1000,"Balloon Bundle":2500,"Foil Heart Balloons":1000
 const WRAPS={"Pointed Wrap":0,"Pointed wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
 const FRESH_COLORS=["Red","Pink","Hot Pink","White","Lavender","Yellow","Royal Blue","Blush","Ivory","Peach","Burgundy"];
 const FOAM_COLORS=["White","Pink","Hot Pink","Red","Burgundy","Orange","Peach","Yellow","Mint Green","Lavender","Purple","Black","Royal Blue","Ivory"];
+function isFoamOrder(entry){const p=String(entry.productId||""),o=entry.options||{};if(p==="custom-foam-rose-bouquet")return true;if(p==="custom-fresh-rose-bouquet")return false;if(["custom-rose-bouquet","design-your-own-character-bouquet","heart-shaped-rose-bouquet","signature-scarlet","signature-blush","signature-love"].includes(p))return o.roseType==="foam";return false;}
 function pricedCustom(itemData){
  const p=itemData?.productId, o=itemData?.options||{};
  const wrapPrices={"Pointed Wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
@@ -217,7 +218,7 @@ export default {async fetch(request,env){
    const customer=d.customer||{},fulfillment=d.fulfillment||{};
    const customerName=String(customer.name||"").trim().slice(0,100),customerEmail=String(customer.email||"").trim().toLowerCase();
    if(customerName.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))throw new Error("Enter a valid name and email address.");
-   if(!["pickup","delivery"].includes(fulfillment.type))throw new Error("Choose pickup or local delivery.");
+   if(!["pickup","delivery","shipping"].includes(fulfillment.type))throw new Error("Choose pickup, local delivery, or nationwide shipping.");
    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fulfillment.requestedDate||""))||Date.parse(fulfillment.requestedDate+"T23:59:59Z")<Date.now()-60*60*1000)throw new Error("Choose a valid future requested date.");
    if(fulfillment.type==="pickup"&&!["10 AM–12 PM","12 PM–2 PM","2 PM–4 PM","4 PM–6 PM"].includes(fulfillment.requestedTime))throw new Error("Choose a pickup appointment time.");
    const requestedDay=Date.parse(String(fulfillment.requestedDate)+"T12:00:00Z");
@@ -242,7 +243,7 @@ export default {async fetch(request,env){
     lines.push(priced.line);
    }
    const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
-   if(deliveryFee)lines.push(item("Local delivery · "+fulfillment.city,deliveryFee,"Delivery address: "+String(fulfillment.address).trim().slice(0,120)+", "+fulfillment.city+", NC "+fulfillment.zip));
+   if(deliveryFee){if(fulfillment.type==="shipping")lines.push(item("Nationwide foam-rose shipping",deliveryFee,"Shipping address: "+String(fulfillment.shippingAddress).trim().slice(0,180)+", ZIP "+fulfillment.zip));else lines.push(item("Local delivery · "+fulfillment.city,deliveryFee,"Delivery address: "+String(fulfillment.address).trim().slice(0,120)+", "+fulfillment.city+", NC "+fulfillment.zip));}
    const rushNote=rushRequested?" · RUSH REQUEST PENDING APPROVAL · $50 fee only if approved; not charged at checkout":"";
    const orderNote=("Customer: "+customerName+" · Email: "+customerEmail+" · "+fulfillmentNote+" · Requested: "+fulfillment.requestedDate+(fulfillment.type==="pickup"?" · Pickup appointment: "+fulfillment.requestedTime:"")+rushNote).slice(0,500);
    const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines,note:orderNote},pre_populated_data:{buyer_email:customerEmail},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
