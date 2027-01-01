@@ -168,7 +168,11 @@ export default {async fetch(request,env){
    const todayLocal=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
    const todayDay=Date.parse(todayLocal+"T12:00:00Z"),daysNotice=Math.floor((requestedDay-todayDay)/86400000);
    const requires48Hours=d.items.some(entry=>{const id=String(entry.productId||""),o=entry.options||{},qty=Number(o.roseQuantity||o.roseCount||o.quantity||0);return ["custom-fresh-rose-bouquet","custom-foam-rose-bouquet","custom-rose-bouquet","design-your-own-character-bouquet","heart-shaped-rose-bouquet"].includes(id)||qty>=100;});
-   if(daysNotice<(requires48Hours?2:1))throw new Error(requires48Hours?"Custom bouquets and bouquets with 100 or more roses require at least 48 hours notice.":"Please choose a date at least 24 hours ahead.");
+   const rushRequested=fulfillment.rushRequested===true;
+   if(daysNotice<0)throw new Error("Choose today or a future requested date.");
+   if(daysNotice<=1&&!rushRequested)throw new Error("Same-day and next-day requests must be submitted as rush requests and require approval.");
+   if(rushRequested&&daysNotice>1)throw new Error("Rush requests are only for same-day or next-day dates.");
+   if(!rushRequested&&daysNotice<(requires48Hours?2:1))throw new Error(requires48Hours?"Custom bouquets and bouquets with 100 or more roses require at least 48 hours notice.":"Please choose a date at least 24 hours ahead.");
    let deliveryFee=0,fulfillmentNote="Pickup · Free";
    if(fulfillment.type==="delivery"){const city=String(fulfillment.city||"");if(!["Cary","Raleigh","Durham"].includes(city)||String(fulfillment.address||"").trim().length<5||!/^\d{5}$/.test(String(fulfillment.zip||"")))throw new Error("Delivery is available only to complete Cary, Raleigh, or Durham addresses.");deliveryFee=city==="Cary"?1500:2500;fulfillmentNote="Delivery · "+city+" · "+String(fulfillment.address).trim().slice(0,120)+" · "+fulfillment.zip;}
    if(d.items.length<1||d.items.length>20)throw new Error("Your shopping bag must contain between 1 and 20 items.");
@@ -182,7 +186,8 @@ export default {async fetch(request,env){
    }
    const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
    if(deliveryFee)lines.push(item("Local delivery · "+fulfillment.city,deliveryFee,"Delivery address: "+String(fulfillment.address).trim().slice(0,120)+", "+fulfillment.city+", NC "+fulfillment.zip));
-   const orderNote=("Customer: "+customerName+" · Email: "+customerEmail+" · "+fulfillmentNote+" · Requested: "+fulfillment.requestedDate+" · "+fulfillment.requestedTime).slice(0,500);
+   const rushNote=rushRequested?" · RUSH REQUEST PENDING APPROVAL · $50 fee only if approved; not charged at checkout":"";
+   const orderNote=("Customer: "+customerName+" · Email: "+customerEmail+" · "+fulfillmentNote+" · Requested: "+fulfillment.requestedDate+" · "+fulfillment.requestedTime+rushNote).slice(0,500);
    const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines,note:orderNote},pre_populated_data:{buyer_email:customerEmail},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
    const result=await res.json();
    if(!res.ok||!result.payment_link?.url)return reply({error:result.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not create checkout."},502);
