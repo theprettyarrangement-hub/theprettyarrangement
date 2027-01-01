@@ -151,6 +151,12 @@ export default {async fetch(request,env){
    if(!["pickup","delivery"].includes(fulfillment.type))throw new Error("Choose pickup or local delivery.");
    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fulfillment.requestedDate||""))||Date.parse(fulfillment.requestedDate+"T23:59:59Z")<Date.now()-60*60*1000)throw new Error("Choose a valid future requested date.");
    if(!["10 AM–12 PM","12 PM–2 PM","2 PM–4 PM","4 PM–6 PM"].includes(fulfillment.requestedTime))throw new Error("Choose a requested time window.");
+   const requestedDay=Date.parse(String(fulfillment.requestedDate)+"T12:00:00Z");
+   if(!Number.isFinite(requestedDay)||new Date(requestedDay).toISOString().slice(0,10)!==fulfillment.requestedDate)throw new Error("Choose a real calendar date.");
+   const todayLocal=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+   const todayDay=Date.parse(todayLocal+"T12:00:00Z"),daysNotice=Math.floor((requestedDay-todayDay)/86400000);
+   const requires48Hours=d.items.some(entry=>{const id=String(entry.productId||""),o=entry.options||{},qty=Number(o.roseQuantity||o.roseCount||o.quantity||0);return ["custom-fresh-rose-bouquet","custom-foam-rose-bouquet","custom-rose-bouquet","design-your-own-character-bouquet","heart-shaped-rose-bouquet"].includes(id)||qty>=100;});
+   if(daysNotice<(requires48Hours?2:1))throw new Error(requires48Hours?"Custom bouquets and bouquets with 100 or more roses require at least 48 hours notice.":"Please choose a date at least 24 hours ahead.");
    let deliveryFee=0,fulfillmentNote="Pickup · Free";
    if(fulfillment.type==="delivery"){const city=String(fulfillment.city||"");if(!["Cary","Raleigh","Durham"].includes(city)||String(fulfillment.address||"").trim().length<5||!/^\d{5}$/.test(String(fulfillment.zip||"")))throw new Error("Delivery is available only to complete Cary, Raleigh, or Durham addresses.");deliveryFee=city==="Cary"?1500:2500;fulfillmentNote="Delivery · "+city+" · "+String(fulfillment.address).trim().slice(0,120)+" · "+fulfillment.zip;}
    if(d.items.length<1||d.items.length>20)throw new Error("Your shopping bag must contain between 1 and 20 items.");
