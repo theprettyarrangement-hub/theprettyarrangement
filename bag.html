@@ -27,7 +27,7 @@ main{max-width:1060px;margin:0 auto;padding:52px 22px 90px}.eyebrow{text-align:c
 </main><footer>THE PRETTY ARRANGEMENTS · RALEIGH–DURHAM, NC · With love, always.</footer>
 <script>
 (function(){
- const KEY='tpa_cart_v1',itemsNode=document.getElementById('items'),WORKER='https://pretty-arrangements-checkout.theprettyarrangement.workers.dev';let quoteRequest=0;
+ const KEY='tpa_cart_v1',itemsNode=document.getElementById('items'),WORKER='https://pretty-arrangements-checkout-sandbox.theprettyarrangement.workers.dev';let quoteRequest=0;
  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n)||0);
  function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
  function save(v){localStorage.setItem(KEY,JSON.stringify(v));render()}
