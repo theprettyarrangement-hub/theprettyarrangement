@@ -10,6 +10,57 @@ main{max-width:1200px;margin:auto;padding:0 24px}.intro{text-align:center;paddin
 .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:28px;align-items:start}.builder{display:grid;gap:15px}.panel,.summary{background:white;border:1px solid var(--line);padding:24px}.panel h2{margin-top:7px}.hint{margin:4px 0 16px}.choice-grid{display:flex;flex-wrap:wrap;gap:9px}.choice{border:1px solid var(--line);background:#fffdfc;padding:11px 14px;color:var(--ink);font:12px Arial;cursor:pointer}.choice.active{background:var(--deep);border-color:var(--deep);color:white}.field{width:100%;padding:13px;border:1px solid var(--line);background:white;color:var(--ink);font:13px Arial;margin-top:7px}.field-label{display:block;font:11px Arial;color:var(--muted);margin-top:13px}.color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.check{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);font:12px/1.45 Arial;background:#fffdfc}.check input{accent-color:#9a6676;margin-top:2px}.addon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.addon-price{display:block;color:#9a6676;font-size:11px;margin-top:3px}.summary{position:sticky;top:76px}.preview{width:100%;height:320px;object-fit:contain;background:#fff9fa;border:1px solid var(--line)}.summary h2{margin-top:20px}.sumline{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #f0e8e9;font:12px Arial}.sumline strong{text-align:right}.total{display:flex;justify-content:space-between;padding:17px 0;font:17px Georgia;border-top:1px solid var(--line);margin-top:10px}.submit{width:100%;border:0;background:var(--deep);color:white;padding:16px;font:10px Arial;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:12px}.note{background:var(--blush);padding:13px;font:11px/1.7 Arial;color:#725b64;margin-top:14px}.detail-input{margin-top:8px}.mockup-stage{position:relative;width:100%;height:340px;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:#fff9fa}.mockup-stage>.preview{position:relative;z-index:1;width:100%;height:320px;object-fit:contain;background:#fff9fa;border:1px solid var(--line)}footer{text-align:center;border-top:1px solid var(--line);margin-top:50px;padding:30px 15px;font:10px/1.8 Arial;color:#8d7b81}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.summary{position:static;grid-row:1}.preview{height:240px}nav{position:static;gap:14px}.panel{padding:19px}}@media(max-width:520px){main{padding:0 14px}.color-grid,.addon-grid{grid-template-columns:1fr}.panel,.summary{padding:17px}}
 .upload-button{display:inline-block;margin-top:8px;padding:13px 17px;background:#744858;color:#fff;font:10px Arial;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.upload-status{font:11px/1.6 Arial;color:#806e75;margin:8px 0 12px}.upload-status.error{color:#a33}
+</style><style id="tpa-brand-system">
+/* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
+:root{
+ --tpa-ink:#30242a!important;
+ --tpa-muted:#76676d!important;
+ --tpa-burgundy:#563943!important;
+ --tpa-rose:#b78391!important;
+ --tpa-blush:#f7e7ec!important;
+ --tpa-ivory:#fffaf8!important;
+ --tpa-line:#eadadd!important;
+ --ink:#30242a!important;
+ --muted:#76676d!important;
+ --deep:#563943!important;
+ --rose:#b78391!important;
+ --blush:#f7e7ec!important;
+ --cream:#fffaf8!important;
+ --paper:#fffaf8!important;
+ --line:#eadadd!important;
+}
+html,body{background:#fffaf8!important;color:#30242a!important}
+body{font-family:Georgia,'Times New Roman',serif!important}
+.nav-wrap,.site-nav,.brand-area,header,.nav-brand-area{background:#fffaf8!important}
+.site-nav,.nav-side a,.site-nav a,nav a{color:#563943}
+.site-nav a:hover,nav a:hover{color:#b78391}
+.announcement{background:#563943!important;color:#fff!important}
+.announcement a{color:#fff!important}
+.announcement .announcement-title,.announcement .announcement-order{color:#fff!important}
+.announcement .announcement-details{color:#f7e7ec!important}
+main,.shop-page,.page-shell,.page-content,.builder-layout,.section,.hero,.custom-feature,.seasonal-feature{background:transparent}
+.section,.shop-section,.collections,.coming{border-color:#eadadd}
+h1,h2,h3,h4,.brand,.nav-brand{color:#563943}
+.eyebrow,.tag,.section-kicker,.shop-intro .eyebrow{color:#a47785!important}
+.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{
+ background:#563943!important;border-color:#563943!important;color:#fff!important;
+}
+.btn.light,.btn.secondary,.button.secondary{background:transparent!important;color:#563943!important;border-color:#b78391!important}
+.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover{background:#b78391!important;border-color:#b78391!important;color:#fff!important}
+input,select,textarea{border-color:#eadadd!important;background:#fffdfc!important;color:#30242a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c4cf!important;outline-offset:1px}
+.menu-panel,.collection-card,.product-card,.shop-product,.signature-card,.step-card,.builder-card,.policy-card,.faq-card,.contact-card,.summary,.order-summary,.form-card,.preorder-detail,.status-panel{
+ background:#fff7f8!important;border-color:#eadadd!important;
+}
+.product-image,.photo,.signature-photo,.hero-photo,.custom-art,.preview-stage,.mens-photo{
+ background:#f7e7ec!important;
+}
+.price-line .count,.price-line .price,.price,.summary-total{color:#563943!important}
+.collection-copy{background:linear-gradient(transparent,rgba(255,250,248,.97))!important}
+footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d!important}
+@media(max-width:760px){
+ .nav-wrap,.site-nav{background:#fffaf8!important}
+}
 </style></head><body>
 <div class="announcement">FRESH ROSE ARRANGEMENTS · MADE TO ORDER</div><header><div class="brand">The Pretty Arrangements</div><div class="tag">Thoughtfully arranged · Beautifully remembered</div></header>
 <nav><a href="index.html">Home</a><a href="bouquets.html">Bouquets</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="baby-bouquets.html">Baby Bouquets</a><a href="valentines.html">Valentine’s Day Pre-Orders</a><a href="policies.html">Policies</a><a href="faqs.html">FAQs</a></nav>
