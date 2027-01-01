@@ -131,6 +131,14 @@ export default {async fetch(request,env){
   if(!env.SQUARE_ACCESS_TOKEN||!env.SQUARE_LOCATION_ID)throw new Error("Square credentials are not configured.");
   const d=await request.json();
   if(Array.isArray(d.items)){
+   const customer=d.customer||{},fulfillment=d.fulfillment||{};
+   const customerName=String(customer.name||"").trim().slice(0,100),customerEmail=String(customer.email||"").trim().toLowerCase();
+   if(customerName.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))throw new Error("Enter a valid name and email address.");
+   if(!["pickup","delivery"].includes(fulfillment.type))throw new Error("Choose pickup or local delivery.");
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fulfillment.requestedDate||""))||Date.parse(fulfillment.requestedDate+"T23:59:59Z")<Date.now()-60*60*1000)throw new Error("Choose a valid future requested date.");
+   if(!["10 AM–12 PM","12 PM–2 PM","2 PM–4 PM","4 PM–6 PM"].includes(fulfillment.requestedTime))throw new Error("Choose a requested time window.");
+   let deliveryFee=0,fulfillmentNote="Pickup · Free";
+   if(fulfillment.type==="delivery"){const city=String(fulfillment.city||"");if(!["Cary","Raleigh","Durham"].includes(city)||String(fulfillment.address||"").trim().length<5||!/^\d{5}$/.test(String(fulfillment.zip||"")))throw new Error("Delivery is available only to complete Cary, Raleigh, or Durham addresses.");deliveryFee=city==="Cary"?1500:2500;fulfillmentNote="Delivery · "+city+" · "+String(fulfillment.address).trim().slice(0,120)+" · "+fulfillment.zip;}
    if(d.items.length<1||d.items.length>20)throw new Error("Your shopping bag must contain between 1 and 20 items.");
    const lines=[];
    for(const entry of d.items){
@@ -141,7 +149,9 @@ export default {async fetch(request,env){
     lines.push(priced.line);
    }
    const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
-   const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
+   if(deliveryFee)lines.push(item("Local delivery · "+fulfillment.city,deliveryFee,"Delivery address: "+String(fulfillment.address).trim().slice(0,120)+", "+fulfillment.city+", NC "+fulfillment.zip));
+   const orderNote=("Customer: "+customerName+" · Email: "+customerEmail+" · "+fulfillmentNote+" · Requested: "+fulfillment.requestedDate+" · "+fulfillment.requestedTime).slice(0,500);
+   const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines,note:orderNote},pre_populated_data:{buyer_email:customerEmail},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
    const result=await res.json();
    if(!res.ok||!result.payment_link?.url)return reply({error:result.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not create checkout."},502);
    return reply({checkoutUrl:result.payment_link.url,orderId:result.payment_link.order_id});
