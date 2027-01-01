@@ -60,6 +60,20 @@ function pricedCustom(itemData){
   const note=[type+" roses · "+qty+" roses","Colors: "+colors.join(" + "),"Wrap: "+o.wrap,"Flowers: "+flowerNames.join(", "),"Finishing: "+finishingNames.join(", "),"Extras: "+extraNames.join(", "),character?"Theme: "+String(o.theme).slice(0,70):"Heart cage included",ribbon?"Ribbon: "+ribbon:""].join(" | ").slice(0,500);
   return simpleLine(character?"Design Your Own Character Bouquet":"Heart-Shaped "+(type==="fresh"?"Fresh":"Foam")+" Rose Bouquet",cents,note);
  }
+ if(p==="custom-rose-bouquet"){
+  const type=o.roseType,qty=Number(o.roseQuantity),base=(type==="fresh"?FRESH:type==="foam"?FOAM:null)?.[qty];
+  if(!base)throw new Error("Invalid rose type or quantity.");
+  const allowed=type==="fresh"?FRESH_COLORS:FOAM_COLORS;
+  const colors=list(o.colors,allowed,"rose colors",3);
+  if(!colors.length)throw new Error("Choose at least one rose color.");
+  const wrapPrices={"Pointed wrap":0,"Ruffle":1000,"Custom Two-Tone Wrap":1500};
+  if(!Object.prototype.hasOwnProperty.call(wrapPrices,o.wrap))throw new Error("Invalid wrapping selection.");
+  const flowers=list(o.flowers||[],Object.keys(FLOWERS),"flowers",10),finishing=list(o.finishing||[],Object.keys(FINISHING),"finishing touches",12),extras=list(o.extras||[],Object.keys(EXTRAS),"extras",8);
+  const ribbon=String(o.ribbonText||"").trim().slice(0,45);
+  const cents=base+Math.max(0,colors.length-1)*1000+wrapPrices[o.wrap]+flowers.reduce((s,n)=>s+FLOWERS[n],0)+finishing.reduce((s,n)=>s+FINISHING[n],0)+extras.reduce((s,n)=>s+EXTRAS[n],0)+(ribbon?1000:0);
+  const note=[type+" roses · "+qty+" roses","Colors: "+colors.join(" + "),"Wrap: "+o.wrap+" · "+String(o.wrapColor||"").slice(0,30),"Flowers: "+flowers.join(", "),"Finishing: "+finishing.join(", "),"Extras: "+extras.join(", "),ribbon?"Ribbon: "+ribbon:""].join(" | ").slice(0,500);
+  return simpleLine("Custom "+(type==="fresh"?"Fresh":"Foam")+" Rose Bouquet · "+qty+" roses",cents,note);
+ }
  const fresh=p==="custom-fresh-rose-bouquet", foam=p==="custom-foam-rose-bouquet";
  if(!fresh&&!foam)throw new Error("This bouquet is not yet enabled for secure checkout.");
  const prices=fresh?FRESH:FOAM, qty=Number(o.roseQuantity);
