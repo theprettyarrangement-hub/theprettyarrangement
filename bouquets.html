@@ -261,8 +261,12 @@ html,body{background:#f8f5f0!important}
   document.title=label+' | The Pretty Arrangements';
   document.querySelectorAll('.shop-filters a').forEach(link=>{
    const target=link.getAttribute('href')||'';
-   if(target==='#'+category)link.setAttribute('aria-current','page');
-   else link.removeAttribute('aria-current');
+   if(target==='#all'){link.setAttribute('href','bouquets.html');link.removeAttribute('aria-current');return;}
+   if(target.startsWith('#')){
+    const slug=target.slice(1);
+    link.setAttribute('href','bouquets.html?category='+encodeURIComponent(slug));
+    if(slug===category)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+   }
   });
   const back=document.createElement('div');
   back.className='category-return';
