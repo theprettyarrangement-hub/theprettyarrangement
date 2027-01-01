@@ -64,6 +64,7 @@ main{max-width:1060px;margin:0 auto;padding:52px 22px 90px}.eyebrow{text-align:c
  fulfillment.addEventListener('change',()=>{addressFields.hidden=fulfillment.value!=='delivery';updateQuote();});document.getElementById('deliveryCity').addEventListener('change',updateQuote);
  checkoutButton.addEventListener('click',async()=>{
   const cart=read(),name=document.getElementById('customerName').value.trim(),email=document.getElementById('customerEmail').value.trim(),requestedDate=document.getElementById('requestedDate').value,requestedTime=document.getElementById('requestedTime').value;
+  if(cart.some(x=>x.options&&x.options.rushRequested===true))document.getElementById('rushRequested').checked=true;
   if(!cart.length){status.textContent='Your bag is empty.';return;}
   if(!name||!email||!requestedDate||!requestedTime){status.textContent='Please complete your name, email, requested date, and preferred time.';return;}
   const delivery={type:fulfillment.value,requestedDate,requestedTime,rushRequested:document.getElementById('rushRequested').checked};
