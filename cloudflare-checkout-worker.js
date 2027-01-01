@@ -206,7 +206,7 @@ export default {async fetch(request,env){
    for(const entry of entries){const quantity=Number(entry.quantity??1);if(!Number.isInteger(quantity)||quantity<1||quantity>6)throw new Error("Each bouquet quantity must be between 1 and 6.");const priced=pricedCustom(entry);subtotal+=priced.cents*quantity;lines.push({name:priced.line.name,quantity,total:priced.cents*quantity});}
    const fulfillment=d.fulfillment||{};let deliveryFee=0;
    if(fulfillment.type==="delivery"){if(!["Cary","Raleigh","Durham"].includes(fulfillment.city))throw new Error("Choose Cary, Raleigh, or Durham for local delivery.");deliveryFee=fulfillment.city==="Cary"?1500:2500;}
-   else if(fulfillment.type==="shipping"){if(!entries.every(isFoamOrder))throw new Error("Nationwide shipping is available for foam-rose bouquets only. Fresh roses must be picked up or locally delivered.");deliveryFee=3500;}
+   else if(fulfillment.type==="shipping"){if(!entries.every(isFoamOrder))throw new Error("Nationwide shipping is available for foam-rose bouquets only. Fresh roses must be picked up or locally delivered.");deliveryFee=2500;}
    else if(fulfillment.type!=="pickup")throw new Error("Choose pickup, local delivery, or nationwide shipping.");
    return reply({items:lines,subtotal,deliveryFee,total:subtotal+deliveryFee});
   }catch(e){return reply({error:e.message||"Unable to calculate your order."},400);}
@@ -233,7 +233,7 @@ export default {async fetch(request,env){
    if(rushRequested&&daysNotice>1)throw new Error("Rush requests are only for same-day or next-day dates.");
    if(!rushRequested&&daysNotice<(requires48Hours?2:1))throw new Error(requires48Hours?"Custom bouquets and bouquets with 100 or more roses require at least 48 hours notice.":"Please choose a date at least 24 hours ahead.");
    let deliveryFee=0,fulfillmentNote="Pickup · Free";
-   if(fulfillment.type==="shipping"){if(!d.items.every(isFoamOrder))throw new Error("Nationwide shipping is available for foam-rose bouquets only. Fresh roses must be picked up or locally delivered.");const shipAddress=String(fulfillment.shippingAddress||"").trim();if(shipAddress.length<10||!/^[0-9]{5}(?:-[0-9]{4})?$/.test(String(fulfillment.zip||"")))throw new Error("Enter a complete shipping address and ZIP code.");deliveryFee=3500;fulfillmentNote="Nationwide shipping · "+shipAddress.slice(0,180)+" · "+fulfillment.zip;}
+   if(fulfillment.type==="shipping"){if(!d.items.every(isFoamOrder))throw new Error("Nationwide shipping is available for foam-rose bouquets only. Fresh roses must be picked up or locally delivered.");const shipAddress=String(fulfillment.shippingAddress||"").trim();if(shipAddress.length<10||!/^[0-9]{5}(?:-[0-9]{4})?$/.test(String(fulfillment.zip||"")))throw new Error("Enter a complete shipping address and ZIP code.");deliveryFee=2500;fulfillmentNote="Nationwide shipping · "+shipAddress.slice(0,180)+" · "+fulfillment.zip;}
    if(fulfillment.type==="delivery"){const city=String(fulfillment.city||"");if(!["Cary","Raleigh","Durham"].includes(city)||String(fulfillment.address||"").trim().length<5||!/^\d{5}$/.test(String(fulfillment.zip||"")))throw new Error("Delivery is available only to complete Cary, Raleigh, or Durham addresses.");deliveryFee=city==="Cary"?1500:2500;fulfillmentNote="Delivery · "+city+" · "+String(fulfillment.address).trim().slice(0,120)+" · "+fulfillment.zip;}
    if(d.items.length<1||d.items.length>20)throw new Error("Your shopping bag must contain between 1 and 20 items.");
    const lines=[];
