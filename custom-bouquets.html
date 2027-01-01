@@ -207,7 +207,7 @@ const finishingOptions=[['Teddy Bears',10],['Character Plushies',18],['Butterfli
 const extraOptions=[['Pearl Mesh',10],['Balloon Bundle',25],['Foil Heart Balloons',10]];
 const wrapSwatches=[['White','#ffffff'],['Tan','#efe3d1'],['Blush Pink','#f2cfd2'],['Baby Pink','#e99bb3'],['Lavender','#cbb7df'],['Red','#d94b5b'],['Black','#292629'],['Gold','#e4c987']];
 const ribbonSwatches=[['Cream','#ead9bd'],['Pink','#edb0c0'],['Red','#b52c42'],['White','#fffdfb'],['Black','#252126']];
-let type='fresh',quantity=25,colors=['Red'],wrap='Pointed wrap',wrapPrice=0,wrapColor='Blush Pink',ribbonColor='Cream';
+let type='fresh',quantity=25,colors=['Red'],wrap='Pointed Wrap',wrapPrice=0,wrapColor='Blush Pink',ribbonColor='Cream';
 const finishingPositions={};let activeFinishingDrag=null;
 const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
 function checked(id){const node=$(id);return node?[...node.querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:Number(x.dataset.price)})):[];}
