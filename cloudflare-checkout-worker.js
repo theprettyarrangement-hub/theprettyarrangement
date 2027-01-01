@@ -105,9 +105,8 @@ function pricedCustom(itemData){
  const dateMs=Date.parse(requestedDate+"T23:59:59Z");
  if(!Number.isFinite(dateMs)||dateMs<Date.now()-60*60*1000)throw new Error("Choose a future requested date.");
  const under48=dateMs-Date.now()<48*60*60*1000;
- const rushCents=under48&&o.rushRequested===true?3500:0;
- if(under48&&o.rushRequested!==true)throw new Error("This custom bouquet requires 48 hours notice or the $35 rush option.");
- const cents=prices[qty]+addonCents+plush.reduce((s,n)=>s+plushPrices[n],0)+decals.length*500+wrapCents+shapeCents+shadeCents+rushCents;
+ if(under48&&o.rushRequested!==true)throw new Error("Same-day and next-day requests require approval. The $50 rush fee is only charged after approval.");
+ const cents=prices[qty]+addonCents+plush.reduce((s,n)=>s+plushPrices[n],0)+decals.length*500+wrapCents+shapeCents+shadeCents;
  const note=[fresh?"Fresh roses":"Foam roses",qty+" roses", "Colors: "+colors.join(" + "),"Shape: "+o.shape,"Wrap: "+o.wrap,"Add-ons: "+(addonNames.join(", ")||"None"),"Plushies: "+(plush.join(", ")||"None"),"Decals: "+(decals.join(", ")||"None"),"Ribbon: "+String(o.ribbonText||"").slice(0,45),"Personalization: "+String(o.personalization||o.specialNotes||"").slice(0,180)].join(" | ").slice(0,500);
  return {line:item((fresh?"Custom Fresh":"Custom Foam")+" Rose Bouquet · "+qty+" roses",cents,note),cents};
 }
