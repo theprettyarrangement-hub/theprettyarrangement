@@ -35,7 +35,7 @@ export default {async fetch(request,env){
   extras.forEach(n=>lines.push(item(n,EXTRAS[n])));
   const note=["Custom bouquet","Type: "+type,"Quantity: "+qty,"Colors: "+colors.join(", "),"Flowers: "+(flowers.join(", ")||"None"),"Wrap: "+d.wrap+" / "+String(d.wrapColor||""),"Ribbon: "+(ribbon||"None")+" / "+String(d.ribbonColor||""),"Finishing: "+(finishing.join(", ")||"None"),"Extras: "+(extras.join(", ")||"None")].join(" | ").slice(0,500);
   const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
-  const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines},payment_note:note})});
+  const res=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers:{"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Content-Type":"application/json","Square-Version":API_VERSION},body:JSON.stringify({idempotency_key:crypto.randomUUID(),order:{location_id:env.SQUARE_LOCATION_ID,line_items:lines},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"},payment_note:note})});
   const result=await res.json();
   if(!res.ok||!result.payment_link?.url)return reply({error:result.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not create checkout."},502);
   return reply({checkoutUrl:result.payment_link.url,orderId:result.payment_link.order_id});
