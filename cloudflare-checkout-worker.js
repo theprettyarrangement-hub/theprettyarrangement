@@ -226,12 +226,12 @@ export default {async fetch(request,env){
    if(!Number.isFinite(requestedDay)||new Date(requestedDay).toISOString().slice(0,10)!==fulfillment.requestedDate)throw new Error("Choose a real calendar date.");
    const todayLocal=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
    const todayDay=Date.parse(todayLocal+"T12:00:00Z"),daysNotice=Math.floor((requestedDay-todayDay)/86400000);
-   const requires48Hours=d.items.some(entry=>{const id=String(entry.productId||""),o=entry.options||{},qty=Number(o.roseQuantity||o.roseCount||o.quantity||0);return ["custom-fresh-rose-bouquet","custom-foam-rose-bouquet","custom-rose-bouquet","design-your-own-character-bouquet","heart-shaped-rose-bouquet"].includes(id)||qty>=100;});
+   const requires48Hours=true;
    const rushRequested=fulfillment.rushRequested===true;
    if(daysNotice<0)throw new Error("Choose today or a future requested date.");
    if(daysNotice<=1&&!rushRequested)throw new Error("Same-day and next-day requests must be submitted as rush requests and require approval.");
    if(rushRequested&&daysNotice>1)throw new Error("Rush requests are only for same-day or next-day dates.");
-   if(!rushRequested&&daysNotice<(requires48Hours?2:1))throw new Error(requires48Hours?"Custom bouquets and bouquets with 100 or more roses require at least 48 hours notice.":"Please choose a date at least 24 hours ahead.");
+   if(!rushRequested&&daysNotice<(requires48Hours?2:1))throw new Error("Please choose a requested date at least 48 hours ahead.");
    let deliveryFee=0,fulfillmentNote="Pickup · Free";
    if(fulfillment.type==="shipping"){if(!d.items.every(isFoamOrder))throw new Error("Nationwide shipping is available for foam-rose bouquets only. Fresh roses must be picked up or locally delivered.");const shipAddress=String(fulfillment.shippingAddress||"").trim();if(shipAddress.length<10||!/^[0-9]{5}(?:-[0-9]{4})?$/.test(String(fulfillment.zip||"")))throw new Error("Enter a complete shipping address and ZIP code.");deliveryFee=2500;fulfillmentNote="Nationwide shipping · "+shipAddress.slice(0,180)+" · "+fulfillment.zip;}
    if(fulfillment.type==="delivery"){const city=String(fulfillment.city||"");if(!["Cary","Raleigh","Durham"].includes(city)||String(fulfillment.address||"").trim().length<5||!/^\d{5}$/.test(String(fulfillment.zip||"")))throw new Error("Delivery is available only to complete Cary, Raleigh, or Durham addresses.");deliveryFee=city==="Cary"?1500:2500;fulfillmentNote="Delivery · "+city+" · "+String(fulfillment.address).trim().slice(0,120)+" · "+fulfillment.zip;}
