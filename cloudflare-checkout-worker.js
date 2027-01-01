@@ -144,7 +144,7 @@ export default {async fetch(request,env){
     throw new Error("This rush request was already approved. Check the Square order notes for its fee link.");
    }
    const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pretty-arrangements-rush-"+orderId));
-   const idempotencyKey=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+   const idempotencyKey=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,40);
    const linkRes=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers,body:JSON.stringify({idempotency_key:idempotencyKey,order:{location_id:env.SQUARE_LOCATION_ID,line_items:[item("Approved rush order fee · "+orderId.slice(0,12),5000,"$50 rush fee for approved same-day or next-day order "+orderId)],note:"Rush fee only · Original bouquet order: "+orderId},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
    const linkData=await linkRes.json();
    if(!linkRes.ok||!linkData.payment_link?.url)throw new Error(linkData.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not create the rush-fee checkout.");
