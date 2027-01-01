@@ -117,6 +117,64 @@ export default {async fetch(request,env){
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"Content-Type"}});
  const path=new URL(request.url).pathname;
  if(request.method==="GET"&&path==="/")return reply({service:"The Pretty Arrangements Square checkout",status:"ready"});
+ if(request.method==="POST"&&path==="/approve-rush"){
+  try{
+   if(!env.RUSH_APPROVAL_SECRET)throw new Error("Rush approval is not configured yet.");
+   const d=await request.json(),secret=String(d.secret||""),orderId=String(d.orderId||"").trim();
+   if(secret!==env.RUSH_APPROVAL_SECRET)return reply({error:"Access denied."},401);
+   if(!/^[A-Za-z0-9_-]{8,192}$/.test(orderId))throw new Error("Enter a valid Square order ID.");
+   if(!env.SQUARE_ACCESS_TOKEN||!env.SQUARE_LOCATION_ID)throw new Error("Square credentials are not configured.");
+   const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
+   const headers={"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Square-Version":API_VERSION,"Content-Type":"application/json"};
+   const orderRes=await fetch(base+"/v2/orders/"+encodeURIComponent(orderId),{headers});
+   const orderData=await orderRes.json(),order=orderData.order;
+   if(!orderRes.ok||!order)throw new Error("The original order could not be found.");
+   if(order.location_id!==env.SQUARE_LOCATION_ID)throw new Error("Order location did not match.");
+   const note=String(order.note||"");
+   if(!note.includes("RUSH REQUEST PENDING APPROVAL"))throw new Error("This order does not contain a pending rush request.");
+   if(note.includes("RUSH REQUEST DECLINED"))throw new Error("This rush request has already been declined.");
+   const tender=Array.isArray(order.tenders)?order.tenders.find(t=>t.payment_id):null;
+   if(!tender?.payment_id)throw new Error("The original bouquet order has not been paid.");
+   const paymentRes=await fetch(base+"/v2/payments/"+encodeURIComponent(tender.payment_id),{headers});
+   const paymentData=await paymentRes.json();
+   if(!paymentRes.ok||paymentData.payment?.status!=="COMPLETED"||paymentData.payment?.order_id!==orderId)throw new Error("The original bouquet payment is not complete.");
+   if(note.includes("RUSH REQUEST APPROVED")){
+    const match=note.match(/RUSH FEE LINK: (https?:[^ ]+)/);
+    if(match)return reply({approved:true,checkoutUrl:match[1],message:"This rush request was already approved."});
+    throw new Error("This rush request was already approved. Check the Square order notes for its fee link.");
+   }
+   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pretty-arrangements-rush-"+orderId));
+   const idempotencyKey=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+   const linkRes=await fetch(base+"/v2/online-checkout/payment-links",{method:"POST",headers,body:JSON.stringify({idempotency_key:idempotencyKey,order:{location_id:env.SQUARE_LOCATION_ID,line_items:[item("Approved rush order fee · "+orderId.slice(0,12),5000,"$50 rush fee for approved same-day or next-day order "+orderId)],note:"Rush fee only · Original bouquet order: "+orderId},checkout_options:{redirect_url:"https://theprettyarrangement-hub.github.io/theprettyarrangement/thank-you.html"}})});
+   const linkData=await linkRes.json();
+   if(!linkRes.ok||!linkData.payment_link?.url)throw new Error(linkData.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not create the rush-fee checkout.");
+   const newNote=(note.replace("RUSH REQUEST PENDING APPROVAL","RUSH REQUEST APPROVED")+" · RUSH FEE LINK: "+linkData.payment_link.url).slice(0,500);
+   const updateRes=await fetch(base+"/v2/orders/"+encodeURIComponent(orderId),{method:"PUT",headers,body:JSON.stringify({order:{location_id:env.SQUARE_LOCATION_ID,id:orderId,version:order.version,note:newNote}})});
+   const updateData=await updateRes.json();
+   if(!updateRes.ok)throw new Error("The $50 payment link was created, but the order status could not be updated. Use the returned payment link and review the Square order.");
+   return reply({approved:true,checkoutUrl:linkData.payment_link.url,message:"Rush request approved. Send the customer this separate $50 payment link."});
+  }catch(e){return reply({error:e.message||"Unable to approve rush request."},400);}
+ }
+ if(request.method==="POST"&&path==="/decline-rush"){
+  try{
+   if(!env.RUSH_APPROVAL_SECRET)throw new Error("Rush approval is not configured yet.");
+   const d=await request.json(),secret=String(d.secret||""),orderId=String(d.orderId||"").trim();
+   if(secret!==env.RUSH_APPROVAL_SECRET)return reply({error:"Access denied."},401);
+   if(!/^[A-Za-z0-9_-]{8,192}$/.test(orderId))throw new Error("Enter a valid Square order ID.");
+   const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
+   const headers={"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Square-Version":API_VERSION,"Content-Type":"application/json"};
+   const orderRes=await fetch(base+"/v2/orders/"+encodeURIComponent(orderId),{headers});
+   const orderData=await orderRes.json(),order=orderData.order;
+   if(!orderRes.ok||!order)throw new Error("The original order could not be found.");
+   if(order.location_id!==env.SQUARE_LOCATION_ID)throw new Error("Order location did not match.");
+   const note=String(order.note||"");
+   if(!note.includes("RUSH REQUEST PENDING APPROVAL"))throw new Error("This order does not contain a pending rush request.");
+   const updateRes=await fetch(base+"/v2/orders/"+encodeURIComponent(orderId),{method:"PUT",headers,body:JSON.stringify({order:{location_id:env.SQUARE_LOCATION_ID,id:orderId,version:order.version,note:note.replace("RUSH REQUEST PENDING APPROVAL","RUSH REQUEST DECLINED").slice(0,500)}})});
+   const updateData=await updateRes.json();
+   if(!updateRes.ok)throw new Error(updateData.errors?.map(e=>e.detail||e.code).join("; ")||"Square could not update the order.");
+   return reply({declined:true,message:"Rush request declined. No rush fee was created."});
+  }catch(e){return reply({error:e.message||"Unable to decline rush request."},400);}
+ }
  if(request.method==="GET"&&path==="/verify-order"){
   try{
    if(!env.SQUARE_ACCESS_TOKEN||!env.SQUARE_LOCATION_ID)throw new Error("Square credentials are not configured.");
