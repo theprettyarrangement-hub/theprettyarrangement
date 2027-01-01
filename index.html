@@ -216,9 +216,9 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
 <a class="collection-card" href="bouquets.html?category=mens-gift-bouquets"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_50_roses.png" alt="Red rose gift bouquet"><div class="collection-copy"><h3>Men's Gift Bouquets</h3><p>Thoughtful Gifts for Him</p></div></a>
 </div></section>
 <section class="section"><div class="collection-heading-row most-loved-heading"><div class="section-heading"><h2>Most <em>loved</em></h2></div><a class="shop-all-link" href="bouquets.html">Shop all <span aria-hidden="true">→</span></a></div><div class="product-grid">
-<a class="product-card most-loved-customize" href="signature-bouquets.html?design=scarlet" data-customizer-url="signature-bouquets.html?design=scarlet" data-product-title="The Scarlet Romance"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="The Scarlet Romance red roses"></div><h3>The Scarlet Romance</h3><p>Classic Red</p></a>
-<a class="product-card most-loved-customize" href="signature-bouquets.html?design=blush" data-customizer-url="signature-bouquets.html?design=blush" data-product-title="Blush &amp; Ivory"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Blush and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory</p></a>
-<a class="product-card most-loved-customize" href="custom-bouquets.html" data-customizer-url="custom-bouquets.html" data-product-title="Happy Birthday"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="Happy Birthday rose arrangement"></div><h3>Happy Birthday</h3><p>Birthday Glam</p></a>
+<a class="product-card most-loved-customize" href="#customize-scarlet" onclick="window.openMostLoved(event,this);return false;" data-customizer-url="signature-bouquets.html?design=scarlet" data-product-title="The Scarlet Romance"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="The Scarlet Romance red roses"></div><h3>The Scarlet Romance</h3><p>Classic Red</p></a>
+<a class="product-card most-loved-customize" href="#customize-blush" onclick="window.openMostLoved(event,this);return false;" data-customizer-url="signature-bouquets.html?design=blush" data-product-title="Blush &amp; Ivory"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Blush and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory</p></a>
+<a class="product-card most-loved-customize" href="#customize-birthday" onclick="window.openMostLoved(event,this);return false;" data-customizer-url="custom-bouquets.html" data-product-title="Happy Birthday"><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="Happy Birthday rose arrangement"></div><h3>Happy Birthday</h3><p>Birthday Glam</p></a>
 </div></section>
 <section class="custom-feature"><div class="custom-art"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Soft pink and ivory rose bouquet"></div><div class="custom-copy"><div class="eyebrow">Custom bouquets</div><h2>Make it <em>yours</em></h2><p>Design your bouquet and watch it come together, rose by rose.</p><ol><li>Choose 24 to 200 roses</li><li>Pick up to three rose colors and add flowers</li><li>Choose your wrap and a personalized ribbon</li><li>Finish with an initial, crown, pearls or butterflies</li></ol><a class="btn" href="custom-bouquets.html">Start Designing</a></div></section>
 <section class="seasonal-feature" id="valentines-preorders"><div class="eyebrow">Valentine’s Day</div><h2>Pre-Orders Are Open</h2><p>Order now through February 6. Pickup or delivery will be available February 9–13, between 9:00 AM and 6:00 PM.</p><a class="btn" href="seasonal.html#valentines">See the Valentine’s Menu</a></section>
@@ -230,6 +230,42 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
 </style>
 <div class="most-loved-modal" id="mostLovedModal" aria-hidden="true"><section class="most-loved-dialog" role="dialog" aria-modal="true" aria-labelledby="mostLovedModalTitle"><div class="most-loved-modal-head"><h2 id="mostLovedModalTitle">Customize your bouquet</h2><button class="most-loved-close" id="closeMostLovedModal" type="button" aria-label="Close customization">×</button></div><iframe class="most-loved-frame" id="mostLovedFrame" title="Customize your selected bouquet"></iframe><div class="most-loved-success" id="mostLovedSuccess"><div><h3>Added to your bag!</h3><p>Your bouquet has been added. You can keep shopping or review your bag.</p><button type="button" id="continueMostLoved">Continue shopping</button><a href="bag.html">View shopping bag</a></div></div></section></div>
 <script>
-(function(){const modal=document.getElementById('mostLovedModal'),frame=document.getElementById('mostLovedFrame'),title=document.getElementById('mostLovedModalTitle'),success=document.getElementById('mostLovedSuccess'),close=document.getElementById('closeMostLovedModal');if(!modal||!frame)return;let lastFocus=null;function open(card){lastFocus=card;title.textContent='Customize '+card.dataset.productTitle;success.classList.remove('is-visible');frame.style.display='block';frame.src=card.dataset.customizerUrl;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();}function dismiss(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';frame.src='about:blank';if(lastFocus)lastFocus.focus();}document.querySelectorAll('.most-loved-customize').forEach(card=>card.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();open(card);},true));close.addEventListener('click',dismiss);document.getElementById('continueMostLoved').addEventListener('click',dismiss);modal.addEventListener('click',event=>{if(event.target===modal)dismiss();});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('is-open'))dismiss();});window.addEventListener('message',event=>{if(event.origin!==window.location.origin||event.source!==frame.contentWindow||event.data?.type!=='tpa:item-added')return;frame.style.display='none';success.classList.add('is-visible');});})();
+(function(){
+ const modal=document.getElementById('mostLovedModal');
+ const frame=document.getElementById('mostLovedFrame');
+ const title=document.getElementById('mostLovedModalTitle');
+ const success=document.getElementById('mostLovedSuccess');
+ const close=document.getElementById('closeMostLovedModal');
+ if(!modal||!frame)return;
+ let lastFocus=null;
+ window.openMostLoved=function(event,card){
+  if(event){event.preventDefault();event.stopPropagation();}
+  lastFocus=card;
+  title.textContent='Customize '+card.dataset.productTitle;
+  success.classList.remove('is-visible');
+  frame.style.display='block';
+  frame.src=new URL(card.dataset.customizerUrl,window.location.href).href;
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  close.focus();
+  return false;
+ };
+ function dismiss(){
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  frame.src='about:blank';
+  if(lastFocus)lastFocus.focus();
+ }
+ close.addEventListener('click',dismiss);
+ document.getElementById('continueMostLoved').addEventListener('click',dismiss);
+ modal.addEventListener('click',event=>{if(event.target===modal)dismiss();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('is-open'))dismiss();});
+ window.addEventListener('message',event=>{
+  if(event.origin!==window.location.origin||event.source!==frame.contentWindow||event.data?.type!=='tpa:item-added')return;
+  frame.style.display='none';success.classList.add('is-visible');
+ });
+})();
 </script>
 </body></html>
