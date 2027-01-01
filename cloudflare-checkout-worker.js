@@ -12,14 +12,6 @@ function pricedCustom(itemData){
  const wrapPrices={"Pointed Wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
  const simpleWrap=()=>{if(!Object.prototype.hasOwnProperty.call(wrapPrices,o.wrap))throw new Error("Invalid wrapping selection.");return wrapPrices[o.wrap];};
  const simpleLine=(name,cents,note)=>({line:item(name,cents,note),cents});
- if(p==="diaper-bouquet-small"||p==="diaper-bouquet-medium"||p==="diaper-bouquet-large"){
-  const sizes={"diaper-bouquet-small":14000,"diaper-bouquet-medium":19000,"diaper-bouquet-large":24500};
-  const size=p.endsWith("small")?"Small":p.endsWith("medium")?"Medium":"Large";
-  if(o.size!==size)throw new Error("Invalid diaper bouquet size.");
-  const colors=list(o.colors||[],["Pink","Blue","Purple","Yellow","Green","Red","Orange","Peach","White/Cream","Neutral","Black","Gold"],"baby bouquet colors",8);
-  const cents=sizes[p],note=["Size: "+size,"Colors: "+(colors.join(", ")||"Not specified"),"Theme: "+String(o.theme||"").slice(0,80),"Requests: "+String(o.requests||"").slice(0,180)].join(" | ");
-  return simpleLine(size+" Diaper Bouquet",cents,note);
- }
  if(["signature-scarlet","signature-blush","signature-love","signature-newspaper"].includes(p)){
   const key=p.replace("signature-","");
   const map={scarlet:{fresh:{25:8500,36:11500,50:14500,75:16500,100:30000,125:36000,150:41500,200:56000},foam:{25:5500,36:8000,50:10000,75:15000,100:19500}},blush:{fresh:{25:8500,36:11500,50:14500,75:16500,100:30000,125:36000,150:41500,200:56000},foam:{25:5500,36:8000,50:10000,75:15000,100:19500}},love:{fresh:{25:8500,36:11500,50:14500,75:16500,100:30000,125:36000,150:41500,200:56000},foam:{25:5500,36:8000,50:10000,75:15000,100:19500}}};
