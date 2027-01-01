@@ -358,37 +358,37 @@ renderSwatches('wrapSwatches',wrapSwatches,wrapColor,value=>wrapColor=value);ren
 renderQuantities();renderColors();update();
 </script>
 <style id="tpa-summary-row-sizing-fix">
-/* Compact price and controls: prevent the total from crowding either button. */
+/* Keep the price and action buttons compact and on one clean line. */
 .summary-actions{
  display:grid!important;
- grid-template-columns:minmax(0,1fr) auto minmax(88px,.72fr)!important;
+ grid-template-columns:minmax(0,1fr) auto minmax(84px,.68fr)!important;
  align-items:center!important;
- gap:8px!important;
- padding:12px 0 6px!important;
+ gap:7px!important;
+ padding:10px 0 5px!important;
 }
 .summary-price{min-width:0!important;overflow:hidden!important}
 .summary-price strong,#total{
  display:block!important;
- font:600 22px/1 Georgia,serif!important;
- font-size:22px!important;
- letter-spacing:-.5px!important;
+ font:600 18px/1 Georgia,serif!important;
+ font-size:18px!important;
+ letter-spacing:-.4px!important;
  white-space:nowrap!important;
 }
 .summary-actions .reset-design{
- gap:4px!important;padding:7px 4px!important;
+ gap:3px!important;padding:6px 3px!important;
  font:600 9px Arial,sans-serif!important;letter-spacing:0!important;
 }
-.summary-actions .reset-design svg{width:13px!important;height:13px!important}
+.summary-actions .reset-design svg{width:12px!important;height:12px!important}
 .summary-actions .submit{
- width:100%!important;min-width:0!important;min-height:38px!important;
- padding:8px 5px!important;font:600 9px Arial,sans-serif!important;
- letter-spacing:.3px!important;white-space:nowrap!important;
+ width:100%!important;min-width:0!important;min-height:36px!important;
+ padding:7px 4px!important;font:600 9px Arial,sans-serif!important;
+ letter-spacing:0!important;white-space:nowrap!important;
 }
 @media(max-width:520px){
- .summary-actions{grid-template-columns:minmax(0,1fr) auto minmax(82px,.75fr)!important;gap:5px!important}
- .summary-price strong,#total{font-size:19px!important}
- .summary-actions .reset-design{font-size:8px!important;padding:6px 2px!important}
- .summary-actions .submit{min-height:36px!important;padding:7px 3px!important;font-size:8px!important}
+ .summary-actions{grid-template-columns:minmax(0,1fr) auto minmax(78px,.7fr)!important;gap:4px!important}
+ .summary-price strong,#total{font-size:16px!important}
+ .summary-actions .reset-design{font-size:8px!important;padding:5px 2px!important}
+ .summary-actions .submit{min-height:34px!important;padding:6px 2px!important;font-size:8px!important}
 }
 </style>
 </body></html>
