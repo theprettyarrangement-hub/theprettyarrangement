@@ -117,7 +117,22 @@ function item(name,cents,note){return {name,quantity:"1",base_price_money:{amoun
 export default {async fetch(request,env){
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"Content-Type"}});
  const path=new URL(request.url).pathname;
- if(request.method==="GET"&&path==="/")return reply({service:"The Pretty Arrangements Square checkout",status:"ready"});
+ if(request.method==="GET"&&path==="/health")return reply({service:"The Pretty Arrangements Square checkout",status:"ready"});
+ if(request.method==="GET"){
+  const filePath=path==="/"?"/index.html":path;
+  if(!filePath.split("/").includes("..")){
+   const previewUrl="https://raw.githubusercontent.com/theprettyarrangement-hub/theprettyarrangement/shared-shopping-bag"+filePath;
+   const asset=await fetch(previewUrl);
+   if(asset.ok){
+    const ext=filePath.split(".").pop().toLowerCase();
+    const types={html:"text/html; charset=utf-8",css:"text/css; charset=utf-8",js:"application/javascript; charset=utf-8",json:"application/json; charset=utf-8",svg:"image/svg+xml",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",ico:"image/x-icon",woff:"font/woff",woff2:"font/woff2",ttf:"font/ttf"};
+    const headers=new Headers(asset.headers);
+    headers.set("content-type",types[ext]||"application/octet-stream");
+    headers.set("cache-control","no-store");
+    return new Response(asset.body,{status:200,headers});
+   }
+  }
+ }
  if(request.method==="POST"&&path==="/approve-rush"){
   try{
    if(!env.RUSH_APPROVAL_SECRET)throw new Error("Rush approval is not configured yet.");
