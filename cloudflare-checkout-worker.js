@@ -66,7 +66,7 @@ function pricedCustom(itemData){
   const allowed=type==="fresh"?FRESH_COLORS:FOAM_COLORS;
   const colors=list(o.colors,allowed,"rose colors",3);
   if(!colors.length)throw new Error("Choose at least one rose color.");
-  const wrapPrices={"Pointed wrap":0,"Ruffle":1000,"Custom Two-Tone Wrap":1500};
+  const wrapPrices={"Pointed Wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
   if(!Object.prototype.hasOwnProperty.call(wrapPrices,o.wrap))throw new Error("Invalid wrapping selection.");
   const flowers=list(o.flowers||[],Object.keys(FLOWERS),"flowers",10),finishing=list(o.finishing||[],Object.keys(FINISHING),"finishing touches",12),extras=list(o.extras||[],Object.keys(EXTRAS),"extras",8);
   const ribbon=String(o.ribbonText||"").trim().slice(0,45);
