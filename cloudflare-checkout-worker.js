@@ -14,6 +14,28 @@ export default {async fetch(request,env){
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"Content-Type"}});
  const path=new URL(request.url).pathname;
  if(request.method==="GET"&&path==="/")return reply({service:"The Pretty Arrangements Square checkout",status:"ready"});
+ if(request.method==="GET"&&path==="/verify-order"){
+  try{
+   if(!env.SQUARE_ACCESS_TOKEN||!env.SQUARE_LOCATION_ID)throw new Error("Square credentials are not configured.");
+   const orderId=new URL(request.url).searchParams.get("orderId");
+   if(!orderId||!/^[A-Za-z0-9_-]{8,192}$/.test(orderId))return reply({error:"A valid order ID is required."},400);
+   const base=env.SQUARE_ENVIRONMENT==="live"?"https://connect.squareup.com":"https://connect.squareupsandbox.com";
+   const headers={"Authorization":"Bearer "+env.SQUARE_ACCESS_TOKEN,"Square-Version":API_VERSION};
+   const orderRes=await fetch(base+"/v2/orders/"+encodeURIComponent(orderId),{headers});
+   const orderData=await orderRes.json();
+   if(!orderRes.ok||!orderData.order)return reply({error:"We could not verify this order yet."},404);
+   const order=orderData.order;
+   if(order.location_id!==env.SQUARE_LOCATION_ID)return reply({error:"Order location did not match."},403);
+   const tender=Array.isArray(order.tenders)?order.tenders.find(t=>t.payment_id):null;
+   if(!tender?.payment_id)return reply({paid:false,status:"PENDING",message:"Payment has not been confirmed yet."},200);
+   const paymentRes=await fetch(base+"/v2/payments/"+encodeURIComponent(tender.payment_id),{headers});
+   const paymentData=await paymentRes.json();
+   if(!paymentRes.ok||!paymentData.payment)return reply({error:"Payment verification is temporarily unavailable."},502);
+   const payment=paymentData.payment;
+   const paid=payment.status==="COMPLETED"&&payment.order_id===orderId&&payment.location_id===env.SQUARE_LOCATION_ID;
+   return reply({paid,status:payment.status,orderId,amount:payment.amount_money?.amount??null,currency:payment.amount_money?.currency??"USD",lineItems:(order.line_items||[]).map(x=>({name:x.name||"Bouquet",quantity:x.quantity||"1",total:x.total_money?.amount??null}))},200);
+  }catch(e){return reply({error:e.message||"Order verification failed."},400);}
+ }
  if(request.method!=="POST"||path!=="/create-checkout")return reply({error:"Not found"},404);
  try{
   if(!env.SQUARE_ACCESS_TOKEN||!env.SQUARE_LOCATION_ID)throw new Error("Square credentials are not configured.");
