@@ -7,6 +7,39 @@ const EXTRAS={"Pearl Mesh":1000,"Balloon Bundle":2500,"Foil Heart Balloons":1000
 const WRAPS={"Pointed Wrap":0,"Pointed wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
 const FRESH_COLORS=["Red","Pink","Hot Pink","White","Lavender","Yellow","Royal Blue","Blush","Ivory","Peach","Burgundy"];
 const FOAM_COLORS=["White","Pink","Hot Pink","Red","Burgundy","Orange","Peach","Yellow","Mint Green","Lavender","Purple","Black","Royal Blue","Ivory"];
+function pricedCustom(itemData){
+ const p=itemData?.productId, o=itemData?.options||{};
+ const fresh=p==="custom-fresh-rose-bouquet", foam=p==="custom-foam-rose-bouquet";
+ if(!fresh&&!foam)throw new Error("This bouquet is not yet enabled for secure checkout.");
+ const prices=fresh?FRESH:FOAM, qty=Number(o.roseQuantity);
+ if(!Number.isInteger(qty)||!prices[qty])throw new Error("Invalid rose quantity.");
+ const allowed=fresh?["Red","Pink","Hot Pink","Blush Pink","White","Black","Purple","Lavender","Blue","Royal Blue","Yellow","Orange","Mint Green"]:["Black","Blue","Blush Pink","Hot Pink","Lavender","Mint Green","Orange","Purple","Red","Royal Blue","White","Yellow"];
+ const colors=list(o.roseColors,allowed,"rose colors",2);
+ if(!colors.length)throw new Error("Choose at least one rose color.");
+ if(!["Round","Heart"].includes(o.shape))throw new Error("Invalid bouquet shape.");
+ if(!["Regular triangle","Ruffle","No wrap","Pearl border / mesh","Picture wrapping paper"].includes(o.wrap))throw new Error("Invalid wrapping selection.");
+ const addonsAllowed=fresh?{"Baby’s Breath Letters":1000,"Baby’s Breath Word":4000,"Baby’s Breath Symbols":1500,"Character picture topper":800,"Fresh lilies":2000,"Custom ribbon with wording":1000}:{"Baby’s Breath Letters":1000,"Baby’s Breath Word":4000,"Baby’s Breath Symbols":1500,"Character picture topper":800,"Custom ribbon with wording":1000};
+ const plushPrices={"Bunny plushie":700,"Bear plushie":700,"Hello Kitty plushie":1200,"Spider-Man plushie":1200,"Stitch plushie":1200,"Winnie the Pooh plushie":1200};
+ const decalsAllowed=["Gold butterflies","Silver butterflies","Pink butterflies","Pearl pins","Diamond pins"];
+ if(!Array.isArray(o.addons)||o.addons.length>10)throw new Error("Invalid finishing selections.");
+ let addonCents=0;const addonNames=[];
+ for(const a of o.addons){
+  if(!a||!Object.prototype.hasOwnProperty.call(addonsAllowed,a.name))throw new Error("Invalid finishing touch.");
+  const n=Number(a.quantity??1),max=a.name==="Baby’s Breath Word"?10:20;
+  if(!Number.isInteger(n)||n<1||n>max)throw new Error("Invalid finishing quantity.");
+  addonCents+=addonsAllowed[a.name]*(["Baby’s Breath Letters","Baby’s Breath Word","Character picture topper"].includes(a.name)?n:1);
+  addonNames.push(a.name+(n>1?" × "+n:""));
+ }
+ const plush=list(o.plushies||[],Object.keys(plushPrices),"plushies",10);
+ const decals=list(o.decals||[],decalsAllowed,"decals",10);
+ const wrapCents=o.wrap==="Pearl border / mesh"?1500:o.wrap==="Picture wrapping paper"?3500:0;
+ const shapeCents=o.shape==="Heart"?1500:0;
+ const shadeCents=colors.length===2?4000:0;
+ const rushCents=o.rushRequested?3500:0;
+ const cents=prices[qty]+addonCents+plush.reduce((s,n)=>s+plushPrices[n],0)+decals.length*500+wrapCents+shapeCents+shadeCents+rushCents;
+ const note=[fresh?"Fresh roses":"Foam roses",qty+" roses", "Colors: "+colors.join(" + "),"Shape: "+o.shape,"Wrap: "+o.wrap,"Add-ons: "+(addonNames.join(", ")||"None"),"Plushies: "+(plush.join(", ")||"None"),"Decals: "+(decals.join(", ")||"None"),"Ribbon: "+String(o.ribbonText||"").slice(0,45),"Personalization: "+String(o.personalization||o.specialNotes||"").slice(0,180)].join(" | ").slice(0,500);
+ return {line:item((fresh?"Custom Fresh":"Custom Foam")+" Rose Bouquet · "+qty+" roses",cents,note),cents};
+}
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json","access-control-allow-origin":"*","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"Content-Type"}});}
 function list(value,allowed,label,max=30){if(!Array.isArray(value)||value.length>max||value.some(x=>typeof x!=="string"||!allowed.includes(x))||new Set(value).size!==value.length)throw new Error("Invalid "+label+" selection.");return value;}
 function item(name,cents,note){return {name,quantity:"1",base_price_money:{amount:cents,currency:"USD"},...(note?{note}:{})};}
