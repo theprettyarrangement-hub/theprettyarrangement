@@ -14,7 +14,58 @@ main{max-width:1220px;margin:auto;padding:0 22px}.intro{text-align:center;paddin
 .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.75fr);gap:28px;align-items:start;padding-bottom:70px}.steps{display:grid;gap:14px}.panel,.summary{background:#fff;border:1px solid var(--line);padding:24px}.panel h2{font-size:23px;font-weight:400;margin:9px 0}.panel p{font:12px/1.7 Arial;color:var(--muted);margin:0 0 16px}.choice-grid,.swatches,.checks{display:flex;flex-wrap:wrap;gap:9px}.choice,.swatch,.check{border:1px solid var(--line);background:#fffdfc;padding:12px 15px;color:var(--ink);font:12px Arial;cursor:pointer}.choice small{display:block;color:var(--muted);margin-top:5px}.choice.active,.swatch.active{border-color:var(--rose);background:var(--blush)}.swatch{display:flex;align-items:center;gap:8px}.dot{width:17px;height:17px;border-radius:50%;border:1px solid #ddd}.check{display:flex;gap:7px;align-items:center}.field{width:100%;max-width:480px;padding:13px;border:1px solid var(--line);font:13px Arial}.hint{font:11px Arial;color:var(--muted);margin-top:10px}.summary{position:sticky;top:20px}.summary h2{font-size:25px;font-weight:400;margin:0 0 18px}.line{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #f0e7e9;font:12px/1.5 Arial}.line strong{text-align:right;font-weight:600}.total{display:flex;justify-content:space-between;padding:20px 0;font:14px Arial}.total strong{font-size:22px;color:var(--deep)}.submit{width:100%;border:0;background:var(--deep);color:#fff;padding:16px;font:10px Arial;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.summary-note,footer{font:11px/1.7 Arial;color:var(--muted)}footer{text-align:center;padding:30px 15px;background:#fff;border-top:1px solid var(--line)}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.summary{position:static}.panel{padding:19px}}
 </style>
-</head>
+<style id="tpa-brand-system">
+/* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
+:root{
+ --tpa-ink:#30242a!important;
+ --tpa-muted:#76676d!important;
+ --tpa-burgundy:#563943!important;
+ --tpa-rose:#b78391!important;
+ --tpa-blush:#f7e7ec!important;
+ --tpa-ivory:#fffaf8!important;
+ --tpa-line:#eadadd!important;
+ --ink:#30242a!important;
+ --muted:#76676d!important;
+ --deep:#563943!important;
+ --rose:#b78391!important;
+ --blush:#f7e7ec!important;
+ --cream:#fffaf8!important;
+ --paper:#fffaf8!important;
+ --line:#eadadd!important;
+}
+html,body{background:#fffaf8!important;color:#30242a!important}
+body{font-family:Georgia,'Times New Roman',serif!important}
+.nav-wrap,.site-nav,.brand-area,header,.nav-brand-area{background:#fffaf8!important}
+.site-nav,.nav-side a,.site-nav a,nav a{color:#563943}
+.site-nav a:hover,nav a:hover{color:#b78391}
+.announcement{background:#563943!important;color:#fff!important}
+.announcement a{color:#fff!important}
+.announcement .announcement-title,.announcement .announcement-order{color:#fff!important}
+.announcement .announcement-details{color:#f7e7ec!important}
+main,.shop-page,.page-shell,.page-content,.builder-layout,.section,.hero,.custom-feature,.seasonal-feature{background:transparent}
+.section,.shop-section,.collections,.coming{border-color:#eadadd}
+h1,h2,h3,h4,.brand,.nav-brand{color:#563943}
+.eyebrow,.tag,.section-kicker,.shop-intro .eyebrow{color:#a47785!important}
+.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{
+ background:#563943!important;border-color:#563943!important;color:#fff!important;
+}
+.btn.light,.btn.secondary,.button.secondary{background:transparent!important;color:#563943!important;border-color:#b78391!important}
+.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover{background:#b78391!important;border-color:#b78391!important;color:#fff!important}
+input,select,textarea{border-color:#eadadd!important;background:#fffdfc!important;color:#30242a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c4cf!important;outline-offset:1px}
+.menu-panel,.collection-card,.product-card,.shop-product,.signature-card,.step-card,.builder-card,.policy-card,.faq-card,.contact-card,.summary,.order-summary,.form-card,.preorder-detail,.status-panel{
+ background:#fff7f8!important;border-color:#eadadd!important;
+}
+.product-image,.photo,.signature-photo,.hero-photo,.custom-art,.preview-stage,.mens-photo{
+ background:#f7e7ec!important;
+}
+.price-line .count,.price-line .price,.price,.summary-total{color:#563943!important}
+.collection-copy{background:linear-gradient(transparent,rgba(255,250,248,.97))!important}
+footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d!important}
+@media(max-width:760px){
+ .nav-wrap,.site-nav{background:#fffaf8!important}
+}
+</style></head>
 <body>
 <div class="announcement">Thoughtfully arranged · Made with love · Raleigh–Durham, North Carolina</div>
 <div class="brand-area"><div class="brand">THE PRETTY ARRANGEMENTS</div><div class="tag">A little luxury in every arrangement</div></div>
