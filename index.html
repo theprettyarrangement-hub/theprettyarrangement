@@ -216,9 +216,9 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
 <a class="collection-card" href="bouquets.html?category=mens-gift-bouquets"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_50_roses.png" alt="Red rose gift bouquet"><div class="collection-copy"><h3>Men's Gift Bouquets</h3><p>Thoughtful Gifts for Him</p></div></a>
 </div></section>
 <section class="section"><div class="collection-heading-row most-loved-heading"><div class="section-heading"><h2>Most <em>loved</em></h2></div><a class="shop-all-link" href="bouquets.html">Shop all <span aria-hidden="true">→</span></a></div><div class="product-grid">
-<a class="product-card most-loved-customize" href="#customize-scarlet" onclick="window.openMostLoved(event,this);return false;" data-customizer-url="signature-bouquets.html?design=scarlet" data-product-title="The Scarlet Romance" data-product-description="Classic red roses with crisp white wrapping and baby’s breath, included in the design."><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="The Scarlet Romance red roses"></div><h3>The Scarlet Romance</h3><p>Classic Red</p></a>
-<a class="product-card most-loved-customize" href="#customize-blush" onclick="window.openMostLoved(event,this);return false;" data-customizer-url="signature-bouquets.html?design=blush" data-product-title="Blush &amp; Ivory" data-product-description="Pink and ivory roses with pink ruffle wrapping, a white satin bow with diamond centerpiece, and personalized ribbon included."><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Blush and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory</p></a>
-<a class="product-card most-loved-customize" href="#customize-birthday" onclick="window.openMostLoved(event,this);return false;" data-customizer-url="custom-bouquets.html" data-product-title="Happy Birthday" data-product-description="A birthday-themed rose arrangement finished with a satin bow. Choose your roses, quantity, and finishing touches."><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="Happy Birthday rose arrangement"></div><h3>Happy Birthday</h3><p>Birthday Glam</p></a>
+<a class="product-card most-loved-customize" href="#customize-scarlet" data-customizer-url="signature-bouquets.html?design=scarlet" data-product-title="The Scarlet Romance" data-product-description="Classic red roses with crisp white wrapping and baby’s breath, included in the design."><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="The Scarlet Romance red roses"></div><h3>The Scarlet Romance</h3><p>Classic Red</p></a>
+<a class="product-card most-loved-customize" href="#customize-blush" data-customizer-url="signature-bouquets.html?design=blush" data-product-title="Blush &amp; Ivory" data-product-description="Pink and ivory roses with pink ruffle wrapping, a white satin bow with diamond centerpiece, and personalized ribbon included."><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Blush and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory</p></a>
+<a class="product-card most-loved-customize" href="#customize-birthday" data-customizer-url="custom-bouquets.html" data-product-title="Happy Birthday" data-product-description="A birthday-themed rose arrangement finished with a satin bow. Choose your roses, quantity, and finishing touches."><div class="product-image"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="Happy Birthday rose arrangement"></div><h3>Happy Birthday</h3><p>Birthday Glam</p></a>
 </div></section>
 <section class="custom-feature"><div class="custom-art"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Soft pink and ivory rose bouquet"></div><div class="custom-copy"><div class="eyebrow">Custom bouquets</div><h2>Make it <em>yours</em></h2><p>Design your bouquet and watch it come together, rose by rose.</p><ol><li>Choose 24 to 200 roses</li><li>Pick up to three rose colors and add flowers</li><li>Choose your wrap and a personalized ribbon</li><li>Finish with an initial, crown, pearls or butterflies</li></ol><a class="btn" href="custom-bouquets.html">Start Designing</a></div></section>
 <section class="seasonal-feature" id="valentines-preorders"><div class="eyebrow">Valentine’s Day</div><h2>Pre-Orders Are Open</h2><p>Order now through February 6. Pickup or delivery will be available February 9–13, between 9:00 AM and 6:00 PM.</p><a class="btn" href="seasonal.html#valentines">See the Valentine’s Menu</a></section>
@@ -241,6 +241,7 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
  const description=document.getElementById("mostLovedModalDescription");
  window.openMostLoved=function(event,card){
   if(event){event.preventDefault();event.stopPropagation();}
+  if(!card||!card.dataset.customizerUrl)return false;
   lastFocus=card;
   title.textContent='Customize '+card.dataset.productTitle;
   if(description)description.textContent=card.dataset.productDescription||'';
@@ -253,6 +254,15 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
   close.focus();
   return false;
  };
+ /* Direct click and keyboard bindings keep the Most Loved pop-up reliable. */
+ document.querySelectorAll('.most-loved-customize').forEach(card=>{
+  card.setAttribute('role','button');
+  card.setAttribute('tabindex','0');
+  card.addEventListener('click',event=>window.openMostLoved(event,card));
+  card.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();window.openMostLoved(event,card);}
+  });
+ });
  function dismiss(){
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden','true');
