@@ -35,7 +35,7 @@ main{max-width:1060px;margin:0 auto;padding:52px 22px 90px}.eyebrow{text-align:c
   items.forEach((item,index)=>{
    const row=document.createElement('article');row.className='cart-item';
    const left=document.createElement('div'),right=document.createElement('div'),name=document.createElement('div'),details=document.createElement('div'),actions=document.createElement('div'),price=document.createElement('div'),qty=document.createElement('input'),remove=document.createElement('button');
-   name.className='item-name';name.textContent=item.name||'Bouquet';details.className='item-details';details.textContent=item.details||'';actions.className='item-actions';price.className='item-price';price.textContent=money((Number(item.unitPrice)||0)*(Number(item.quantity)||1));qty.className='qty';qty.type='number';qty.min='1';qty.max='6';qty.value=String(item.quantity||1);qty.setAttribute('aria-label','Quantity for '+(item.name||'bouquet'));qty.addEventListener('change',()=>{const next=read();next[index].quantity=Math.max(1,Math.min(6,Number(qty.value)||1));save(next)});remove.className='remove';remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{const next=read();next.splice(index,1);save(next)});
+   name.className='item-name';name.textContent=item.name||'Bouquet';details.className='item-details';details.textContent=item.details||'';actions.className='item-actions';price.className='item-price';price.textContent='Calculating…';qty.className='qty';qty.type='number';qty.min='1';qty.max='6';qty.value=String(item.quantity||1);qty.setAttribute('aria-label','Quantity for '+(item.name||'bouquet'));qty.addEventListener('change',()=>{const next=read();next[index].quantity=Math.max(1,Math.min(6,Number(qty.value)||1));save(next)});remove.className='remove';remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{const next=read();next.splice(index,1);save(next)});
    left.append(name,details,actions);actions.append(document.createTextNode('Qty '),qty,remove);right.append(price);row.append(left,right);itemsNode.append(row);
   });
   const count=items.reduce((n,x)=>n+(Number(x.quantity)||1),0);
@@ -52,9 +52,9 @@ main{max-width:1060px;margin:0 auto;padding:52px 22px 90px}.eyebrow{text-align:c
    const response=await fetch(WORKER+'/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.map(x=>({productId:x.productId,options:x.options||{},quantity:x.quantity||1})),fulfillment:{type,city}})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to calculate your order.');
    if(seq!==quoteRequest)return;
-   subtotalNode.textContent=money(data.subtotal/100);feeNode.textContent=money(data.deliveryFee/100);totalNode.textContent=money(data.total/100);button.disabled=false;
+   subtotalNode.textContent=money(data.subtotal/100);feeNode.textContent=money(data.deliveryFee/100);totalNode.textContent=money(data.total/100);itemsNode.querySelectorAll('.item-price').forEach((node,index)=>{node.textContent=data.items[index]?money(data.items[index].total/100):'—';});button.disabled=false;
    if(statusNode)statusNode.textContent='Your total is calculated securely. Full payment is required to confirm your order.';
-  }catch(error){if(seq!==quoteRequest)return;subtotalNode.textContent='—';totalNode.textContent='—';feeNode.textContent='—';button.disabled=true;if(statusNode)statusNode.textContent=error.message;}
+  }catch(error){if(seq!==quoteRequest)return;subtotalNode.textContent='—';totalNode.textContent='—';feeNode.textContent='—';itemsNode.querySelectorAll('.item-price').forEach(node=>{node.textContent='—';});button.disabled=true;if(statusNode)statusNode.textContent=error.message;}
  }
  render();
  const fulfillment=document.getElementById('fulfillment'),addressFields=document.getElementById('addressFields'),checkoutButton=document.getElementById('checkoutButton'),status=document.getElementById('checkoutStatus');
