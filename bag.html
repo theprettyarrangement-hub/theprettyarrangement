@@ -13,19 +13,19 @@ main{max-width:1060px;margin:0 auto;padding:52px 22px 90px}.eyebrow{text-align:c
 <div class="announcement">Thoughtfully Arranged. Beautifully Remembered.</div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag">♧</a></div></nav></div>
 <main><div class="eyebrow">Your selections</div><h1>Shopping Bag</h1><p class="intro">Review the bouquets and details you have selected before continuing.</p>
-<div id="cartRoot" class="cart-layout"><section class="cart-items" id="items" aria-live="polite"></section><aside class="summary"><h2>Order Summary</h2><div class="summary-line"><span>Items</span><strong id="itemCount">0</strong></div><div class="summary-line"><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div class="summary-total"><span>Total</span><strong id="total">$0.00</strong></div><div class="checkout-fields">
+<div id="cartRoot" class="cart-layout"><section class="cart-items" id="items" aria-live="polite"></section><aside class="summary"><h2>Order Summary</h2><div class="summary-line"><span>Items</span><strong id="itemCount">0</strong></div><div class="summary-line"><span>Subtotal</span><strong id="subtotal">Calculating…</strong></div><div class="summary-line"><span>Delivery</span><strong id="deliveryFee">$0.00</strong></div><div class="summary-total"><span>Total</span><strong id="total">$0.00</strong></div><div class="checkout-fields">
 <label for="customerName">Your name</label><input id="customerName" autocomplete="name" required>
 <label for="customerEmail">Email address</label><input id="customerEmail" type="email" autocomplete="email" required>
 <label for="fulfillment">How would you like to receive your order?</label><select id="fulfillment"><option value="pickup">Local pickup · Free</option><option value="delivery">Local delivery · Cary $15 / Raleigh or Durham $25</option></select>
 <div id="addressFields" hidden><label for="deliveryAddress">Delivery street address</label><input id="deliveryAddress" autocomplete="street-address"><label for="deliveryCity">City</label><select id="deliveryCity"><option value="">Choose city</option><option>Cary</option><option>Raleigh</option><option>Durham</option></select><label for="deliveryZip">ZIP code</label><input id="deliveryZip" inputmode="numeric" autocomplete="postal-code"></div>
 <label for="requestedDate">Requested date</label><input id="requestedDate" type="date" required>
 <label for="requestedTime">Preferred time window</label><select id="requestedTime"><option value="">Choose a time window</option><option>10 AM–12 PM</option><option>12 PM–2 PM</option><option>2 PM–4 PM</option><option>4 PM–6 PM</option></select>
-<button class="btn" id="checkoutButton" type="button">Continue to Secure Payment</button>
+<button class="btn" id="checkoutButton" type="button" disabled>Continue to Secure Payment</button>
 <p class="status" id="checkoutStatus" role="status">Your order is not confirmed until Square verifies full payment.</p></div></aside></div>
 </main><footer>THE PRETTY ARRANGEMENTS · RALEIGH–DURHAM, NC · With love, always.</footer>
 <script>
 (function(){
- const KEY='tpa_cart_v1',itemsNode=document.getElementById('items'),WORKER='https://pretty-arrangements-checkout.theprettyarrangement.workers.dev';
+ const KEY='tpa_cart_v1',itemsNode=document.getElementById('items'),WORKER='https://pretty-arrangements-checkout.theprettyarrangement.workers.dev';let quoteRequest=0;
  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n)||0);
  function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
  function save(v){localStorage.setItem(KEY,JSON.stringify(v));render()}
@@ -38,12 +38,27 @@ main{max-width:1060px;margin:0 auto;padding:52px 22px 90px}.eyebrow{text-align:c
    name.className='item-name';name.textContent=item.name||'Bouquet';details.className='item-details';details.textContent=item.details||'';actions.className='item-actions';price.className='item-price';price.textContent=money((Number(item.unitPrice)||0)*(Number(item.quantity)||1));qty.className='qty';qty.type='number';qty.min='1';qty.max='6';qty.value=String(item.quantity||1);qty.setAttribute('aria-label','Quantity for '+(item.name||'bouquet'));qty.addEventListener('change',()=>{const next=read();next[index].quantity=Math.max(1,Math.min(6,Number(qty.value)||1));save(next)});remove.className='remove';remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{const next=read();next.splice(index,1);save(next)});
    left.append(name,details,actions);actions.append(document.createTextNode('Qty '),qty,remove);right.append(price);row.append(left,right);itemsNode.append(row);
   });
-  const count=items.reduce((n,x)=>n+(Number(x.quantity)||1),0),subtotal=items.reduce((n,x)=>n+(Number(x.unitPrice)||0)*(Number(x.quantity)||1),0);
-  document.getElementById('itemCount').textContent=String(count);document.getElementById('subtotal').textContent=money(subtotal);document.getElementById('total').textContent=money(subtotal);
+  const count=items.reduce((n,x)=>n+(Number(x.quantity)||1),0);
+  document.getElementById('itemCount').textContent=String(count);
+  updateQuote();
+ }
+ async function updateQuote(){
+  const seq=++quoteRequest,items=read(),subtotalNode=document.getElementById('subtotal'),totalNode=document.getElementById('total'),feeNode=document.getElementById('deliveryFee');
+  const button=document.getElementById('checkoutButton'),statusNode=document.getElementById('checkoutStatus');
+  if(!items.length){subtotalNode.textContent=money(0);totalNode.textContent=money(0);feeNode.textContent=money(0);button.disabled=true;return;}
+  subtotalNode.textContent='Calculating…';totalNode.textContent='Calculating…';feeNode.textContent='—';button.disabled=true;
+  const type=document.getElementById('fulfillment').value,city=document.getElementById('deliveryCity').value;
+  try{
+   const response=await fetch(WORKER+'/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.map(x=>({productId:x.productId,options:x.options||{},quantity:x.quantity||1})),fulfillment:{type,city}})});
+   const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to calculate your order.');
+   if(seq!==quoteRequest)return;
+   subtotalNode.textContent=money(data.subtotal/100);feeNode.textContent=money(data.deliveryFee/100);totalNode.textContent=money(data.total/100);button.disabled=false;
+   if(statusNode)statusNode.textContent='Your total is calculated securely. Full payment is required to confirm your order.';
+  }catch(error){if(seq!==quoteRequest)return;subtotalNode.textContent='—';totalNode.textContent='—';feeNode.textContent='—';button.disabled=true;if(statusNode)statusNode.textContent=error.message;}
  }
  render();
  const fulfillment=document.getElementById('fulfillment'),addressFields=document.getElementById('addressFields'),checkoutButton=document.getElementById('checkoutButton'),status=document.getElementById('checkoutStatus');
- fulfillment.addEventListener('change',()=>{addressFields.hidden=fulfillment.value!=='delivery';});
+ fulfillment.addEventListener('change',()=>{addressFields.hidden=fulfillment.value!=='delivery';updateQuote();});document.getElementById('deliveryCity').addEventListener('change',updateQuote);
  checkoutButton.addEventListener('click',async()=>{
   const cart=read(),name=document.getElementById('customerName').value.trim(),email=document.getElementById('customerEmail').value.trim(),requestedDate=document.getElementById('requestedDate').value,requestedTime=document.getElementById('requestedTime').value;
   if(!cart.length){status.textContent='Your bag is empty.';return;}
