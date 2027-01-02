@@ -90,7 +90,7 @@ function pricedCustom(itemData){
  if(!["Round","Heart"].includes(o.shape))throw new Error("Invalid bouquet shape.");
  if(!["Regular triangle","Ruffle","No wrap","Pearl border / mesh","Picture wrapping paper"].includes(o.wrap))throw new Error("Invalid wrapping selection.");
  const addonsAllowed=fresh?{"Baby’s Breath Letters":1000,"Baby’s Breath Word":4000,"Baby’s Breath Symbols":1500,"Character picture topper":800,"Fresh lilies":2000,"Custom ribbon with wording":1000}:{"Baby’s Breath Letters":1000,"Baby’s Breath Word":4000,"Baby’s Breath Symbols":1500,"Character picture topper":800,"Custom ribbon with wording":1000};
- const plushPrices={"Bunny plushie":700,"Bear plushie":700,"Hello Kitty plushie":1200,"Spider-Man plushie":1200,"Stitch plushie":1200,"Winnie the Pooh plushie":1200};
+ const plushPrices={"Bunny":700,"Bear":700,"Hello Kitty":1200,"Spider-Man":1200,"Stitch":1200,"Winnie the Pooh":1200,"Bunny plushie":700,"Bear plushie":700,"Hello Kitty plushie":1200,"Spider-Man plushie":1200,"Stitch plushie":1200,"Winnie the Pooh plushie":1200};
  const decalsAllowed=["Gold butterflies","Silver butterflies","Pink butterflies","Pearl pins","Diamond pins"];
  if(!Array.isArray(o.addons)||o.addons.length>10)throw new Error("Invalid finishing selections.");
  let addonCents=0;const addonNames=[];
