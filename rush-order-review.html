@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rush Order Review | The Pretty Arrangements</title>
+<style>
+:root{color-scheme:light;--ink:#292329;--muted:#786e76;--pink:#f5dce7;--rose:#a94f73;--line:#eadde4}
+*{box-sizing:border-box}body{margin:0;background:#fff9fc;color:var(--ink);font:16px/1.5 Arial,sans-serif}.wrap{max-width:620px;margin:7vh auto;padding:24px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 12px 40px #4a1b3010}h1{font-family:Georgia,serif;font-weight:400;margin:0 0 8px;font-size:32px}.intro{color:var(--muted);margin:0 0 24px}label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px}button{border:0;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer}.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.approve{background:var(--rose);color:#fff}.decline{background:#f3edf0;color:#55464e}.status{margin-top:18px;padding:14px;border-radius:10px;background:#fbf3f7;white-space:pre-wrap;overflow-wrap:anywhere}.hidden{display:none}.small{font-size:12px;color:var(--muted);margin-top:18px}
+</style>
+<style id="tpa-brand-system">:root{--ink:#30242a!important;--muted:#76676d!important;--deep:#563943!important;--rose:#b78391!important;--blush:#f7e7ec!important;--cream:#fffaf8!important;--line:#eadadd!important}html,body{background:#fffaf8!important;color:#30242a!important}body{font-family:Georgia,'Times New Roman',serif!important}header,.panel{background:#fff7f8!important;border-color:#eadadd!important}h1,h2,h3{color:#563943}.btn,button{background:#563943!important;border-color:#563943!important;color:#fff!important}input{border-color:#eadadd!important;background:#fffdfc!important}</style><style id="tpa-pink-accents">.btn,button{background:#b78391!important;border-color:#b78391!important;color:#fff!important}.btn:hover,button:hover{background:#563943!important;border-color:#563943!important;color:#fff!important}</style></head>
+<body><main class="wrap"><section class="panel">
+<h1>Rush Order Review</h1>
+<p class="intro">Review a customer's paid bouquet order before approving or declining its same-day or next-day rush request.</p>
+<form id="reviewForm">
+<label for="orderId">Square bouquet order ID</label><input id="orderId" autocomplete="off" required placeholder="Paste the order ID from Square">
+<label for="secret">Owner approval password</label><input id="secret" type="password" autocomplete="current-password" required placeholder="Enter your private approval password">
+<div class="actions"><button class="approve" type="button" id="approve">Approve rush · $50</button><button class="decline" type="button" id="decline">Decline rush</button></div>
+</form>
+<div id="status" class="status hidden" role="status" aria-live="polite"></div>
+<p class="small">This page does not store your password. The $50 rush fee is created only after you approve the request. Declining does not create a rush-fee payment.</p>
+</section></main>
+<script>
+const WORKER=location.hostname.endsWith(".workers.dev")?location.origin:"https://pretty-arrangements-checkout.theprettyarrangement.workers.dev";
+const form=document.getElementById("reviewForm"),statusBox=document.getElementById("status");
+async function review(action){
+ const orderId=document.getElementById("orderId").value.trim(),secret=document.getElementById("secret").value;
+ if(!orderId||!secret){statusBox.textContent="Enter the Square order ID and your approval password.";statusBox.classList.remove("hidden");return;}
+ const buttons=[document.getElementById("approve"),document.getElementById("decline")];buttons.forEach(b=>b.disabled=true);
+ statusBox.textContent=action==="approve"?"Checking the paid order and creating the separate $50 rush-fee checkout…":"Checking the order and recording your decision…";statusBox.classList.remove("hidden");
+ try{
+  const response=await fetch(WORKER+action+"-rush",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId,secret})});
+  const data=await response.json();
+  if(action==="approve"&&data.checkoutUrl){
+   statusBox.textContent=(response.ok?data.message:(data.error||"The payment link was created, but the order note update needs review."))+"\n\nCustomer payment link:\n"+data.checkoutUrl;
+   const copy=document.createElement("button");copy.type="button";copy.className="approve";copy.style.marginTop="12px";copy.textContent="Copy $50 payment link";copy.onclick=async()=>{await navigator.clipboard.writeText(data.checkoutUrl);copy.textContent="Copied";};statusBox.appendChild(document.createElement("br"));statusBox.appendChild(copy);
+  }else if(!response.ok)throw new Error(data.error||"The request could not be completed.");
+  else statusBox.textContent=data.message||"Updated.";
+ }catch(error){statusBox.textContent=error.message||"Something went wrong.";}
+ finally{buttons.forEach(b=>b.disabled=false);}
+}
+document.getElementById("approve").addEventListener("click",()=>review("approve"));
+document.getElementById("decline").addEventListener("click",()=>review("decline"));
+form.addEventListener("submit",e=>e.preventDefault());
+</script>
+</body></html>

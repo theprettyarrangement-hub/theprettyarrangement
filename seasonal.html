@@ -99,7 +99,58 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 @media(max-width:760px){.feature{grid-template-columns:1fr;gap:20px}.feature-main{padding:8px 0}.status-panel{padding:21px}.collection-grid{grid-template-columns:1fr 1fr;gap:12px}.collection-card{min-height:250px}.collection-copy{padding:19px 9px}.collection-copy h3{font-size:18px}}
 @media(max-width:480px){.collection-grid{grid-template-columns:1fr}.collection-card{min-height:310px}}
 </style>
-</head>
+<style id="tpa-brand-system">
+/* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
+:root{
+ --tpa-ink:#30242a!important;
+ --tpa-muted:#76676d!important;
+ --tpa-burgundy:#563943!important;
+ --tpa-rose:#b78391!important;
+ --tpa-blush:#f7e7ec!important;
+ --tpa-ivory:#fffaf8!important;
+ --tpa-line:#eadadd!important;
+ --ink:#30242a!important;
+ --muted:#76676d!important;
+ --deep:#563943!important;
+ --rose:#b78391!important;
+ --blush:#f7e7ec!important;
+ --cream:#fffaf8!important;
+ --paper:#fffaf8!important;
+ --line:#eadadd!important;
+}
+html,body{background:#fffaf8!important;color:#30242a!important}
+body{font-family:Georgia,'Times New Roman',serif!important}
+.nav-wrap,.site-nav,.brand-area,header,.nav-brand-area{background:#fffaf8!important}
+.site-nav,.nav-side a,.site-nav a,nav a{color:#563943}
+.site-nav a:hover,nav a:hover{color:#b78391}
+.announcement{background:#563943!important;color:#fff!important}
+.announcement a{color:#fff!important}
+.announcement .announcement-title,.announcement .announcement-order{color:#fff!important}
+.announcement .announcement-details{color:#f7e7ec!important}
+main,.shop-page,.page-shell,.page-content,.builder-layout,.section,.hero,.custom-feature,.seasonal-feature{background:transparent}
+.section,.shop-section,.collections,.coming{border-color:#eadadd}
+h1,h2,h3,h4,.brand,.nav-brand{color:#563943}
+.eyebrow,.tag,.section-kicker,.shop-intro .eyebrow{color:#a47785!important}
+.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{
+ background:#563943!important;border-color:#563943!important;color:#fff!important;
+}
+.btn.light,.btn.secondary,.button.secondary{background:transparent!important;color:#563943!important;border-color:#b78391!important}
+.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover{background:#b78391!important;border-color:#b78391!important;color:#fff!important}
+input,select,textarea{border-color:#eadadd!important;background:#fffdfc!important;color:#30242a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c4cf!important;outline-offset:1px}
+.menu-panel,.collection-card,.product-card,.shop-product,.signature-card,.step-card,.builder-card,.policy-card,.faq-card,.contact-card,.summary,.order-summary,.form-card,.preorder-detail,.status-panel{
+ background:#fff7f8!important;border-color:#eadadd!important;
+}
+.product-image,.photo,.signature-photo,.hero-photo,.custom-art,.preview-stage,.mens-photo{
+ background:#f7e7ec!important;
+}
+.price-line .count,.price-line .price,.price,.summary-total{color:#563943!important}
+.collection-copy{background:linear-gradient(transparent,rgba(255,250,248,.97))!important}
+footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d!important}
+@media(max-width:760px){
+ .nav-wrap,.site-nav{background:#fffaf8!important}
+}
+</style><style id="tpa-pink-accents">.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{background:#b78391!important;border-color:#b78391!important;color:#fff!important}.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover,.shop-all-link:hover,.mens-choose:hover{background:#563943!important;border-color:#563943!important;color:#fff!important}.eyebrow,.tag,.shop-intro .eyebrow,.section-kicker{color:#b78391!important}a:not(.btn):not(.button):not(.shop-product):not(.product-card){text-decoration-color:#d8aebb}</style></head>
 <body>
 <div class="announcement">Valentine’s Day Pre-Orders Are Open · <a href="valentines.html" style="color:#fff;text-decoration:underline;text-underline-offset:3px">See Menu</a></div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation">
@@ -125,7 +176,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 <div class="status-list">
 <div class="status-item"><span>Order by</span><strong>February 6, 2027</strong></div>
 <div class="status-item"><span>Pickup &amp; local delivery</span><strong>February 9–13, 2027</strong></div>
-<div class="status-item"><span>Pre-order availability</span><div class="spots"><strong>60 of 60</strong><small>spots available</small></div><div class="availability-track" role="img" aria-label="60 of 60 Valentine’s order spots currently available"><span></span></div><p class="event-note">Availability is updated as orders are confirmed.</p></div>
+<div class="status-item"><span>Choose your requested date</span><div class="spots"><strong>Pre-order</strong><small>date selection</small></div><p class="event-note">Select the date you need. Your requested date is subject to confirmation and is secured only after full payment.</p></div>
 </div>
 </aside>
 </section>
@@ -133,7 +184,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 <section class="collections">
 <div class="section-head"><div class="eyebrow">Shop the seasonal edit</div><h2>Valentine’s Day Collection</h2><p>Find a thoughtful design or create an arrangement of your own.</p></div>
 <div class="collection-grid">
-<a class="collection-card" href="signature-bouquets.html?design=scarlet">
+<a class="collection-card" href="custom-bouquets.html">
 <img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="The Scarlet Romance red rose bouquet">
 <div class="collection-copy"><h3>The Scarlet Romance</h3><p>Classic Red</p></div>
 </a>
@@ -141,15 +192,15 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 <img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Pink rose bouquet inspiration for a custom design">
 <div class="collection-copy"><h3>Design Your Own</h3><p>Create a bouquet that feels like yours</p></div>
 </a>
-<a class="collection-card" href="signature-bouquets.html?design=blush">
+<a class="collection-card" href="custom-bouquets.html">
 <img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Blush and ivory rose bouquet">
 <div class="collection-copy"><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory</p></div>
 </a>
-<a class="collection-card" href="signature-bouquets.html?design=love">
+<a class="collection-card" href="custom-bouquets.html">
 <img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Pink and red mixed rose bouquet">
 <div class="collection-copy"><h3>The Love Affair</h3><p>Pink &amp; Red</p></div>
 </a>
-<a class="collection-card newspaper-card" href="signature-bouquets.html?design=newspaper">
+<a class="collection-card newspaper-card" href="custom-bouquets.html">
 <div class="newspaper-art" role="img" aria-label="Newspaper bouquet design preview"><span>THE LOVE EDITION</span><strong>LOVE<br>IN PRINT</strong><small>A bouquet made personal</small></div>
 <div class="collection-copy"><h3>The Newspaper Bouquet</h3><p>A personalized statement design</p></div>
 </a>
@@ -167,11 +218,11 @@ footer{text-align:center;border-top:1px solid var(--line);padding:28px 16px;font
 <div class="status-list">
 <div class="status-item"><span>Pre-orders open</span><strong>April 1, 2027</strong></div>
 <div class="status-item"><span>Pickup &amp; local delivery</span><strong>May 7–9, 2027</strong></div>
-<div class="status-item"><span>Pre-order availability</span><div class="spots"><strong>75 of 75</strong><small>spots available</small></div><div class="availability-track" role="img" aria-label="75 of 75 Mother’s Day order spots currently available"><span></span></div><p class="event-note">Availability is updated as orders are confirmed.</p></div>
+<div class="status-item"><span>Choose your requested date</span><div class="spots"><strong>Pre-order</strong><small>date selection</small></div><p class="event-note">Select the date you need. Your requested date is subject to confirmation and is secured only after full payment.</p></div>
 </div>
 </aside>
 </section>
 </main>
-<footer>THE PRETTY ARRANGEMENTS · RALEIGH–DURHAM, NC<br>theredpetalvault@gmail.com · With love, always.</footer>
+<footer>THE PRETTY ARRANGEMENTS · RALEIGH–DURHAM, NC<br>theprettyarrangement@gmail.com · With love, always.</footer>
 </body>
 </html>

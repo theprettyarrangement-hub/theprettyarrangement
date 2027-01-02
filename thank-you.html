@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Confirmation | The Pretty Arrangements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#30242a;--muted:#76676d;--deep:#563943;--rose:#b78391;--line:#e8dadd;--cream:#f8f5f0}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Playfair Display',Georgia,serif}.top{background:var(--deep);color:white;text-align:center;padding:12px;font:9px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase}
+main{max-width:700px;margin:65px auto;padding:0 20px 80px}.panel{background:#fffdfb;border:1px solid var(--line);padding:clamp(26px,6vw,54px);text-align:center}.mark{width:48px;height:48px;border:1px solid var(--rose);border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;color:var(--rose);font-size:25px}.eyebrow{font:9px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose)}h1{font-size:clamp(34px,6vw,48px);font-weight:400;margin:12px 0}.message{font:13px/1.8 Arial,sans-serif;color:var(--muted);max-width:490px;margin:0 auto 25px}.status{display:inline-block;background:#f7edf0;padding:11px 17px;font:10px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--deep)}.details{margin:30px auto 0;max-width:470px;text-align:left;border-top:1px solid var(--line)}.details h2{font-size:21px;font-weight:400}.line{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #eee5e6;font:12px Arial,sans-serif}.line span:last-child{text-align:right}.total{font:16px Georgia,serif}.button{display:inline-block;margin-top:28px;background:var(--deep);color:white;text-decoration:none;padding:14px 24px;font:10px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase}.foot{font:10px/1.7 Arial,sans-serif;color:var(--muted);margin-top:25px}.error{color:#8b4b55}.hidden{display:none}
+</style>
+<style id="tpa-brand-system">/* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
+:root{--ink:#30242a!important;--muted:#76676d!important;--deep:#563943!important;--rose:#b78391!important;--blush:#f7e7ec!important;--cream:#fffaf8!important;--paper:#fffaf8!important;--line:#eadadd!important}
+html,body{background:#fffaf8!important;color:#30242a!important}body{font-family:Georgia,'Times New Roman',serif!important}.nav-wrap,.site-nav,.brand-area,header{background:#fffaf8!important}.site-nav a,nav a{color:#563943}.site-nav a:hover,nav a:hover{color:#b78391}.announcement{background:#563943!important;color:#fff!important}.announcement a,.announcement .announcement-title,.announcement .announcement-order{color:#fff!important}main,.shop-page,.page-shell,.page-content,.section{background:transparent}h1,h2,h3,h4,.brand,.nav-brand{color:#563943}.eyebrow,.tag{color:#a47785!important}.btn,.button,.primary-btn,.cta-button{background:#563943!important;border-color:#563943!important;color:#fff!important}.btn.light,.btn.secondary{background:transparent!important;color:#563943!important;border-color:#b78391!important}input,select,textarea{border-color:#eadadd!important;background:#fffdfc!important;color:#30242a!important}.menu-panel,.collection-card,.product-card,.shop-product,.signature-card,.step-card,.builder-card,.policy-card,.faq-card,.summary,.order-summary,.form-card{background:#fff7f8!important;border-color:#eadadd!important}.product-image,.photo,.signature-photo,.hero-photo,.custom-art,.preview-stage{background:#f7e7ec!important}footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d!important}</style><style id="tpa-pink-accents">.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{background:#b78391!important;border-color:#b78391!important;color:#fff!important}.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover,.shop-all-link:hover,.mens-choose:hover{background:#563943!important;border-color:#563943!important;color:#fff!important}.eyebrow,.tag,.section-kicker{color:#b78391!important}</style></head>
+<body>
+<div class="top">Thoughtfully Arranged. Beautifully Remembered.</div>
+<main><section class="panel">
+<div class="mark" id="mark">♡</div><div class="eyebrow">The Pretty Arrangements</div>
+<h1 id="heading">Checking your order</h1>
+<p class="message" id="message">Please wait while we securely confirm your payment with Square. This page will only show a paid confirmation after Square verifies it.</p>
+<div class="status" id="status">Verifying payment</div>
+<div class="details hidden" id="details"><h2>Your order</h2><div class="line"><span>Order number</span><span id="orderNumber"></span></div><div id="items"></div><div class="line total"><span>Paid total</span><strong id="total"></strong></div></div>
+<a class="button" href="index.html">Return to the Collection</a>
+<p class="foot">If you have questions about your order, please contact The Pretty Arrangements.</p>
+</section></main>
+<script>
+(function(){
+ const WORKER=location.hostname.endsWith(".workers.dev")?location.origin:"https://pretty-arrangements-checkout.theprettyarrangement.workers.dev";
+ const params=new URLSearchParams(location.search);
+ const orderId=params.get("orderId")||params.get("order_id");
+ const heading=document.getElementById("heading"),message=document.getElementById("message"),status=document.getElementById("status"),details=document.getElementById("details"),mark=document.getElementById("mark");
+ const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format((Number(n)||0)/100);
+ function fail(text){heading.textContent="We’re checking on your order";message.textContent=text;status.textContent="Payment not yet verified";status.classList.add("error");mark.textContent="♡";}
+ async function verify(){
+  if(!orderId){fail("We did not receive an order reference from Square. Please contact us before placing another order so we can check whether your payment went through.");return;}
+  try{
+   const response=await fetch(WORKER+"/verify-order?orderId="+encodeURIComponent(orderId),{headers:{Accept:"application/json"}});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"We could not verify your order right now.");
+   if(!data.paid){fail("Square has not confirmed a completed payment for this order yet. Please wait a moment and refresh this page. Do not submit another payment while we check.");return;}
+   localStorage.removeItem("tpa_cart_v1");
+   heading.textContent="Thank you for your order";
+   message.textContent="Your payment has been confirmed. We’re so grateful you chose The Pretty Arrangements.";
+   status.textContent="Payment confirmed";
+   mark.textContent="✓";
+   document.getElementById("orderNumber").textContent=data.orderId;
+   const list=document.getElementById("items");
+   (data.lineItems||[]).forEach(item=>{const row=document.createElement("div");row.className="line";const name=document.createElement("span"),amount=document.createElement("span");name.textContent=(item.quantity||"1")+" × "+item.name;amount.textContent=item.total==null?"":money(item.total);row.append(name,amount);list.append(row);});
+   document.getElementById("total").textContent=money(data.amount);
+   details.classList.remove("hidden");
+  }catch(e){fail(e.message||"We could not verify your payment. Please refresh in a moment or contact us before placing another order.");}
+ }
+ verify();
+})();
+</script>
+</body></html>

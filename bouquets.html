@@ -183,46 +183,163 @@ body{background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Rom
 
 /* Shared warm ivory storefront background */
 html,body{background:#f8f5f0!important}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet"></head><body>
+
+/* Focused category view opened from homepage collection cards */
+.shop-section.category-hidden{display:none!important}
+.category-return{display:none;margin:0 auto 22px;text-align:center}
+.category-return a{display:inline-block;color:#684650;text-decoration:none;border-bottom:1px solid #b78391;padding:8px 2px;font:9px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.shop-filters a[aria-current="page"]{background:#684650;color:#fff;border-color:#684650}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet"><style id="tpa-brand-system">
+/* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
+:root{
+ --tpa-ink:#30242a!important;
+ --tpa-muted:#76676d!important;
+ --tpa-burgundy:#563943!important;
+ --tpa-rose:#b78391!important;
+ --tpa-blush:#f7e7ec!important;
+ --tpa-ivory:#fffaf8!important;
+ --tpa-line:#eadadd!important;
+ --ink:#30242a!important;
+ --muted:#76676d!important;
+ --deep:#563943!important;
+ --rose:#b78391!important;
+ --blush:#f7e7ec!important;
+ --cream:#fffaf8!important;
+ --paper:#fffaf8!important;
+ --line:#eadadd!important;
+}
+html,body{background:#fffaf8!important;color:#30242a!important}
+body{font-family:Georgia,'Times New Roman',serif!important}
+.nav-wrap,.site-nav,.brand-area,header,.nav-brand-area{background:#fffaf8!important}
+.site-nav,.nav-side a,.site-nav a,nav a{color:#563943}
+.site-nav a:hover,nav a:hover{color:#b78391}
+.announcement{background:#563943!important;color:#fff!important}
+.announcement a{color:#fff!important}
+.announcement .announcement-title,.announcement .announcement-order{color:#fff!important}
+.announcement .announcement-details{color:#f7e7ec!important}
+main,.shop-page,.page-shell,.page-content,.builder-layout,.section,.hero,.custom-feature,.seasonal-feature{background:transparent}
+.section,.shop-section,.collections,.coming{border-color:#eadadd}
+h1,h2,h3,h4,.brand,.nav-brand{color:#563943}
+.eyebrow,.tag,.section-kicker,.shop-intro .eyebrow{color:#a47785!important}
+.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{
+ background:#563943!important;border-color:#563943!important;color:#fff!important;
+}
+.btn.light,.btn.secondary,.button.secondary{background:transparent!important;color:#563943!important;border-color:#b78391!important}
+.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover{background:#b78391!important;border-color:#b78391!important;color:#fff!important}
+input,select,textarea{border-color:#eadadd!important;background:#fffdfc!important;color:#30242a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c4cf!important;outline-offset:1px}
+.menu-panel,.collection-card,.product-card,.shop-product,.signature-card,.step-card,.builder-card,.policy-card,.faq-card,.contact-card,.summary,.order-summary,.form-card,.preorder-detail,.status-panel{
+ background:#fff7f8!important;border-color:#eadadd!important;
+}
+.product-image,.photo,.signature-photo,.hero-photo,.custom-art,.preview-stage,.mens-photo{
+ background:#f7e7ec!important;
+}
+.price-line .count,.price-line .price,.price,.summary-total{color:#563943!important}
+.collection-copy{background:linear-gradient(transparent,rgba(255,250,248,.97))!important}
+footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d!important}
+@media(max-width:760px){
+ .nav-wrap,.site-nav{background:#fffaf8!important}
+}
+</style><style id="tpa-pink-accents">.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{background:#b78391!important;border-color:#b78391!important;color:#fff!important}.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover,.shop-all-link:hover,.mens-choose:hover{background:#563943!important;border-color:#563943!important;color:#fff!important}.eyebrow,.tag,.shop-intro .eyebrow,.section-kicker{color:#b78391!important}a:not(.btn):not(.button):not(.shop-product):not(.product-card){text-decoration-color:#d8aebb}</style></head><body>
 <div class="announcement">Valentine’s Day · Pre-Orders Are Open · Order Now Through February 6</div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a></div></nav></div>
 <main class="shop-page">
-<section class="shop-intro"><div class="eyebrow">The Shop</div><h1>Shop all</h1><p>Luxury rose bouquets, mixed arrangements and vases, made by hand. Explore each signature design, its starting price and available finishing touches.</p></section>
+<section class="shop-intro"><div class="eyebrow">The Shop</div><h1>Shop all</h1><p>Luxury rose bouquets, mixed arrangements and vases, made by hand. Explore each bouquet design, its starting price and available finishing touches.</p></section>
 <nav class="shop-filters" aria-label="Shop categories"><a href="#all">Shop All</a><a href="#luxury-rose-bouquets">Luxury Rose Bouquets</a><a href="#mixed-arrangements">Mixed Arrangements</a><a href="#vase-arrangements">Vase Arrangements</a><a href="#birthdays-anniversaries">Birthdays &amp; Anniversaries</a><a href="#mens-gift-bouquets">Men's Gift Bouquets</a><a href="#personalized-letter-bouquets">Personalized &amp; Letter Bouquets</a><a href="#statement-bouquets">Statement Bouquets</a><a href="#character-bouquets">Character Bouquets</a></nav>
 <section class="shop-section" id="luxury-rose-bouquets"><h2>Luxury rose bouquets</h2><div class="shop-products">
-<a class="shop-product" href="signature-bouquets.html?design=scarlet"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Classic red rose bouquet"></div><h3>The Scarlet Romance</h3><p>Classic Red · From $85</p></a>
-<a class="shop-product" href="signature-bouquets.html?design=blush"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Pink and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>Pink &amp; Ivory · From $85</p></a>
-<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="White roses with pink ruffle wrap and custom initial"></div><h3>The White Rose Edit</h3><p>White roses · Pink ruffle wrap · Custom initial and hearts · From $85</p></a>
-<a class="shop-product" href="signature-bouquets.html?design=love"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Pink and red rose bouquet"></div><h3>The Love Affair</h3><p>Pink &amp; Red · From $85</p></a>
-<a class="shop-product" href="signature-bouquets.html?design=newspaper"><div class="photo"><div class="newspaper-art"><span>THE LOVE EDITION</span><strong>LOVE<br>IN PRINT</strong><small>A bouquet made personal</small></div></div><h3>The Newspaper Bouquet</h3><p>25 roses · One personalized photo · Custom headline · $120</p></a>
+<a class="shop-product" href="custom-bouquets.html?design=scarlet"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Classic red rose bouquet"></div><h3>The Scarlet Romance</h3><p>From $85</p></a>
+<a class="shop-product" href="custom-bouquets.html?design=blush"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_100_roses.png" alt="Pink and ivory rose bouquet"></div><h3>Blush &amp; Ivory</h3><p>From $85</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/white_100_roses.png" alt="White roses with pink ruffle wrap and custom initial"></div><h3>The White Rose Edit</h3><p>From $85</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Pink and red rose bouquet"></div><h3>The Love Affair</h3><p>From $85</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><div class="newspaper-art"><span>THE LOVE EDITION</span><strong>LOVE<br>IN PRINT</strong><small>A bouquet made personal</small></div></div><h3>The Newspaper Bouquet</h3><p>From $120</p></a>
 </div></section>
 <section class="shop-section" id="mixed-arrangements"><h2>Mixed arrangements</h2><div class="shop-products">
-<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Mixed floral arrangement"></div><h3>The Bloom Edit</h3><p>Small $95 · Medium $125 · Large $210<br>Finishing touches available</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/mixed_100_roses.png" alt="Mixed floral arrangement"></div><h3>The Bloom Edit</h3><p>From $95</p></a>
 </div></section>
 <section class="shop-section" id="vase-arrangements"><h2>Vase arrangements</h2><div class="shop-products">
-<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Red roses with baby's breath and greenery in a clear vase"></div><h3>Pretty in a Vase — Classic Vase</h3><p>Red roses · Baby’s breath · Fresh greenery<br>Small $85 · Medium $125 · Large $175</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Red roses with baby's breath and greenery in a clear vase"></div><h3>Pretty in a Vase — Classic Vase</h3><p>From $85</p></a>
 </div></section>
 <section class="shop-section" id="birthdays-anniversaries"><h2>Birthdays &amp; anniversaries</h2><div class="shop-products">
-<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_50_roses.png" alt="Happy Birthday rose bouquet with satin bow"></div><h3>Happy Birthday</h3><p>Choose rose colors and ribbon · Satin bow and Happy Birthday ribbon included · From $165</p></a>
-<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Red and burgundy anniversary roses with black pearl-edged wrapping"></div><h3>Anniversary Celebration</h3><p>50 red and burgundy roses · Black wrap with pearl edging and pins · Personalized satin banner · $195</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/pink_50_roses.png" alt="Happy Birthday rose bouquet with satin bow"></div><h3>Happy Birthday</h3><p>From $165</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Red and burgundy anniversary roses with black pearl-edged wrapping"></div><h3>Anniversary Celebration</h3><p>From $195</p></a>
 </div></section>
 <section class="shop-section" id="mens-gift-bouquets"><h2>Men's gift bouquets</h2><div class="mens-shop-grid">
-<article class="mens-shop-card"><div class="mens-photo"><img src="images/mens-luxury-bouquet.svg" alt="Luxury men's gift bouquet with folded boxers, socks and cologne"></div><div class="mens-shop-info"><h3>The Luxury Men's Bouquet</h3><p class="mens-price">$200</p><p>Four pairs of Nike boxers, four pairs of socks and a YSL mini men's cologne set.</p><a class="mens-choose" href="contact.html?bouquet=The%20Luxury%20Men%27s%20Bouquet">Choose</a></div></article>
+<article class="mens-shop-card"><div class="mens-photo"><img src="images/mens-luxury-bouquet.svg" alt="Luxury men's gift bouquet with folded boxers, socks and cologne"></div><div class="mens-shop-info"><h3>The Luxury Men's Bouquet</h3><p class="mens-price">From $200</p><a class="mens-choose" href="contact.html?bouquet=The%20Luxury%20Men%27s%20Bouquet">Choose</a></div></article>
 
-<article class="mens-shop-card"><div class="mens-photo"><img src="images/mens-essentials-bouquet.svg" alt="Men's essentials gift arrangement with apparel, socks, hat and roses"></div><div class="mens-shop-info"><h3>The Men's Essentials Bouquet</h3><p class="mens-price">$275</p><p>T-shirts, Nike socks, Nike underwear, a hat of choice and baby's breath filler.</p><a class="mens-choose" href="contact.html?bouquet=The%20Men%27s%20Essentials%20Bouquet">Choose</a></div></article>
+<article class="mens-shop-card"><div class="mens-photo"><img src="images/mens-essentials-bouquet.svg" alt="Men's essentials gift arrangement with apparel, socks, hat and roses"></div><div class="mens-shop-info"><h3>The Men's Essentials Bouquet</h3><p class="mens-price">From $275</p><a class="mens-choose" href="contact.html?bouquet=The%20Men%27s%20Essentials%20Bouquet">Choose</a></div></article>
 </div></section>
 <section class="shop-section" id="personalized-letter-bouquets"><h2>Personalized &amp; letter bouquets</h2><div class="shop-products">
-<a class="shop-product" href="valentine-signature.html#name-in-bloom"><div class="photo"><div class="newspaper-art"><span>MADE JUST FOR YOU</span><strong>YOUR<br>NAME</strong><small>Baby's breath lettering</small></div></div><h3>The Name in Bloom</h3><p>Baby's breath lettering shaped into a name</p></a>
-<a class="shop-product" href="valentine-signature.html#initial-edit"><div class="photo"><div class="newspaper-art"><span>A PERSONAL TOUCH</span><strong>THE<br>INITIAL</strong><small>A letter made memorable</small></div></div><h3>The Initial Edit</h3><p>A personalized initial as the focal point</p></a>
+<a class="shop-product" href="custom-bouquets.html"><div class="photo"><div class="newspaper-art"><span>MADE JUST FOR YOU</span><strong>YOUR<br>NAME</strong><small>Baby's breath lettering</small></div></div><h3>The Name in Bloom</h3><p>From $160</p></a>
+<a class="shop-product" href="initial-bouquet.html"><div class="photo"><div class="newspaper-art"><span>A PERSONAL TOUCH</span><strong>THE<br>INITIAL</strong><small>Baby’s breath lettering</small></div></div><h3>The Initial Bouquet</h3><p>From $90</p></a>
 </div></section>
 <section class="shop-section" id="statement-bouquets"><h2>Statement bouquets</h2><div class="shop-products">
-<a class="shop-product" href="valentine-signature.html#reflection-edit"><div class="photo"><div class="newspaper-art"><span>THE STATEMENT EDIT</span><strong>THE<br>REFLECTION</strong><small>A mirror detail</small></div></div><h3>The Reflection Edit</h3><p>A statement bouquet featuring a decorative mirror</p></a>
-<a class="shop-product" href="valentine-signature.html#heart-shaped-rose"><div class="photo"><div class="newspaper-art"><span>MADE WITH LOVE</span><strong>HEART<br>SHAPED</strong><small>A romantic statement</small></div></div><h3>Heart-Shaped Rose Bouquet</h3><p>A romantic rose arrangement in a heart shape</p></a>
+<a class="shop-product" href="reflection-edit.html"><div class="photo"><div class="newspaper-art"><span>THE STATEMENT EDIT</span><strong>THE<br>REFLECTION</strong><small>A mirror detail</small></div></div><h3>The Reflection Edit</h3><p>From $85</p></a>
+<a class="shop-product" href="heart-shaped-bouquet.html"><div class="photo"><div class="newspaper-art"><span>MADE WITH LOVE</span><strong>HEART<br>SHAPED</strong><small>A romantic statement</small></div></div><h3>Heart-Shaped Rose Bouquet</h3><p>From $95</p></a>
 </div></section>
 <section class="shop-section" id="character-bouquets"><h2>Character bouquets</h2><div class="shop-products">
-<a class="shop-product" href="valentine-signature.html#hello-kitty"><div class="photo"><div class="newspaper-art"><span>CHARACTER COLLECTION</span><strong>HELLO<br>KITTY</strong><small>Playful &amp; personalized</small></div></div><h3>Hello Kitty Bouquet</h3><p>A character-inspired bouquet with themed finishing touches</p></a>
+<a class="shop-product" href="hello-kitty-bouquet.html"><div class="photo"><div class="newspaper-art"><span>CHARACTER COLLECTION</span><strong>HELLO<br>KITTY</strong><small>Playful &amp; personalized</small></div></div><h3>Hello Kitty Bouquet</h3><p>From $85</p></a>
+<a class="shop-product" href="design-your-own-character-bouquet.html"><div class="photo"><div class="newspaper-art"><span>CREATE YOUR OWN</span><strong>YOUR<br>THEME</strong><small>Made to feel like you</small></div></div><h3>Design Your Own Character Bouquet</h3><p>From $95</p></a>
 </div></section>
-<p class="shop-note">Every arrangement is made to order. Final design details, availability and any additional selections are confirmed before an invoice is issued.</p>
+
 </main>
 <footer class="shop-footer">THE PRETTY ARRANGEMENTS · RALEIGH–DURHAM, NC · theprettyarrangement@gmail.com<br>With love, always.</footer>
+
+<script>
+(function(){
+ const labels={
+  'luxury-rose-bouquets':'The Rose Affair',
+  'mixed-arrangements':'The Bloom Edit',
+  'vase-arrangements':'Pretty in a Vase',
+  'birthdays-anniversaries':'Celebrations in Bloom',
+  'mens-gift-bouquets':"Men's Gift Bouquets",
+  'personalized-letter-bouquets':'Personalized & Letter Bouquets',
+  'statement-bouquets':'Statement Bouquets',
+  'character-bouquets':'Character Bouquets'
+ };
+ function applyCategory(){
+  const params=new URLSearchParams(window.location.search);
+  const pathCategory=(window.location.hash||'').replace(/^#/,'').trim().toLowerCase();
+  let category=(params.get('category')||pathCategory||'').trim().toLowerCase();
+  if(category.includes('?'))category=category.split('?').pop().replace(/^category=/,'');
+  const sections=Array.from(document.querySelectorAll('section.shop-section[id]'));
+  const title=document.querySelector('.shop-intro h1');
+  const intro=document.querySelector('.shop-intro p');
+  const filters=document.querySelectorAll('.shop-filters a');
+  if(!category || category==='all' || !labels[category]){
+   sections.forEach(section=>{section.hidden=false;section.classList.remove('category-hidden');section.style.removeProperty('display');});
+   if(title)title.textContent='Shop all';
+   if(intro)intro.textContent='Luxury rose bouquets, mixed arrangements and vases, made by hand. Explore each bouquet design, its starting price and available finishing touches.';
+   filters.forEach(link=>{const slug=(link.getAttribute('href')||'').replace(/^#/,'');link.href=slug==='all'?'bouquets.html':'bouquets.html?category='+encodeURIComponent(slug);link.removeAttribute('aria-current');});
+   const back=document.querySelector('.category-return');if(back)back.remove();
+   document.title='Shop all | The Pretty Arrangements';
+   return;
+  }
+  const selected=sections.find(section=>section.id===category);
+  if(!selected)return;
+  sections.forEach(section=>{
+   const show=section===selected;
+   section.hidden=!show;
+   section.classList.toggle('category-hidden',!show);
+   if(show)section.style.removeProperty('display');else section.style.setProperty('display','none','important');
+  });
+  if(title)title.textContent=labels[category];
+  document.querySelector('.shop-intro')?.scrollIntoView({behavior:'instant',block:'start'});
+  if(intro)intro.textContent='Explore the arrangements in this collection. Select a design to view its details and available options.';
+  document.title=labels[category]+' | The Pretty Arrangements';
+  filters.forEach(link=>{
+   const slug=(link.getAttribute('href')||'').replace(/^#/,'').replace(/^bouquets\.html(?:\?category=)?/,'');
+   const clean=slug.split('&')[0];
+   link.href=clean==='all'?'bouquets.html':'bouquets.html?category='+encodeURIComponent(clean);
+   if(clean===category)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  });
+  let back=document.querySelector('.category-return');
+  if(!back){back=document.createElement('div');back.className='category-return';selected.parentNode.insertBefore(back,selected);}
+  back.innerHTML='<a href="bouquets.html">← View all collections</a>';
+  back.style.display='block';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',applyCategory,{once:true});else applyCategory();
+ window.addEventListener('hashchange',applyCategory);
+ window.addEventListener('pageshow',applyCategory);
+})();
+</script>
 </body></html>

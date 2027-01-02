@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design Your Own Character Bouquet | The Pretty Arrangements</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Playfair+Display:wght@400;500;600&display=swap');
+:root{--ink:#30242a;--muted:#76676d;--rose:#a47785;--deep:#563943;--blush:#f7e7ec;--line:#e8dadd;--cream:#fffaf8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Playfair Display',Georgia,serif}.announcement{background:var(--deep);color:#fff;text-align:center;padding:11px;font:10px Arial;letter-spacing:1.4px;text-transform:uppercase}.brand-area{text-align:center;background:#fff;padding:22px 15px}.brand{font-size:clamp(27px,3.3vw,41px);letter-spacing:2px}.tag{margin-top:8px;color:var(--rose);font:9px Arial;letter-spacing:2.5px;text-transform:uppercase}nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:15px;background:#fff;border-block:1px solid var(--line)}nav a{font:10px Arial;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;color:#57414a}main{max-width:1120px;margin:auto;padding:0 22px}.intro{text-align:center;padding:42px 0 28px}.eyebrow,.step{font:10px Arial;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}h1{font-size:clamp(36px,5vw,56px);font-weight:400;margin:12px 0}.script{font:italic 30px Allura,cursive;color:var(--rose)}.intro p{max-width:720px;margin:12px auto;font:13px/1.8 Arial;color:var(--muted)}.builder{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.7fr);gap:30px;align-items:start}.step-card,.summary{background:#fff;border:1px solid var(--line);padding:23px;margin-bottom:14px}.step-card h2{font-size:20px;font-weight:400;margin:8px 0}.step-card p{font:12px/1.7 Arial;color:var(--muted)}.step{margin-bottom:12px}.choice-grid,.check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{border:1px solid var(--line);background:#fff;padding:14px 10px;text-align:center;color:var(--ink);cursor:pointer;font:13px Arial}.choice.active{border:2px solid var(--rose);background:#fff8fa}.choice small{display:block;margin-top:6px;color:var(--rose);font-size:11px}.field{width:100%;padding:14px;border:1px solid var(--line);font:13px Arial;background:#fffdfd;margin:6px 0 12px}.field:focus{outline:2px solid #d9b5c1}.field-label{display:block;font:11px Arial;color:#654c56;margin:12px 0 3px}.color-row{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 13px}.swatch{flex:0 0 52px;border:0;background:none;cursor:pointer;text-align:center;font:10px Arial;color:var(--muted)}.dot{display:block;width:36px;height:36px;border-radius:50%;border:1px solid #ddd;margin:0 auto 6px}.swatch.selected .dot{outline:3px solid var(--rose);outline-offset:3px}.check-option{display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:12px;font:12px Arial}.check-option input{accent-color:var(--rose)}.check-option small{display:block;color:var(--rose);margin-top:4px}.summary{position:sticky;top:15px}.summary h2{font-weight:400;margin:0 0 14px}.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f0e7e9;font:11px/1.5 Arial}.line strong{text-align:right}.total{display:flex;justify-content:space-between;font:18px Georgia;margin:18px 0}.submit{width:100%;padding:16px;background:var(--deep);color:white;border:0;font:11px Arial;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.note{font:10px/1.6 Arial;color:var(--muted)}footer{text-align:center;padding:36px 15px;margin-top:35px;background:#fff;font:10px/2 Arial;letter-spacing:1px;color:#654c56}
+@media(max-width:760px){.builder{grid-template-columns:1fr}.summary{position:static}.step-card{padding:18px}.choice-grid{grid-template-columns:1fr 1fr}}
+</style><style id="tpa-brand-system">
+/* THE PRETTY ARRANGEMENTS — unified blush, ivory & burgundy brand system */
+:root{
+ --tpa-ink:#30242a!important;
+ --tpa-muted:#76676d!important;
+ --tpa-burgundy:#563943!important;
+ --tpa-rose:#b78391!important;
+ --tpa-blush:#f7e7ec!important;
+ --tpa-ivory:#fffaf8!important;
+ --tpa-line:#eadadd!important;
+ --ink:#30242a!important;
+ --muted:#76676d!important;
+ --deep:#563943!important;
+ --rose:#b78391!important;
+ --blush:#f7e7ec!important;
+ --cream:#fffaf8!important;
+ --paper:#fffaf8!important;
+ --line:#eadadd!important;
+}
+html,body{background:#fffaf8!important;color:#30242a!important}
+body{font-family:Georgia,'Times New Roman',serif!important}
+.nav-wrap,.site-nav,.brand-area,header,.nav-brand-area{background:#fffaf8!important}
+.site-nav,.nav-side a,.site-nav a,nav a{color:#563943}
+.site-nav a:hover,nav a:hover{color:#b78391}
+.announcement{background:#563943!important;color:#fff!important}
+.announcement a{color:#fff!important}
+.announcement .announcement-title,.announcement .announcement-order{color:#fff!important}
+.announcement .announcement-details{color:#f7e7ec!important}
+main,.shop-page,.page-shell,.page-content,.builder-layout,.section,.hero,.custom-feature,.seasonal-feature{background:transparent}
+.section,.shop-section,.collections,.coming{border-color:#eadadd}
+h1,h2,h3,h4,.brand,.nav-brand{color:#563943}
+.eyebrow,.tag,.section-kicker,.shop-intro .eyebrow{color:#a47785!important}
+.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{
+ background:#563943!important;border-color:#563943!important;color:#fff!important;
+}
+.btn.light,.btn.secondary,.button.secondary{background:transparent!important;color:#563943!important;border-color:#b78391!important}
+.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover{background:#b78391!important;border-color:#b78391!important;color:#fff!important}
+input,select,textarea{border-color:#eadadd!important;background:#fffdfc!important;color:#30242a!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #e8c4cf!important;outline-offset:1px}
+.menu-panel,.collection-card,.product-card,.shop-product,.signature-card,.step-card,.builder-card,.policy-card,.faq-card,.contact-card,.summary,.order-summary,.form-card,.preorder-detail,.status-panel{
+ background:#fff7f8!important;border-color:#eadadd!important;
+}
+.product-image,.photo,.signature-photo,.hero-photo,.custom-art,.preview-stage,.mens-photo{
+ background:#f7e7ec!important;
+}
+.price-line .count,.price-line .price,.price,.summary-total{color:#563943!important}
+.collection-copy{background:linear-gradient(transparent,rgba(255,250,248,.97))!important}
+footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d!important}
+@media(max-width:760px){
+ .nav-wrap,.site-nav{background:#fffaf8!important}
+}
+</style><style id="tpa-pink-accents">.btn,.button,.primary-btn,.cta-button,.shop-all-link,.mens-choose{background:#b78391!important;border-color:#b78391!important;color:#fff!important}.btn:hover,.button:hover,.primary-btn:hover,.cta-button:hover,.shop-all-link:hover,.mens-choose:hover{background:#563943!important;border-color:#563943!important;color:#fff!important}.eyebrow,.tag,.section-kicker{color:#b78391!important}</style></head><body>
+<div class="announcement">The Pretty Arrangements · Made with love</div>
+<header class="brand-area"><div class="brand">The Pretty Arrangements</div><div class="tag">Thoughtful details. Beautiful moments.</div></header>
+<nav><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a><a href="delivery-faq.html">Delivery &amp; FAQs</a><a href="bag.html">Shopping Bag</a></nav>
+<main><section class="intro"><div class="eyebrow">Character Collection</div><h1>Design Your <span class="script">Own Character Bouquet</span></h1><p>Create a bouquet inspired by a favorite character, theme, or special idea. Your design includes one character plushie and two rose colors. Share your inspiration below, then personalize the roses, wrapping, and finishing touches.</p></section>
+<div class="builder"><div>
+<section class="step-card"><div class="step">01 · Your Character &amp; Theme</div><h2>Tell us what you're imagining</h2><label class="field-label" for="theme">Character or theme name *</label><input class="field" id="theme" maxlength="90" placeholder="e.g. Hello Kitty, a princess theme, or your own idea" required>
+<label class="field-label" for="inspiration">Describe your character / inspiration *</label><textarea class="field" id="inspiration" rows="3" maxlength="600" placeholder="Tell us which character or theme you have in mind and any details we should know." required></textarea>
+<label class="field-label" for="notes">Extra design notes (optional)</label><textarea class="field" id="notes" rows="2" maxlength="400" placeholder="Anything else you'd love us to include?"></textarea>
+<p>One character plushie is included in the starting price. Plushie availability and final design details will be reviewed before production.</p></section>
+<section class="step-card"><div class="step">02 · Choose Your Roses</div><h2>Fresh or foam roses?</h2><div class="choice-grid" id="roseType"><button class="choice active" data-type="fresh">Fresh Roses<small>Natural flowers</small></button><button class="choice" data-type="foam">Foam Roses<small>Long-lasting keepsake</small></button></div></section>
+<section class="step-card"><div class="step">03 · Rose Quantity</div><h2>Choose your rose count</h2><div class="choice-grid" id="quantities"></div></section>
+<section class="step-card"><div class="step">04 · Rose Colors</div><h2>Choose two rose colors</h2><p>Two rose colors are included. Choose up to two below; a third color can be added for $10.</p><div class="color-row" id="roseColors"></div></section>
+<section class="step-card"><div class="step">05 · Wrapping</div><h2>Choose your wrap style and color</h2><div class="choice-grid" id="wrapStyles"><button class="choice active" data-wrap="Pointed Wrap" data-price="0">Pointed Wrap<small>Included</small></button><button class="choice" data-wrap="Ruffle Wrap" data-price="10">Ruffle Wrap<small>+$10</small></button><button class="choice" data-wrap="Custom Two-Tone Wrap" data-price="15">Custom Two-Tone<small>+$15</small></button></div><label class="field-label">Wrapping color</label><div class="color-row" id="wrapColors"></div></section>
+<section class="step-card"><div class="step">06 · Personalized Ribbon</div><h2>Add a name or message</h2><input class="field" id="ribbonText" maxlength="45" placeholder="Optional ribbon message · +$10"><label class="field-label">Ribbon color</label><div class="color-row" id="ribbonColors"></div></section>
+<section class="step-card"><div class="step">07 · Finishing Touches</div><h2>Make it extra special</h2><div class="check-grid" id="finishing"></div></section>
+<section class="step-card"><div class="step">08 · Flowers, Extras &amp; Balloons</div><div class="check-grid" id="flowers"></div><div style="height:9px"></div><div class="check-grid" id="extras"></div></section>
+</div>
+<aside class="summary"><h2>Your Design Summary</h2><div id="summaryLines"></div><div class="total"><span>Estimated Total</span><strong id="total">$95.00</strong></div><p class="note">Your selections and theme notes will be saved with the item in your shopping bag. Full payment is required through checkout before an order is confirmed.</p><button class="submit" id="add">Add to Shopping Bag</button><p class="note" id="message" role="status"></p></aside></div></main>
+<footer>THE PRETTY ARRANGEMENTS<br>Raleigh–Durham, North Carolina · theprettyarrangement@gmail.com<br><span style="font:italic 22px Allura,cursive;color:#a47785">With love, always.</span></footer>
+<script>
+const freshPrices={25:95,36:130,50:160,75:180,100:315,125:375,150:430,200:575};
+const foamPrices={25:95,36:95,50:115,75:165,100:210};
+const freshColors=['Red','Pink','Hot Pink','White','Lavender','Yellow','Royal Blue','Blush','Ivory','Peach','Burgundy'];
+const foamColors=['White','Pink','Hot Pink','Red','Burgundy','Orange','Peach','Yellow','Mint Green','Lavender','Purple','Black','Royal Blue','Ivory'];
+const swatches=[['White','#fffdfb'],['Tan','#efe3d1'],['Blush Pink','#f2cfd2'],['Baby Pink','#e99bb3'],['Lavender','#cbb7df'],['Red','#d94b5b'],['Black','#292629'],['Gold','#e4c987']];
+const ribbonSwatches=[['Cream','#ead9bd'],['Pink','#edb0c0'],['Red','#b52c42'],['White','#fffdfb'],['Black','#252126']];
+const finishing=[['Additional Character Plushie',18],['Teddy Bear',10],['Butterflies',5],['Gold Crown',5],['Silver Crown',5],['Diamond Pins',10],['Pearl Pins',10],['Gold Happy Birthday Topper',10]];
+const flowers=[['Stargazer Lilies',25],['White Lilies',25],['Baby’s Breath',10],['Greenery',8]];
+const extras=[['Pearl Mesh',10],['Balloon Bundle',25],['Foil Heart Balloons',10]];
+let type='fresh',quantity=25,colors=['Red','Pink'],wrap='Pointed Wrap',wrapPrice=0,wrapColor='Blush Pink',ribbonColor='Cream';
+const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
+function selected(id){return [...$(id).querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:Number(x.dataset.price)}));}
+function checks(id,items){$(id).innerHTML=items.map(([n,p])=>'<label class="check-option"><input type="checkbox" data-name="'+n+'" data-price="'+p+'"><span>'+n+'<small>+$'+p+'</small></span></label>').join('');$(id).querySelectorAll('input').forEach(x=>x.addEventListener('change',update));}
+function renderQuantities(){let prices=type==='fresh'?freshPrices:foamPrices;quantity=Number(Object.keys(prices).includes(String(quantity))?quantity:Object.keys(prices)[0]);$('quantities').innerHTML=Object.entries(prices).map(([n,p])=>'<button class="choice '+(+n===quantity?'active':'')+'" data-q="'+n+'">'+n+' Roses<small>$'+p+'</small></button>').join('');$('quantities').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{quantity=+b.dataset.q;renderQuantities();update();}));}
+function renderColorPicker(id,choices,chosen,multi,callback){$(id).innerHTML=choices.map(([n,c])=>'<button type="button" class="swatch '+(multi?(chosen.includes(n)?'selected':''):(chosen===n?'selected':''))+'" data-name="'+n+'"><span class="dot" style="background:'+c+'"></span>'+n+'</button>').join('');$(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>callback(b.dataset.name)));}
+function rosePicker(){let list=(type==='fresh'?freshColors:foamColors).map(n=>[n,({'Red':'#c6283d','Pink':'#e8a0b4','Hot Pink':'#ec3d87','White':'#fffdfb','Lavender':'#b7a1d8','Yellow':'#f2d15b','Royal Blue':'#3156a8','Blush':'#e8c2c4','Ivory':'#f1e7d2','Peach':'#f3b39b','Burgundy':'#722c43','Orange':'#ed8a3a','Mint Green':'#a9d4bd','Purple':'#8050a4','Black':'#292629'})[n]]);renderColorPicker('roseColors',list,colors,true,n=>{if(colors.includes(n)){if(colors.length>1)colors=colors.filter(x=>x!==n);}else if(colors.length<3)colors.push(n);else alert('Choose up to three rose colors.');rosePicker();update();});}
+function renderSingle(id,list,value,set){renderColorPicker(id,list,value,false,n=>{set(n);renderSingle(id,list,n,set);update();});}
+function update(){let base=(type==='fresh'?freshPrices:foamPrices)[quantity],f=selected('finishing'),fl=selected('flowers'),ex=selected('extras'),ribbon=$('ribbonText').value.trim(),colorFee=Math.max(0,colors.length-2)*10;let total=base+f.concat(fl,ex).reduce((s,x)=>s+x.price,0)+(ribbon?10:0)+wrapPrice+colorFee;$('summaryLines').innerHTML=[['Rose type',type==='fresh'?'Fresh':'Foam'],['Rose quantity',quantity],['Rose colors',colors.join(', ')],['Included character plushie','1 included'],['Wrapping',wrap+' · '+wrapColor],['Ribbon',ribbon?'“'+ribbon+'” · '+ribbonColor+' · $10':'Not added'],['Finishing touches',f.map(x=>x.name).join(', ')||'None'],['Flowers & greenery',fl.map(x=>x.name).join(', ')||'None'],['Extras',ex.map(x=>x.name).join(', ')||'None']].map(([a,b])=>'<div class="line"><span>'+a+'</span><strong>'+b+'</strong></div>').join('');$('total').textContent=money(total);}
+$('roseType').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.type;quantity=25;colors=type==='fresh'?['Red','Pink']:['Pink','White'];$('roseType').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderQuantities();rosePicker();update();}));
+$('wrapStyles').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{wrap=b.dataset.wrap;wrapPrice=+b.dataset.price;$('wrapStyles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));update();}));
+$('ribbonText').addEventListener('input',update);
+checks('finishing',finishing);checks('flowers',flowers);checks('extras',extras);
+renderQuantities();rosePicker();renderSingle('wrapColors',swatches,wrapColor,n=>wrapColor=n);renderSingle('ribbonColors',ribbonSwatches,ribbonColor,n=>ribbonColor=n);update();
+$('add').addEventListener('click',()=>{let theme=$('theme').value.trim(),inspiration=$('inspiration').value.trim(),notes=$('notes').value.trim();if(!theme||!inspiration){$('message').textContent='Please add your character/theme name and inspiration before adding this bouquet.';(!theme?$('theme'):$('inspiration')).focus();return;}let f=selected('finishing'),fl=selected('flowers'),ex=selected('extras'),ribbon=$('ribbonText').value.trim();let unitPrice=(type==='fresh'?freshPrices:foamPrices)[quantity]+f.concat(fl,ex).reduce((s,x)=>s+x.price,0)+(ribbon?10:0)+wrapPrice+Math.max(0,colors.length-2)*10;let options={roseType:type,roseQuantity:quantity,roseColors:[...colors],theme,inspiration,designNotes:notes,includedCharacterPlushie:true,wrap,wrapColor,ribbonText:ribbon,ribbonColor,finishing:f.map(x=>x.name),flowers:fl.map(x=>x.name),extras:ex.map(x=>x.name)};let details=['Character/theme: '+theme,'Inspiration: '+inspiration,'Additional notes: '+(notes||'None'),'Rose type: '+(type==='fresh'?'Fresh':'Foam'),'Rose quantity: '+quantity,'Rose colors: '+colors.join(', '),'Character plushie: One included','Wrapping: '+wrap+' · '+wrapColor,'Ribbon: '+(ribbon?ribbon+' · '+ribbonColor:'None'),'Finishing touches: '+(f.map(x=>x.name).join(', ')||'None'),'Flowers & greenery: '+(fl.map(x=>x.name).join(', ')||'None'),'Extras: '+(ex.map(x=>x.name).join(', ')||'None')].join('\n');let cart=[];try{cart=JSON.parse(localStorage.getItem('tpa_cart_v1')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}cart.push({id:'character-'+Date.now(),productId:'design-your-own-character-bouquet',options,name:'Design Your Own Character Bouquet',details,unitPrice,quantity:1});localStorage.setItem('tpa_cart_v1',JSON.stringify(cart));$('add').disabled=true;$('add').textContent='ADDED TO YOUR BAG';window.location.href='bag.html';});
+</script></body></html>
