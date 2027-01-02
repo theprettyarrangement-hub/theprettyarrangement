@@ -178,7 +178,7 @@ export default {async fetch(request,env){
    const newNote=(note.replace("RUSH REQUEST PENDING APPROVAL","RUSH REQUEST APPROVED")+" · RUSH FEE LINK: "+linkData.payment_link.url).slice(0,500);
    const updateRes=await fetch(base+"/v2/orders/"+encodeURIComponent(orderId),{method:"PUT",headers,body:JSON.stringify({order:{location_id:env.SQUARE_LOCATION_ID,id:orderId,version:order.version,note:newNote}})});
    const updateData=await updateRes.json();
-   if(!updateRes.ok)throw new Error("The $50 payment link was created, but the order status could not be updated. Use the returned payment link and review the Square order.");
+   if(!updateRes.ok)return reply({error:"The $50 payment link was created, but Square could not save the approval note. Keep this payment link and review the Square order.",checkoutUrl:linkData.payment_link.url},502);
    return reply({approved:true,checkoutUrl:linkData.payment_link.url,message:"Rush request approved. Send the customer this separate $50 payment link."});
   }catch(e){return reply({error:e.message||"Unable to approve rush request."},400);}
  }
