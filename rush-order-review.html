@@ -30,11 +30,12 @@ async function review(action){
  statusBox.textContent=action==="approve"?"Checking the paid order and creating the separate $50 rush-fee checkout…":"Checking the order and recording your decision…";statusBox.classList.remove("hidden");
  try{
   const response=await fetch(WORKER+action+"-rush",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({orderId,secret})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"The request could not be completed.");
+  const data=await response.json();
   if(action==="approve"&&data.checkoutUrl){
-   statusBox.textContent=data.message+"\n\nCustomer payment link:\n"+data.checkoutUrl;
+   statusBox.textContent=(response.ok?data.message:(data.error||"The payment link was created, but the order note update needs review."))+"\n\nCustomer payment link:\n"+data.checkoutUrl;
    const copy=document.createElement("button");copy.type="button";copy.className="approve";copy.style.marginTop="12px";copy.textContent="Copy $50 payment link";copy.onclick=async()=>{await navigator.clipboard.writeText(data.checkoutUrl);copy.textContent="Copied";};statusBox.appendChild(document.createElement("br"));statusBox.appendChild(copy);
-  }else statusBox.textContent=data.message||"Updated.";
+  }else if(!response.ok)throw new Error(data.error||"The request could not be completed.");
+  else statusBox.textContent=data.message||"Updated.";
  }catch(error){statusBox.textContent=error.message||"Something went wrong.";}
  finally{buttons.forEach(b=>b.disabled=false);}
 }
