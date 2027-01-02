@@ -110,6 +110,18 @@ function pricedCustom(itemData){
  const note=[fresh?"Fresh roses":"Foam roses",qty+" roses", "Colors: "+colors.join(" + "),"Shape: "+o.shape,"Wrap: "+o.wrap,"Add-ons: "+(addonNames.join(", ")||"None"),"Plushies: "+(plush.join(", ")||"None"),"Decals: "+(decals.join(", ")||"None"),"Ribbon: "+String(o.ribbonText||"").slice(0,45),"Personalization: "+String(o.personalization||o.specialNotes||"").slice(0,180)].join(" | ").slice(0,500);
  return {line:item((fresh?"Custom Fresh":"Custom Foam")+" Rose Bouquet · "+qty+" roses",cents,note),cents};
 }
+function easternDateTimeMs(dateString,timeString){
+ const [year,month,day]=String(dateString).split("-").map(Number);
+ const match=/^(\d{1,2}):(\d{2}) (AM|PM)$/.exec(String(timeString));
+ if(!year||!month||!day||!match)throw new Error("Choose a valid requested date and appointment time.");
+ let hour=Number(match[1])%12;if(match[3]==="PM")hour+=12;
+ const wallClock=Date.UTC(year,month-1,day,hour,Number(match[2]));
+ const zoneName=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",timeZoneName:"shortOffset"}).formatToParts(new Date(wallClock)).find(part=>part.type==="timeZoneName")?.value||"GMT-5";
+ const offsetMatch=/^GMT([+-])(\d{1,2})(?::(\d{2}))?$/.exec(zoneName);
+ if(!offsetMatch)throw new Error("Unable to validate the requested Eastern Time appointment.");
+ const offsetMinutes=(offsetMatch[1]==="-"?-1:1)*(Number(offsetMatch[2])*60+Number(offsetMatch[3]||0));
+ return wallClock-offsetMinutes*60000;
+}
 function reply(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json","access-control-allow-origin":"*","access-control-allow-methods":"POST, GET, OPTIONS","access-control-allow-headers":"Content-Type"}});}
 function list(value,allowed,label,max=30){if(!Array.isArray(value)||value.length>max||value.some(x=>typeof x!=="string"||!allowed.includes(x))||new Set(value).size!==value.length)throw new Error("Invalid "+label+" selection.");return value;}
 function item(name,cents,note){return {name,quantity:"1",base_price_money:{amount:cents,currency:"USD"},...(note?{note}:{})};}
@@ -238,7 +250,7 @@ export default {async fetch(request,env){
    const customerName=String(customer.name||"").trim().slice(0,100),customerEmail=String(customer.email||"").trim().toLowerCase();
    if(customerName.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))throw new Error("Enter a valid name and email address.");
    if(!["pickup","delivery","shipping"].includes(fulfillment.type))throw new Error("Choose pickup, local delivery, or nationwide shipping.");
-   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fulfillment.requestedDate||""))||Date.parse(fulfillment.requestedDate+"T23:59:59Z")<Date.now()-60*60*1000)throw new Error("Choose a valid future requested date.");
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(String(fulfillment.requestedDate||"")))throw new Error("Choose a valid requested date.");
    if(["pickup","delivery"].includes(fulfillment.type)&&!["10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","12:30 PM","1:00 PM","1:30 PM","2:00 PM","2:30 PM","3:00 PM","3:30 PM","4:00 PM","4:30 PM","5:00 PM","5:30 PM","6:00 PM"].includes(fulfillment.requestedTime))throw new Error("Choose an available pickup or delivery appointment time.");
    const requestedDay=Date.parse(String(fulfillment.requestedDate)+"T12:00:00Z");
    if(!Number.isFinite(requestedDay)||new Date(requestedDay).toISOString().slice(0,10)!==fulfillment.requestedDate)throw new Error("Choose a real calendar date.");
@@ -249,7 +261,10 @@ export default {async fetch(request,env){
    if(daysNotice<0)throw new Error("Choose today or a future requested date.");
    if(daysNotice<=1&&!rushRequested)throw new Error("Same-day and next-day requests must be submitted as rush requests and require approval.");
    if(rushRequested&&daysNotice>1)throw new Error("Rush requests are only for same-day or next-day dates.");
-   if(!rushRequested&&daysNotice<(requires48Hours?2:1))throw new Error("Please choose a requested date at least 48 hours ahead.");
+   const appointmentTime=["pickup","delivery"].includes(fulfillment.type)?fulfillment.requestedTime:"12:00 PM";
+   const appointmentMs=easternDateTimeMs(fulfillment.requestedDate,appointmentTime),noticeMs=appointmentMs-Date.now();
+   if(noticeMs<=0)throw new Error("That appointment time has already passed. Choose a future date and time.");
+   if(!rushRequested&&noticeMs<(requires48Hours?48*60*60*1000:24*60*60*1000))throw new Error("Regular orders require at least 48 full hours before the requested appointment. Choose a later time or submit a rush request for approval.");
    let deliveryFee=0,fulfillmentNote="Pickup · Free";
    if(fulfillment.type==="shipping"){if(!d.items.every(isFoamOrder))throw new Error("Nationwide shipping is available for foam-rose bouquets only. Fresh roses must be picked up or locally delivered.");const shipAddress=String(fulfillment.shippingAddress||"").trim();if(shipAddress.length<10||!/^[0-9]{5}(?:-[0-9]{4})?$/.test(String(fulfillment.zip||"")))throw new Error("Enter a complete shipping address and ZIP code.");deliveryFee=2500;fulfillmentNote="Nationwide shipping · "+shipAddress.slice(0,180)+" · "+fulfillment.zip;}
    if(fulfillment.type==="delivery"){const city=String(fulfillment.city||"");if(!["Cary","Raleigh","Durham"].includes(city)||String(fulfillment.address||"").trim().length<5||!/^\d{5}$/.test(String(fulfillment.zip||"")))throw new Error("Delivery is available only to complete Cary, Raleigh, or Durham addresses.");deliveryFee=2500;fulfillmentNote="Delivery · "+city+" · "+String(fulfillment.address).trim().slice(0,120)+" · "+fulfillment.zip;}
