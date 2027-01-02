@@ -25,7 +25,7 @@ html,body{background:#fffaf8!important;color:#30242a!important}body{font-family:
 </section></main>
 <script>
 (function(){
- const WORKER="https://pretty-arrangements-checkout.theprettyarrangement.workers.dev";
+ const WORKER=location.hostname.endsWith(".workers.dev")?location.origin:"https://pretty-arrangements-checkout.theprettyarrangement.workers.dev";
  const params=new URLSearchParams(location.search);
  const orderId=params.get("orderId")||params.get("order_id");
  const heading=document.getElementById("heading"),message=document.getElementById("message"),status=document.getElementById("status"),details=document.getElementById("details"),mark=document.getElementById("mark");
