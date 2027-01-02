@@ -38,6 +38,7 @@ html,body{background:#fffaf8!important;color:#30242a!important}body{font-family:
    const data=await response.json();
    if(!response.ok)throw new Error(data.error||"We could not verify your order right now.");
    if(!data.paid){fail("Square has not confirmed a completed payment for this order yet. Please wait a moment and refresh this page. Do not submit another payment while we check.");return;}
+   localStorage.removeItem("tpa_cart_v1");
    heading.textContent="Thank you for your order";
    message.textContent="Your payment has been confirmed. We’re so grateful you chose The Pretty Arrangements.";
    status.textContent="Payment confirmed";
