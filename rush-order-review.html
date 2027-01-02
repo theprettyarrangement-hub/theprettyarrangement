@@ -21,7 +21,7 @@
 <p class="small">This page does not store your password. The $50 rush fee is created only after you approve the request. Declining does not create a rush-fee payment.</p>
 </section></main>
 <script>
-const WORKER="https://pretty-arrangements-checkout-sandbox.theprettyarrangement.workers.dev";
+const WORKER=location.hostname.endsWith(".workers.dev")?location.origin:"https://pretty-arrangements-checkout.theprettyarrangement.workers.dev";
 const form=document.getElementById("reviewForm"),statusBox=document.getElementById("status");
 async function review(action){
  const orderId=document.getElementById("orderId").value.trim(),secret=document.getElementById("secret").value;
