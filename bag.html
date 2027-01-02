@@ -71,7 +71,6 @@ html,body{background:#fffaf8!important;color:#30242a!important}body{font-family:
    left.append(name,details,actions);actions.append(remove);right.append(price);row.append(photo,left,right);itemsNode.append(row);
   });
   const count=items.reduce((n,x)=>n+(Number(x.quantity)||1),0);
-  document.getElementById('itemCount').textContent=String(count);
   updateQuote();
  }
  function updateQuote(){
