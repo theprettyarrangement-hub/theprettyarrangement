@@ -300,7 +300,7 @@ const finishingOptions=[['Teddy Bears',10],['Character Plushies',18],['Butterfli
 const extraOptions=[['Pearl Mesh',10],['Balloon Bundle',25],['Foil Heart Balloons',10]];
 const wrapSwatches=[['White','#ffffff'],['Tan','#efe3d1'],['Blush Pink','#f2cfd2'],['Baby Pink','#e99bb3'],['Lavender','#cbb7df'],['Red','#d94b5b'],['Black','#292629'],['Gold','#e4c987']];
 const ribbonSwatches=[['Cream','#ead9bd'],['Pink','#edb0c0'],['Red','#b52c42'],['White','#fffdfb'],['Black','#252126']];
-let type='fresh',quantity=25,colors=featuredDesign==='scarlet'?['Red']:featuredDesign==='blush'?['Pink','Ivory']:featuredDesign==='birthday'?['White']:['Red'],wrap=featuredDesign==='blush'?'Ruffle Wrap':'Pointed Wrap',wrapPrice=featuredDesign==='blush'?10:0,wrapColor=featuredDesign==='blush'?'Blush Pink':'White',ribbonColor='Cream';
+let type='fresh',quantity=25,colors=featuredDesign==='scarlet'?['Red']:featuredDesign==='blush'?['Pink','Ivory']:featuredDesign==='birthday'?['White']:['Red'],wrap=featuredDesign==='blush'?'Ruffle Wrap':'Pointed Wrap',wrapPrice=0,wrapColor=featuredDesign==='blush'?'Blush Pink':'White',ribbonColor='Cream';
 const finishingPositions={};let activeFinishingDrag=null;
 const $=id=>document.getElementById(id),money=n=>'$'+Number(n).toFixed(2);
 function checked(id){const node=$(id);return node?[...node.querySelectorAll('input:checked')].map(x=>({name:x.dataset.name,price:Number(x.dataset.price)})):[];}
@@ -355,7 +355,7 @@ function resetDesign(){
  if(featuredDesign==='blush'){const bow=$('finishing').querySelector('input[data-name="White Satin Bow with Diamond Centerpiece"]');if(bow)bow.checked=true;}
  $('ribbonText').value='';
  $('roseType').querySelectorAll('button').forEach(button=>button.classList.toggle('active',button.dataset.type==='fresh'));
- $('wrapStyles').querySelectorAll('button').forEach(button=>button.classList.toggle('active',button.dataset.wrap==='Pointed Wrap'));
+ $('wrapStyles').querySelectorAll('button').forEach(button=>button.classList.toggle('active',button.dataset.wrap===wrap));
  renderQuantities();renderColors();
  renderSwatches('wrapSwatches',wrapSwatches,wrapColor,value=>wrapColor=value);
  renderSwatches('ribbonSwatches',ribbonSwatches,ribbonColor,value=>ribbonColor=value);
