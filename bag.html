@@ -66,7 +66,7 @@ html,body{background:#fffaf8!important;color:#30242a!important}body{font-family:
   const seq=++quoteRequest,items=read(),subtotalNode=document.getElementById('subtotal'),totalNode=document.getElementById('total'),feeNode=document.getElementById('deliveryFee');
   const button=document.getElementById('checkoutButton'),statusNode=document.getElementById('checkoutStatus');
   if(!items.length){subtotalNode.textContent=money(0);totalNode.textContent=money(0);feeNode.textContent=money(0);button.disabled=true;return;}
-  subtotalNode.textContent='Calculating…';totalNode.textContent='Calculating…';feeNode.textContent='—';button.disabled=true;
+  subtotalNode.textContent='Calculating…';totalNode.textContent='Calculating…';feeNode.textContent='—';button.disabled=false;
   const type=document.getElementById('fulfillment').value,city=document.getElementById('deliveryCity').value;
   try{
    const response=await fetch(WORKER+'/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items.map(x=>({productId:x.productId,options:x.options||{},quantity:x.quantity||1})),fulfillment:{type,city}})});
@@ -74,7 +74,7 @@ html,body{background:#fffaf8!important;color:#30242a!important}body{font-family:
    if(seq!==quoteRequest)return;
    subtotalNode.textContent=money(data.subtotal/100);feeNode.textContent=money(data.deliveryFee/100);totalNode.textContent=money(data.total/100);itemsNode.querySelectorAll('.item-price').forEach((node,index)=>{node.textContent=data.items[index]?money(data.items[index].total/100):'—';});button.disabled=false;
    if(statusNode)statusNode.textContent='Your total is calculated securely. Full payment is required to confirm your order.';
-  }catch(error){if(seq!==quoteRequest)return;subtotalNode.textContent='—';totalNode.textContent='—';feeNode.textContent='—';itemsNode.querySelectorAll('.item-price').forEach(node=>{node.textContent='—';});button.disabled=true;if(statusNode)statusNode.textContent=error.message;}
+  }catch(error){if(seq!==quoteRequest)return;subtotalNode.textContent='—';totalNode.textContent='—';feeNode.textContent='—';itemsNode.querySelectorAll('.item-price').forEach(node=>{node.textContent='—';});button.disabled=false;if(statusNode)statusNode.textContent='We could not refresh the displayed estimate: '+error.message+' You can still continue; Square will calculate and validate the final order total before payment.';}
  }
  render();
  const fulfillment=document.getElementById('fulfillment'),addressFields=document.getElementById('addressFields'),checkoutButton=document.getElementById('checkoutButton'),status=document.getElementById('checkoutStatus');
