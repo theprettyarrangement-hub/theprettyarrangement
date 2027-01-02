@@ -71,7 +71,12 @@ function pricedCustom(itemData){
   if(!Object.prototype.hasOwnProperty.call(wrapPrices,o.wrap))throw new Error("Invalid wrapping selection.");
   const flowers=list(o.flowers||[],Object.keys(FLOWERS),"flowers",10),finishing=list(o.finishing||[],Object.keys(FINISHING),"finishing touches",12),extras=list(o.extras||[],Object.keys(EXTRAS),"extras",8);
   const ribbon=String(o.ribbonText||"").trim().slice(0,45);
-  const includedBlush=o.design==="blush";\n  const colorFee=Math.max(0,colors.length-(includedBlush?2:1))*1000;\n  const wrapFee=includedBlush&&o.wrap==="Ruffle Wrap"?0:wrapPrices[o.wrap];\n  const flowerFee=flowers.reduce((s,n)=>s+(o.design==="scarlet"&&n==="Baby’s Breath"?0:FLOWERS[n]),0);\n  const ribbonFee=ribbon?(includedBlush?0:1000):0;\n  const cents=base+colorFee+wrapFee+flowerFee+finishing.reduce((s,n)=>s+FINISHING[n],0)+extras.reduce((s,n)=>s+EXTRAS[n],0)+ribbonFee;
+  const includedBlush=o.design==="blush";
+  const colorFee=Math.max(0,colors.length-(includedBlush?2:1))*1000;
+  const wrapFee=includedBlush&&o.wrap==="Ruffle Wrap"?0:wrapPrices[o.wrap];
+  const flowerFee=flowers.reduce((s,n)=>s+(o.design==="scarlet"&&n==="Baby’s Breath"?0:FLOWERS[n]),0);
+  const ribbonFee=ribbon?(includedBlush?0:1000):0;
+  const cents=base+colorFee+wrapFee+flowerFee+finishing.reduce((s,n)=>s+FINISHING[n],0)+extras.reduce((s,n)=>s+EXTRAS[n],0)+ribbonFee;
   const note=[type+" roses · "+qty+" roses","Colors: "+colors.join(" + "),"Wrap: "+o.wrap+" · "+String(o.wrapColor||"").slice(0,30),"Flowers: "+flowers.join(", "),"Finishing: "+finishing.join(", "),"Extras: "+extras.join(", "),ribbon?"Ribbon: "+ribbon:""].join(" | ").slice(0,500);
   return simpleLine("Custom "+(type==="fresh"?"Fresh":"Foam")+" Rose Bouquet · "+qty+" roses",cents,note);
  }
