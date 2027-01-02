@@ -7,7 +7,8 @@ const EXTRAS={"Pearl Mesh":1000,"Balloon Bundle":2500,"Foil Heart Balloons":1000
 const WRAPS={"Pointed Wrap":0,"Pointed wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
 const FRESH_COLORS=["Red","Pink","Hot Pink","White","Lavender","Yellow","Royal Blue","Blush","Ivory","Peach","Burgundy"];
 const FOAM_COLORS=["White","Pink","Hot Pink","Red","Burgundy","Orange","Peach","Yellow","Mint Green","Lavender","Purple","Black","Royal Blue","Ivory"];
-function isFoamOrder(entry){const p=String(entry.productId||""),o=entry.options||{};if(p==="custom-foam-rose-bouquet")return true;if(p==="custom-fresh-rose-bouquet")return false;if(["custom-rose-bouquet","design-your-own-character-bouquet","heart-shaped-rose-bouquet","signature-scarlet","signature-blush","signature-love"].includes(p))return o.roseType==="foam";return false;}
+function normalizedRoseType(o){const value=String(o.roseType??o.type??"").trim().toLowerCase(),type=value.endsWith(" roses")?value.slice(0,-6):value;return type==="fresh"||type==="foam"?type:"";}
+function isFoamOrder(entry){const p=String(entry.productId||""),o=entry.options||{};if(p==="custom-foam-rose-bouquet")return true;if(p==="custom-fresh-rose-bouquet")return false;if(["custom-rose-bouquet","design-your-own-character-bouquet","heart-shaped-rose-bouquet","signature-scarlet","signature-blush","signature-love"].includes(p))return normalizedRoseType(o)==="foam";return false;}
 function pricedCustom(itemData){
  const p=itemData?.productId, o=itemData?.options||{};
  const wrapPrices={"Pointed Wrap":0,"Ruffle Wrap":1000,"Custom Two-Tone Wrap":1500};
@@ -62,7 +63,7 @@ function pricedCustom(itemData){
   return simpleLine(character?"Design Your Own Character Bouquet":"Heart-Shaped "+(type==="fresh"?"Fresh":"Foam")+" Rose Bouquet",cents,note);
  }
  if(p==="custom-rose-bouquet"){
-  const type=o.roseType,qty=Number(o.roseQuantity),base=(type==="fresh"?FRESH:type==="foam"?FOAM:null)?.[qty];
+  const type=normalizedRoseType(o),qty=Number(o.roseQuantity??o.quantity),base=(type==="fresh"?FRESH:type==="foam"?FOAM:null)?.[qty];
   if(!base)throw new Error("Invalid rose type or quantity.");
   const allowed=type==="fresh"?FRESH_COLORS:FOAM_COLORS;
   const colors=list(o.colors,allowed,"rose colors",3);
