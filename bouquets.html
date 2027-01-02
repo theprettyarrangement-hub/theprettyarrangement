@@ -298,8 +298,9 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
  };
  function applyCategory(){
   const params=new URLSearchParams(window.location.search);
-  let category=(params.get('category')||'').trim().toLowerCase();
-  if(!category && labels[window.location.hash.slice(1)]) category=window.location.hash.slice(1).toLowerCase();
+  const pathCategory=(window.location.hash||'').replace(/^#/,'').trim().toLowerCase();
+  let category=(params.get('category')||pathCategory||'').trim().toLowerCase();
+  if(category.includes('?'))category=category.split('?').pop().replace(/^category=/,'');
   const sections=Array.from(document.querySelectorAll('section.shop-section[id]'));
   const title=document.querySelector('.shop-intro h1');
   const intro=document.querySelector('.shop-intro p');
@@ -322,6 +323,7 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
    if(show)section.style.removeProperty('display');else section.style.setProperty('display','none','important');
   });
   if(title)title.textContent=labels[category];
+  document.querySelector('.shop-intro')?.scrollIntoView({behavior:'instant',block:'start'});
   if(intro)intro.textContent='Explore the arrangements in this collection. Select a design to view its details and available options.';
   document.title=labels[category]+' | The Pretty Arrangements';
   filters.forEach(link=>{
