@@ -42,7 +42,7 @@ function pricedCustom(itemData){
   return simpleLine(p==="initial-bouquet"?"The Initial Bouquet":"The Reflection Edit",cents,count+" fresh roses · "+color+" · "+o.wrap+" · "+detail);
  }
  if(p==="design-your-own-character-bouquet"||p==="heart-shaped-rose-bouquet"){
-  const character=p==="design-your-own-character-bouquet",type=o.roseType,qty=Number(character?o.roseQuantity:o.roseQuantity);
+  const character=p==="design-your-own-character-bouquet",type=normalizedRoseType(o),qty=Number(o.roseQuantity??o.quantity);
   const freshPrices=character?{25:9500,36:13000,50:16000,75:18000,100:31500,125:37500,150:43000,200:57500}:{25:9500,36:13000,50:15500,75:18000};
   const foamPrices=character?{25:9500,36:9500,50:11500,75:16500,100:21000}:{25:7000,36:9500,50:11500,75:16500};
   const base=(type==="fresh"?freshPrices:type==="foam"?foamPrices:null)?.[qty];
