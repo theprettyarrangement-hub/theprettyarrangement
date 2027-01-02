@@ -244,7 +244,7 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
 <div class="announcement">Valentine’s Day · Pre-Orders Are Open · Order Now Through February 6</div>
 <div class="nav-wrap"><nav class="site-nav" aria-label="Main navigation"><div class="nav-side"><a href="bouquets.html">Shop</a><a href="custom-bouquets.html">Custom Bouquets</a><a href="seasonal.html">Seasonal</a></div><a class="nav-brand" href="index.html" aria-label="The Pretty Arrangements home">The Pretty Arrangements</a><div class="nav-side right"><a href="delivery-faq.html">Delivery</a><a href="delivery-faq.html#faq">FAQs</a><a href="contact.html">Contact</a><a class="cart-link" href="bag.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></a></div></nav></div>
 <main class="shop-page">
-<section class="shop-intro"><div class="eyebrow">The Shop</div><h1>Shop all</h1><p>Luxury rose bouquets, mixed arrangements and vases, made by hand. Explore each signature design, its starting price and available finishing touches.</p></section>
+<section class="shop-intro"><div class="eyebrow">The Shop</div><h1>Shop all</h1><p>Luxury rose bouquets, mixed arrangements and vases, made by hand. Explore each bouquet design, its starting price and available finishing touches.</p></section>
 <nav class="shop-filters" aria-label="Shop categories"><a href="#all">Shop All</a><a href="#luxury-rose-bouquets">Luxury Rose Bouquets</a><a href="#mixed-arrangements">Mixed Arrangements</a><a href="#vase-arrangements">Vase Arrangements</a><a href="#birthdays-anniversaries">Birthdays &amp; Anniversaries</a><a href="#mens-gift-bouquets">Men's Gift Bouquets</a><a href="#personalized-letter-bouquets">Personalized &amp; Letter Bouquets</a><a href="#statement-bouquets">Statement Bouquets</a><a href="#character-bouquets">Character Bouquets</a></nav>
 <section class="shop-section" id="luxury-rose-bouquets"><h2>Luxury rose bouquets</h2><div class="shop-products">
 <a class="shop-product" href="custom-bouquets.html?design=scarlet"><div class="photo"><img src="images/the_pretty_arrangement_16_individual_rose_photos/red_100_roses.png" alt="Classic red rose bouquet"></div><h3>The Scarlet Romance</h3><p>From $85</p></a>
@@ -308,7 +308,7 @@ footer{background:#fff7f8!important;border-color:#eadadd!important;color:#76676d
   if(!category || category==='all' || !labels[category]){
    sections.forEach(section=>{section.hidden=false;section.classList.remove('category-hidden');section.style.removeProperty('display');});
    if(title)title.textContent='Shop all';
-   if(intro)intro.textContent='Luxury rose bouquets, mixed arrangements and vases, made by hand. Explore each signature design, its starting price and available finishing touches.';
+   if(intro)intro.textContent='Luxury rose bouquets, mixed arrangements and vases, made by hand. Explore each bouquet design, its starting price and available finishing touches.';
    filters.forEach(link=>{const slug=(link.getAttribute('href')||'').replace(/^#/,'');link.href=slug==='all'?'bouquets.html':'bouquets.html?category='+encodeURIComponent(slug);link.removeAttribute('aria-current');});
    const back=document.querySelector('.category-return');if(back)back.remove();
    document.title='Shop all | The Pretty Arrangements';
