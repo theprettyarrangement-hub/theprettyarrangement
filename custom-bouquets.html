@@ -358,88 +358,55 @@ renderSwatches('wrapSwatches',wrapSwatches,wrapColor,value=>wrapColor=value);ren
 renderQuantities();renderColors();update();
 </script>
 <style id="tpa-summary-row-sizing-fix">
-/* Keep the price and action buttons compact and on one clean line. */
+/* Balanced three-position summary: total left, Reset centered, Add to Bag right. */
 .summary-actions{
  display:grid!important;
- grid-template-columns:minmax(0,1fr) auto minmax(84px,.68fr)!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;
  align-items:center!important;
- gap:7px!important;
- padding:10px 0 5px!important;
+ gap:10px!important;
+ width:100%!important;
+ padding:12px 0 6px!important;
+ margin-top:14px!important;
+ border:0!important;
+ background:transparent!important;
 }
-.summary-price{min-width:0!important;overflow:hidden!important}
+.summary-price{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;overflow:visible!important}
 .summary-price strong,#total{
  display:block!important;
  font:600 18px/1 Georgia,serif!important;
- font-size:18px!important;
- letter-spacing:-.4px!important;
+ letter-spacing:-.35px!important;
  white-space:nowrap!important;
+ color:#563943!important;
 }
 .summary-actions .reset-design{
- gap:3px!important;padding:6px 3px!important;
- font:600 9px Arial,sans-serif!important;letter-spacing:0!important;
+ justify-self:center!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ min-width:76px!important;
+ min-height:34px!important;
+ padding:6px 10px!important;
+ gap:4px!important;
+ font:600 9px Arial,sans-serif!important;
+ letter-spacing:0!important;
+ white-space:nowrap!important;
+ border:1px solid #eadadd!important;
 }
 .summary-actions .reset-design svg{width:12px!important;height:12px!important}
 .summary-actions .submit{
- width:100%!important;min-width:0!important;min-height:36px!important;
- padding:7px 4px!important;font:600 9px Arial,sans-serif!important;
- letter-spacing:0!important;white-space:nowrap!important;
+ justify-self:end!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:36px!important;
+ padding:7px 5px!important;
+ font:600 9px Arial,sans-serif!important;
+ letter-spacing:0!important;
+ white-space:nowrap!important;
 }
 @media(max-width:520px){
- .summary-actions{grid-template-columns:minmax(0,1fr) auto minmax(78px,.7fr)!important;gap:4px!important}
+ .summary-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important}
  .summary-price strong,#total{font-size:16px!important}
- .summary-actions .reset-design{font-size:8px!important;padding:5px 2px!important}
- .summary-actions .submit{min-height:34px!important;padding:6px 2px!important;font-size:8px!important}
+ .summary-actions .reset-design{min-width:0!important;min-height:32px!important;padding:5px 3px!important;font-size:8px!important}
+ .summary-actions .submit{min-height:32px!important;padding:5px 2px!important;font-size:8px!important}
 }
-</style>
-</body></html>
-<style id="tpa-builder-visibility-repair">
-
-/* Visibility and selection repair: restore every bouquet-builder option group. */
-.steps,.steps>.step-card,
-#roseTypeSection,#quantities,#roseColors,#flowers,#wrapStyles,#wrapColorArea,
-#ribbonText,#ribbonSwatches,#finishing,#extras{
- display:block!important;
- visibility:visible!important;
- opacity:1!important;
- height:auto!important;
- max-height:none!important;
- overflow:visible!important;
-}
-.steps{display:grid!important}
-#roseType,#quantities,#flowers,#wrapStyles,#finishing,#extras,
-#roseColors,#wrapSwatches,#ribbonSwatches{
- position:relative!important;
- z-index:2!important;
- pointer-events:auto!important;
-}
-#flowers,#finishing,#extras{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-#flowers .check-option,#finishing .check-option,#extras .check-option{
- display:flex!important;visibility:visible!important;opacity:1!important;
- position:relative!important;z-index:3!important;min-height:58px!important;
- width:auto!important;pointer-events:auto!important;cursor:pointer!important;
- background:#fff!important;border:1px solid #eadadd!important;
- padding:11px 12px!important;
-}
-#flowers .check-option input,#finishing .check-option input,#extras .check-option input{
- display:block!important;visibility:visible!important;opacity:1!important;
- position:relative!important;z-index:4!important;pointer-events:auto!important;
- accent-color:#b78391!important;cursor:pointer!important;
-}
-#flowers .check-option:has(input:checked),
-#finishing .check-option:has(input:checked),
-#extras .check-option:has(input:checked){
- background:#f7e7ec!important;border:2px solid #b78391!important;
-}
-.summary-price{display:flex!important;align-items:center!important;justify-content:flex-start!important}
-.summary-price>span{display:none!important}
-.summary-price strong{
- display:block!important;color:#d58ba2!important;
- font:700 clamp(34px,3.2vw,44px)/1 Georgia,serif!important;
- letter-spacing:-1.2px!important;
-}
-.summary-actions{border:0!important;border-top:0!important}
-@media(max-width:650px){
- #flowers,#finishing,#extras{grid-template-columns:1fr 1fr!important}
-}
-
 </style>
